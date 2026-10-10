@@ -30,12 +30,12 @@
 
 ## ماذا ستجد هنا
 
-في الريبو **58 أصلًا أصليًا**، ومعها **13 موردًا من المجتمع** مرخّصة ترخيصًا مفتوحًا ومضافة مع ذكر مصادرها كاملة.
+في الريبو **60 أصلًا أصليًا**، ومعها **13 موردًا من المجتمع** مرخّصة ترخيصًا مفتوحًا ومضافة مع ذكر مصادرها كاملة.
 
 | النوع | العدد | يناسب |
 |---|:---:|---|
-| [البرومبتات](prompts/) | 25 | مهمة واحدة وإجابة واحدة: انسخ والصق في Claude أو ChatGPT أو Gemini |
-| [الـ Skills](skills/) | 7 أصلية + 11 من المجتمع | سير عمل متكرر يشغّله مساعدك الذكي عند الطلب |
+| [البرومبتات](prompts/) | 26 | مهمة واحدة وإجابة واحدة: انسخ والصق في Claude أو ChatGPT أو Gemini |
+| [الـ Skills](skills/) | 8 أصلية + 11 من المجتمع | سير عمل متكرر يشغّله مساعدك الذكي عند الطلب |
 | [الوكلاء](agents/) و[الـ GPTs](gpts/) | 2 + 2 | مستشار دائم تجهّزه مرة واحدة كـ System Prompt أو Project أو Custom GPT |
 | [الأرقام المرجعية](benchmarks/) | 7 | سؤال "هل هذا الرقم جيد؟"، وكل رقم منسوب لدراسة باسمها |
 | [ملفات الإلهام (Swipe Files)](swipe-files/) | 4 | افتتاحيات وعناوين إيميل وعبارات CTA ورسائل واتساب بالعربي والإنجليزي |
@@ -48,6 +48,7 @@
 
 | لو عايز… | افتح |
 |---|---|
+| تعمل بروفة لإطلاقك أو رسالتك أو عرضك أو سعرك على عملاء افتراضيين قبل ما تختبره في السوق | [GrowthLab](skills/growthlab/README.md) — أو ابعت للـ AI بتاعك [رابط البرومبت](prompts/growth/growthlab-launch-simulator.md) |
 | تاخد رأي السوق الحقيقي قبل ما تطلق | [دليل التحقق قبل الإطلاق](playbooks/pre-launch-validation-playbook.md) + [قالب سجل التجارب](templates/EXPERIMENT_LOG_TEMPLATE.md) |
 | نتيجة واحدة في 10 دقائق من غير أي إعداد | [مسار المبتدئين](HOW-TO-USE.md#-beginner-path--i-use-chatgptclaude-sometimes-im-not-technical) ← [Meta Ads Creative Diagnosis](prompts/paid-ads/meta-ads-creative-diagnosis.md) |
 | تعرف ليه المبيعات نزلت | [Funnel Decomposition Analyst](skills/funnel-decomposition/SKILL.md) |
@@ -145,10 +146,11 @@
 </details>
 
 <details>
-<summary><b>برومبتات: النمو والعروض</b> (3)</summary>
+<summary><b>برومبتات: النمو والعروض</b> (4)</summary>
 
 | البرومبت | استخدمه لما | المستوى | اللغة |
 |---|---|:---:|:---:|
+| [GrowthLab Launch Simulator](prompts/growth/growthlab-launch-simulator.md) | عايز تعمل بروفة لإطلاق أو رسالة أو عرض أو سعر على عملاء افتراضيين قبل ما تصرف | 🟡 | عربي + إنجليزي |
 | [Growth Experiment Designer](prompts/growth/growth-experiment-designer.md) | "خلّينا نجرب حاجات" لازم تتحول لقائمة تجارب مرتبة بالأولوية | 🟡 | إنجليزي |
 | [Offer Stack Builder](prompts/growth/offer-stack-builder.md) | منتجك كويس بس لسه مش عرض الناس عايزاه | 🟡 | إنجليزي |
 | [Referral Program Designer](prompts/growth/referral-program-designer.md) | عايز برنامج إحالة مربوط بلحظات حقيقية في رحلة العميل | 🔴 | إنجليزي |
@@ -156,11 +158,12 @@
 </details>
 
 <details>
-<summary><b>الـ Skills والوكلاء والـ GPTs</b> (11 أصلية)</summary>
+<summary><b>الـ Skills والوكلاء والـ GPTs</b> (12 أصلية)</summary>
 
 | الأصل | وظيفته | اللغة |
 |---|---|:---:|
 | ⭐ [MENA Ads Command Center](skills/mena-ads/README.md) | Skill كامل للإعلانات في العالم العربي: مراجعات، خطط ميديا، كريتيف، تتبّع، وعائد COD الحقيقي | عربي + إنجليزي |
+| [GrowthLab](skills/growthlab/README.md) | مختبر محاكاة الإطلاق والنمو: شخصيات افتراضية من بحثك، تجربة A/B بعامل واحد، اعتراضات بمصادرها، وخطة تجربة للسوق الحقيقي | عربي + إنجليزي |
 | [Funnel Decomposition Analyst](skills/funnel-decomposition/SKILL.md) | تشخيص بالأرقام لسؤال "ليه المبيعات نزلت؟" من البيانات الخام | إنجليزي |
 | [Benchmark Analyst](skills/benchmark-analyst/SKILL.md) | يجاوب "هل الرقم ده كويس؟" بأرقام مرجعية مطابقة وموثّقة | إنجليزي |
 | [COD Operations Analyst](skills/cod-operations-analyst/SKILL.md) | الإيراد الحقيقي، وتكلفة المرتجعات، ونسبة التسليم اللي عندها تتعادل في متاجر COD | إنجليزي |

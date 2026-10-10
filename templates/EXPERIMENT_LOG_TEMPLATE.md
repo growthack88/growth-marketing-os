@@ -2,7 +2,7 @@
 
 One entry per test, pre-launch or post-launch. Fill in **Before** before the test starts. Fill in **After** only when the sample or the date in your decision rule is reached. Keep every entry, including stopped ideas. The log is how a team stops repeating old tests.
 
-Used by the [Pre-Launch Validation Playbook](../playbooks/pre-launch-validation-playbook.md), the [Growth Experiment Designer](../prompts/growth/growth-experiment-designer.md) and the [Campaign Postmortem](../prompts/paid-ads/campaign-postmortem.md).
+Used by the [Pre-Launch Validation Playbook](../playbooks/pre-launch-validation-playbook.md), the [Growth Experiment Designer](../prompts/growth/growth-experiment-designer.md) and the [Campaign Postmortem](../prompts/paid-ads/campaign-postmortem.md). [GrowthLab](../skills/growthlab/README.md) drafts entries from a synthetic-persona simulation, with the Before section pre-filled and every threshold left blank.
 
 ## Copy this block for each test
 

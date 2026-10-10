@@ -34,6 +34,7 @@ Battle-tested AI prompts for real marketing work. Every prompt is copy-paste rea
 | [Review Mining Copy Bank](cro/review-mining-copy-bank.md) | CRO | Bilingual |
 | [Content Repurposing Matrix](content/content-repurposing-matrix.md) | Content | Bilingual |
 | [Campaign Postmortem](paid-ads/campaign-postmortem.md) | Paid Ads | EN |
+| [GrowthLab Launch Simulator](growth/growthlab-launch-simulator.md) | Growth & Offers | Bilingual |
 | [Growth Experiment Designer](growth/growth-experiment-designer.md) | Growth & Offers | EN |
 | [Competitor Ads Teardown](paid-ads/competitor-ads-teardown.md) | Paid Ads | EN |
 | [Pricing Page Optimizer](cro/pricing-page-optimizer.md) | CRO | EN |

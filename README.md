@@ -30,12 +30,12 @@ Built and used by [Mahmoud Omar](https://mahmoudomar.com) on real e-commerce, Sa
 
 ## What's inside
 
-**58 original assets**, plus **13 openly licensed community resources** curated in with full attribution.
+**60 original assets**, plus **13 openly licensed community resources** curated in with full attribution.
 
 | Type | Count | Best for |
 |---|---:|---|
-| [Prompts](prompts/) | 25 | One task, one answer — paste into Claude, ChatGPT or Gemini |
-| [Skills](skills/) | 7 original + 11 community | Repeatable workflows your AI assistant runs on demand |
+| [Prompts](prompts/) | 26 | One task, one answer — paste into Claude, ChatGPT or Gemini |
+| [Skills](skills/) | 8 original + 11 community | Repeatable workflows your AI assistant runs on demand |
 | [Agents](agents/) and [GPTs](gpts/) | 2 + 2 | A standing advisor set up once as a system prompt, Project or Custom GPT |
 | [Benchmarks](benchmarks/) | 7 | "Is this number good?" — every figure cited to a named study |
 | [Swipe files](swipe-files/) | 4 | Hooks, subject lines, CTAs and WhatsApp scripts in EN + AR |
@@ -48,6 +48,7 @@ Built and used by [Mahmoud Omar](https://mahmoudomar.com) on real e-commerce, Sa
 
 | If you want to… | Open this |
 |---|---|
+| Rehearse a launch, message, offer or price on synthetic customers before testing it for real | [GrowthLab](skills/growthlab/README.md) — or just send your AI [the prompt link](prompts/growth/growthlab-launch-simulator.md) |
 | Get real market feedback before you launch | [Pre-Launch Validation Playbook](playbooks/pre-launch-validation-playbook.md) + [Experiment Log template](templates/EXPERIMENT_LOG_TEMPLATE.md) |
 | Get one result in 10 minutes, no setup | [Beginner path](HOW-TO-USE.md#-beginner-path--i-use-chatgptclaude-sometimes-im-not-technical) → [Meta Ads Creative Diagnosis](prompts/paid-ads/meta-ads-creative-diagnosis.md) |
 | Find out why sales dropped | [Funnel Decomposition Analyst](skills/funnel-decomposition/SKILL.md) |
@@ -139,10 +140,11 @@ Level: 🟢 beginner · 🟡 intermediate · 🔴 advanced. Language: EN, or EN 
 </details>
 
 <details>
-<summary><b>Prompts — growth and offers</b> (3)</summary>
+<summary><b>Prompts — growth and offers</b> (4)</summary>
 
 | Prompt | Use it when | Level | Lang |
 |---|---|:---:|:---:|
+| [GrowthLab Launch Simulator](prompts/growth/growthlab-launch-simulator.md) | You want to rehearse a launch, message, offer or price on synthetic customers before spending | 🟡 | EN + AR |
 | [Growth Experiment Designer](prompts/growth/growth-experiment-designer.md) | "Let's try stuff" needs to become a ranked testing backlog | 🟡 | EN |
 | [Offer Stack Builder](prompts/growth/offer-stack-builder.md) | A good product isn't yet an offer people want | 🟡 | EN |
 | [Referral Program Designer](prompts/growth/referral-program-designer.md) | You want referral loops tied to real customer moments | 🔴 | EN |
@@ -150,11 +152,12 @@ Level: 🟢 beginner · 🟡 intermediate · 🔴 advanced. Language: EN, or EN 
 </details>
 
 <details>
-<summary><b>Skills, agents and GPTs</b> (11 original)</summary>
+<summary><b>Skills, agents and GPTs</b> (12 original)</summary>
 
 | Asset | What it does | Lang |
 |---|---|:---:|
 | ⭐ [MENA Ads Command Center](skills/mena-ads/README.md) | Complete paid-ads skill for the Arab world: audits, media plans, creative, tracking, COD ROAS | EN + AR |
+| [GrowthLab](skills/growthlab/README.md) | Launch & growth simulation lab: synthetic personas from your research, one-factor A/B, objections with sources, real-market experiment plan | EN + AR |
 | [Funnel Decomposition Analyst](skills/funnel-decomposition/SKILL.md) | Quantified "why did sales drop?" diagnosis from raw numbers | EN |
 | [Benchmark Analyst](skills/benchmark-analyst/SKILL.md) | Answers "is this number good?" with matched, sourced benchmarks | EN |
 | [COD Operations Analyst](skills/cod-operations-analyst/SKILL.md) | Real revenue, return-to-origin cost and break-even delivery rate for COD stores | EN |

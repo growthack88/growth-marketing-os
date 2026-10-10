@@ -21,6 +21,15 @@
         "./skills/performance-media-buyer",
         "./skills/benchmark-analyst"
       ]
+    },
+    {
+      "name": "growthlab",
+      "description": "GrowthLab: rehearse a launch, message, offer, price or channel on synthetic personas built from your research, compare two scenarios that differ in one factor, trace every objection to its source, and leave with a real-market experiment. No forecasts.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/growthlab"
+      ]
     }
   ]
 }
