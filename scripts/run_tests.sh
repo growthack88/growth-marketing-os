@@ -11,7 +11,7 @@ python3 -m unittest discover -s tests -p "test_*.py"
 
 echo; echo "== JS tests =="
 if command -v node >/dev/null 2>&1; then
-  node --test tests/js/
+  node --test tests/js/*.test.mjs
 else
   echo "node not found — skipped JS tests"
 fi
