@@ -9,18 +9,18 @@
     baseline: { price: 300, product_cost: 120, units_per_order: 1, shipping_cost: 40, shipping_fee: 30,
                 payment_fee: 2, return_rate: 20, return_cost: 25, cvr: 2, ad_cost_per_visit: 1.5 },
     offers: [
-      { type: "discount", name: "خصم 10%", mode: "percent", value: 10, cvr: "", ret: "" },
-      { type: "free_shipping", name: "شحن مجاني فوق 500", threshold: 500, qualify: 40, cvr: "", ret: "" },
+      { type: "discount", name: "Discount 10%", mode: "percent", value: 10, cvr: "", ret: "" },
+      { type: "free_shipping", name: "Free Shipping فوق 500", threshold: 500, qualify: 40, cvr: "", ret: "" },
       { type: "bundle", name: "قطعتين بـ 500", units: 2, bprice: 500, attach: 30, cvr: "", ret: "" }
     ]
   };
   var BASE_KEYS = ["price", "product_cost", "units_per_order", "shipping_cost", "shipping_fee",
                    "payment_fee", "return_rate", "return_cost", "cvr", "ad_cost_per_visit"];
   var PCT_BASE = { payment_fee: 1, return_rate: 1, cvr: 1 };
-  var TYPES = [["none", "— بدون —"], ["discount", "خصم"], ["free_shipping", "شحن مجاني"], ["bundle", "Bundle (باقة)"]];
+  var TYPES = [["none", "— بدون —"], ["discount", "Discount"], ["free_shipping", "Free Shipping"], ["bundle", "Bundle"]];
   var STATUS = {
     any_cvr: "يكسب النهارده عند أي CVR (لأن الطلب النهارده خسران)",
-    no_breakeven: "مفيش نقطة تعادل: كل طلب خسران، وزيادة الطلبات بتزوّد الخسارة",
+    no_breakeven: "مفيش Break-even: كل طلب خسران، وزيادة الطلبات بتزوّد الخسارة",
     above_100: "مستحيل: محتاج CVR أكبر من 100%"
   };
 
@@ -107,7 +107,7 @@
         f.appendChild(field("الاسم", "", "name", o, i, { text: true }));
         if (o.type === "discount") {
           var mw = document.createElement("div");
-          var ml = document.createElement("label"); ml.htmlFor = "o" + i + "_mode"; ml.textContent = "شكل الخصم";
+          var ml = document.createElement("label"); ml.htmlFor = "o" + i + "_mode"; ml.textContent = "شكل الـ Discount";
           var ms = document.createElement("select"); ms.id = "o" + i + "_mode";
           [["percent", "نسبة %"], ["amount", "مبلغ من سعر القطعة"]].forEach(function (t) {
             var op = document.createElement("option"); op.value = t[0]; op.textContent = t[1]; ms.appendChild(op);
@@ -115,17 +115,17 @@
           ms.value = o.mode || "percent";
           ms.addEventListener("change", function () { o.mode = ms.value; update(); });
           mw.appendChild(ml); mw.appendChild(ms); f.appendChild(mw);
-          f.appendChild(field("قيمة الخصم", "% أو مبلغ لكل قطعة", "value", o, i));
+          f.appendChild(field("قيمة الـ Discount", "% أو مبلغ لكل قطعة", "value", o, i));
         } else if (o.type === "free_shipping") {
-          f.appendChild(field("الحد الأدنى للطلب", "اختياري؛ فاضي = شحن مجاني للكل", "threshold", o, i));
+          f.appendChild(field("الحد الأدنى للطلب", "اختياري؛ فاضي = Free Shipping للكل", "threshold", o, i));
           f.appendChild(field("% الطلبات اللي هتوصل للحد", "افتراض لحد ما تقيسه", "qualify", o, i));
         } else if (o.type === "bundle") {
-          f.appendChild(field("عدد القطع في الباقة", "", "units", o, i));
-          f.appendChild(field("سعر الباقة كلها", "", "bprice", o, i));
-          f.appendChild(field("% الطلبات اللي هتاخد الباقة", "افتراض لحد ما تقيسه", "attach", o, i));
+          f.appendChild(field("عدد القطع في الـ Bundle", "", "units", o, i));
+          f.appendChild(field("سعر الـ Bundle كله", "", "bprice", o, i));
+          f.appendChild(field("% الطلبات اللي هتاخد الـ Bundle", "افتراض لحد ما تقيسه", "attach", o, i));
         }
         f.appendChild(field("CVR المتوقع مع العرض %", "اختياري؛ فاضي = زي النهارده", "cvr", o, i));
-        f.appendChild(field("نسبة المرتجع مع العرض %", "اختياري؛ فاضي = زي النهارده", "ret", o, i));
+        f.appendChild(field("الـ Return Rate مع العرض %", "اختياري؛ فاضي = زي النهارده", "ret", o, i));
       }
       card.appendChild(f);
       box.appendChild(card);
@@ -161,7 +161,7 @@
     var wrap = document.createElement("div"); wrap.className = "table-wrap";
     var t = document.createElement("table");
     var head = document.createElement("tr");
-    ["العرض", "CVR", "ربح الطلب", "طلبات", "الربح لكل 100 زيارة", "الفرق عن النهارده", "CVR التعادل", "الزيادة المطلوبة"].forEach(function (h) {
+    ["العرض", "CVR", "ربح الطلب", "طلبات", "الربح لكل 100 زيارة", "الفرق عن النهارده", "Break-even CVR", "الزيادة المطلوبة"].forEach(function (h) {
       var th = document.createElement("th"); th.textContent = h; head.appendChild(th);
     });
     var thead = document.createElement("thead"); thead.appendChild(head); t.appendChild(thead);
@@ -189,8 +189,8 @@
     t.appendChild(tb); wrap.appendChild(t); out.appendChild(wrap);
 
     var unit = document.createElement("p"); unit.className = "note";
-    unit.textContent = "كل الفلوس بـ " + (cur() || "عملتك") + ". «ربح الطلب» = المتوقع لكل طلب مسجّل بعد المرتجع والشحن والرسوم. «الربح لكل 100 زيارة» بعد تكلفة الإعلان لو كتبتها."
-      + (res.offers.some(function (r) { return r.cvr_is_assumption; }) ? " * = CVR مش متقاس، محسوب زي النهارده («لو التحويل ما اتغيرش»)؛ خط التعادل هو اللي تحكم بيه." : "");
+    unit.textContent = "كل الفلوس بـ " + (cur() || "عملتك") + ". «ربح الطلب» = المتوقع لكل طلب مسجّل بعد المرتجع والشحن والرسوم. «الربح لكل 100 زيارة» بعد الـ Ad Spend لو كتبته."
+      + (res.offers.some(function (r) { return r.cvr_is_assumption; }) ? " * = CVR مش متقاس، محسوب زي النهارده («لو الـ Conversion Rate ما اتغيرش»)؛ خط الـ Break-even هو اللي تحكم بيه." : "");
     out.appendChild(unit);
 
     var win = document.createElement("div"); win.className = "card winner";
@@ -211,9 +211,9 @@
         txt = "«" + r.name + "»: " + STATUS[r.breakeven_status];
       }
       if (r.breakeven_aov_status === "ok" || r.breakeven_aov_status === "any_aov") {
-        txt += " متوسط قيمة الطلب لازم يفضل ≥ " + iso(money(r.breakeven_aov)) + " (المتوقع " + iso(money(r.aov)) + ").";
+        txt += " الـ AOV لازم يفضل ≥ " + iso(money(r.breakeven_aov)) + " (المتوقع " + iso(money(r.aov)) + ").";
       } else if (r.breakeven_aov_status === "no_breakeven") {
-        txt += " ومفيش متوسط قيمة طلب يعادله.";
+        txt += " ومفيش AOV يوصّله للـ Break-even.";
       }
       li.textContent = txt; ul.appendChild(li);
     });
@@ -233,13 +233,13 @@
     if (p.error) return { error: p.error };
     var o = lastResult.offers[p.offer_index];
     var prompt = "Experiment Coach: جهّزلي تجربة A/B لعرض «" + p.offer + "».\n"
-      + "- النهارده: CVR " + pct(p.baseline_cvr) + "، ربح الطلب " + money(p.baseline_margin_per_order) + "، متوسط قيمة الطلب " + money(p.baseline_aov) + "، المرتجع " + pct(lastResult.baseline.return_rate) + ".\n"
-      + "- مع العرض: ربح الطلب " + money(p.offer_margin_per_order) + "، CVR التعادل " + pct(p.breakeven_cvr)
+      + "- النهارده: CVR " + pct(p.baseline_cvr) + "، ربح الطلب " + money(p.baseline_margin_per_order) + "، الـ AOV " + money(p.baseline_aov) + "، الـ Return Rate " + pct(lastResult.baseline.return_rate) + ".\n"
+      + "- مع العرض: ربح الطلب " + money(p.offer_margin_per_order) + "، الـ Break-even CVR " + pct(p.breakeven_cvr)
       + (p.direction === "rise" ? " (لازم يطلع)." : " (لازم ما ينزلش تحته).") + "\n"
-      + (o.breakeven_aov !== null && o.breakeven_aov !== undefined ? "- متوسط قيمة الطلب لازم يفضل ≥ " + money(o.breakeven_aov) + ".\n" : "")
-      + "- المؤشر الأساسي: الربح لكل 100 زيارة. الـGuardrail: نسبة المرتجع/رفض الاستلام ومتوسط قيمة الطلب.\n"
-      + "احسب حجم العينة، واكتب قاعدة القرار قبل ما نبدأ، وسجّلها في Experiment Log.";
-    var cmd = p.exp_calc_command || "CVR التعادل = CVR النهارده؛ استخدم calc في Experiment Coach على الربح لكل زيارة.";
+      + (o.breakeven_aov !== null && o.breakeven_aov !== undefined ? "- الـ AOV لازم يفضل ≥ " + money(o.breakeven_aov) + ".\n" : "")
+      + "- الـ Metric الأساسي: الربح لكل 100 زيارة. الـ Guardrail: الـ Return Rate/رفض الاستلام والـ AOV.\n"
+      + "احسب الـ Sample Size، واكتب قاعدة القرار قبل ما نبدأ، وسجّلها في Experiment Log.";
+    var cmd = p.exp_calc_command || "الـ Break-even CVR = CVR النهارده؛ استخدم calc في Experiment Coach على الربح لكل زيارة.";
     return { prompt: prompt, cmd: cmd };
   }
 
@@ -267,7 +267,7 @@
     history.replaceState(null, "", url);
     G.copy(url).then(function (ok) {
       var st = $("share-status");
-      st.textContent = ok ? "اتنسخ اللينك. فيه السيناريو بس، من غير النتيجة." : "انسخ اللينك من شريط العنوان.";
+      st.textContent = ok ? "اتنسخ اللينك. فيه الـ Scenario بس، من غير النتيجة." : "انسخ اللينك من شريط العنوان.";
       st.classList.remove("hidden");
     });
   });

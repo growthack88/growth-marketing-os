@@ -17,7 +17,7 @@
     returnCost: "رجوع الشحنة + إعادة التغليف",
     codFeePct: "% من السعر على كل أوردر اتحصّل",
     codFeeFixed: "مبلغ ثابت على كل أوردر اتحصّل",
-    adSpend: "كل صرف الإعلانات في الشهر",
+    adSpend: "كل الـ Ad Spend في الشهر",
   };
 
   function fmt(n, digits) {
@@ -138,7 +138,7 @@
     setKpi("k-max", fmt(r.maxAdCostPerRegistered), "u-max", r.maxAdCostPerRegistered === null ? "مفيش أوردرات مسجّلة" :
       c + " لكل أوردر مسجّل · بتصرف دلوقتي " + fmt(r.currentAdCostPerRegistered) + " " + c, maxTone);
     setKpi("k-roas", fmt(r.realRoas), null, null, r.realRoas === null ? "" : "");
-    setKpi("k-cpa", fmt(r.realCpa), "u-cpa", r.realCpa === null ? "مفيش متسلّم أو مفيش صرف" : c + " لكل أوردر متسلّم");
+    setKpi("k-cpa", fmt(r.realCpa), "u-cpa", r.realCpa === null ? "مفيش متسلّم أو مفيش Ad Spend" : c + " لكل أوردر متسلّم");
     setKpi("k-be", r.breakEvenDeliveryPct === null ? "—" : fmt(r.breakEvenDeliveryPct, 1) + "%", null, null,
       r.breakEvenDeliveryPct === null ? "" : (r.breakEvenDeliveryPct > r.input.deliverPct ? "bad" : "good"));
     $("k-be-now").textContent = fmt(r.input.deliverPct, 1);
@@ -146,8 +146,8 @@
 
     const u = r.units;
     $("funnel").textContent = fmt(u.registered, 1) + " مسجّل ← " + fmt(u.confirmed, 1) + " مؤكد ← " +
-      fmt(u.delivered, 1) + " متسلّم + " + fmt(u.returned, 1) + " مرتجع · الإيراد " + fmt(r.revenue, 0) + " " + c +
-      " · الربح قبل الإعلانات " + fmt(r.contributionBeforeAds, 0) + " " + c;
+      fmt(u.delivered, 1) + " متسلّم + " + fmt(u.returned, 1) + " مرتجع · الـ Revenue " + fmt(r.revenue, 0) + " " + c +
+      " · الـ Profit before Ads " + fmt(r.contributionBeforeAds, 0) + " " + c;
 
     const alloc = $("alloc");
     alloc.textContent = "";

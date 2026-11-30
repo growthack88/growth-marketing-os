@@ -4,12 +4,12 @@
   "use strict";
 
   var SECTION_LABELS = [
-    ["hypothesis", "الفرضية", "Hypothesis"],
+    ["hypothesis", "", "Hypothesis"],
     ["change", "التغيير", "Change"],
-    ["metric", "المؤشر وقاعدة القرار", "Metric"],
+    ["metric", "الـ Metric وقاعدة القرار", "Metric"],
     ["result", "النتيجة", "Result"],
-    ["alternative_explanations", "تفسيرات بديلة", "Alternative explanations"],
-    ["evidence_sufficiency", "قوة الدليل", "Evidence sufficiency"],
+    ["alternative_explanations", "", "Alternative Explanations"],
+    ["evidence_sufficiency", "", "Evidence Level"],
     ["next_test_inherits", "التجربة الجاية تورث إيه", "What the next test inherits"]
   ];
 
@@ -89,7 +89,7 @@
       det.appendChild(el("summary", {}, "التفاصيل · Details"));
       var dl = el("dl", { lang: "en" });
       SECTION_LABELS.forEach(function (s) {
-        dl.appendChild(el("dt", {}, s[2] + " · " + s[1]));
+        dl.appendChild(el("dt", {}, s[1] ? s[2] + " · " + s[1] : s[2]));
         dl.appendChild(el("dd", {}, (c.sections || {})[s[0]] || "—"));
       });
       det.appendChild(dl);

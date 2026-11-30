@@ -28,7 +28,7 @@
   </header>
 
   <h1>فاضل كام من الأوردر؟</h1>
-  <p class="lead">في الدفع عند الاستلام، مش كل أوردر بيتسجل بيتحول فلوس. حط أرقامك وشوف الربح الحقيقي بعد التأكيد والتوصيل والمرتجع والإعلانات، وأقصى تكلفة إعلان تقدر تدفعها في الأوردر.</p>
+  <p class="lead">في الدفع عند الاستلام، مش كل أوردر بيتسجل بيتحول فلوس. حط أرقامك وشوف الربح الحقيقي بعد التأكيد والتوصيل والمرتجع والإعلانات، وأقصى CPA تقدر تدفعه في الأوردر.</p>
   <p class="note" id="demo-note">الأرقام اللي ظاهرة دلوقتي مثال تعليمي (DEMO DATA — fictional) مش بيانات متجر حقيقي. غيّرها بأرقامك. مفيش حاجة بتتبعت لأي سيرفر.</p>
 
   <form id="form" class="card" novalidate autocomplete="off">
@@ -38,7 +38,7 @@
       <input id="cur" name="cur" maxlength="8" value="EGP" style="max-width:110px" aria-label="العملة">
     </div>
     <div class="row" style="margin-top:12px">
-      <button type="button" id="share">انسخ لينك السيناريو</button>
+      <button type="button" id="share">انسخ لينك الـ Scenario</button>
       <button type="button" class="secondary" id="demo">رجّع المثال</button>
       <button type="button" class="secondary" id="clear">امسح الخانات</button>
       <span id="share-msg" class="hint" role="status" aria-live="polite"></span>
@@ -53,12 +53,12 @@
   <section id="results" aria-live="polite">
     <h2>النتيجة في الشهر</h2>
     <div class="kpis">
-      <div class="card"><div class="label">الربح بعد الإعلانات (في الشهر)</div><div class="kpi" id="k-after">—</div><div class="unit" id="u-after"></div></div>
+      <div class="card"><div class="label">الـ Profit after Ads (في الشهر)</div><div class="kpi" id="k-after">—</div><div class="unit" id="u-after"></div></div>
       <div class="card"><div class="label">الربح لكل أوردر متسلّم</div><div class="kpi" id="k-per">—</div><div class="unit" id="u-per"></div></div>
-      <div class="card"><div class="label">أقصى تكلفة إعلان لكل أوردر مسجّل (نقطة التعادل)</div><div class="kpi" id="k-max">—</div><div class="unit" id="u-max"></div></div>
-      <div class="card"><div class="label">Real ROAS (إيراد المتسلّم ÷ الصرف)</div><div class="kpi" id="k-roas">—</div><div class="unit">مرة</div></div>
-      <div class="card"><div class="label">Real CPA (الصرف ÷ المتسلّم)</div><div class="kpi" id="k-cpa">—</div><div class="unit" id="u-cpa"></div></div>
-      <div class="card"><div class="label">نسبة التوصيل اللي عندها تتعادل</div><div class="kpi" id="k-be">—</div><div class="unit">% من المؤكد (عندك دلوقتي <span id="k-be-now" class="num"></span>%)</div></div>
+      <div class="card"><div class="label">أقصى CPA لكل أوردر مسجّل (Break-even CPA)</div><div class="kpi" id="k-max">—</div><div class="unit" id="u-max"></div></div>
+      <div class="card"><div class="label">Real ROAS (الـ Revenue من المتسلّم ÷ الـ Ad Spend)</div><div class="kpi" id="k-roas">—</div><div class="unit">مرة</div></div>
+      <div class="card"><div class="label">Real CPA (الـ Ad Spend ÷ المتسلّم)</div><div class="kpi" id="k-cpa">—</div><div class="unit" id="u-cpa"></div></div>
+      <div class="card"><div class="label">الـ Break-even Delivery Rate</div><div class="kpi" id="k-be">—</div><div class="unit">% من المؤكد (عندك دلوقتي <span id="k-be-now" class="num"></span>%)</div></div>
     </div>
     <div id="warnings" class="card hidden"><ul></ul></div>
 
@@ -74,20 +74,20 @@
       <p class="note">تكلفة المنتج على المتسلّم بس، على افتراض إن المرتجع بيرجع المخزن ويتباع تاني. لو المرتجع بيبوظ، زوّد تكلفته على «تكلفة المرتجع».</p>
     </div>
 
-    <h2>لو نسبة التوصيل اتغيرت؟</h2>
+    <h2>لو الـ Delivery Rate اتغير؟</h2>
     <div class="card table-wrap">
       <table>
-        <thead><tr><th>التوصيل (% من المؤكد)</th><th>متسلّم</th><th>الربح بعد الإعلانات</th><th>لكل متسلّم</th><th>Real ROAS</th></tr></thead>
+        <thead><tr><th>الـ Delivery Rate (% من المؤكد)</th><th>متسلّم</th><th>الـ Profit after Ads</th><th>لكل متسلّم</th><th>Real ROAS</th></tr></thead>
         <tbody id="sens"></tbody>
       </table>
-      <p class="note">نفس كل أرقامك، والمتغير الوحيد هو نسبة التوصيل. الصف المظلّل هو وضعك دلوقتي.</p>
+      <p class="note">نفس كل أرقامك، والمتغير الوحيد هو الـ Delivery Rate. الصف المظلّل هو وضعك دلوقتي.</p>
     </div>
 
     <details class="card">
       <summary>نفس الحساب في سطر أوامر (ads_calc.py)</summary>
       <p class="hint">الأداة دي بتستخدم نفس معادلات <code>skills/mena-ads/scripts/ads_calc.py</code>. نفس الأرقام تدّي نفس الـ Real ROAS والـ Real CPA والربح:</p>
       <pre id="cli"></pre>
-      <p class="hint">real_roas = Real ROAS · real_cpa = Real CPA · net_profit = الربح بعد الإعلانات · breakeven_cpa_per_placed_order = أقصى تكلفة إعلان لكل أوردر مسجّل. النسب بتتكتب كسور (0.85) عشان ads_calc بيقرا رسوم «0.5» على إنها 50%.</p>
+      <p class="hint">real_roas = Real ROAS · real_cpa = Real CPA · net_profit = الـ Profit after Ads · breakeven_cpa_per_placed_order = أقصى CPA لكل أوردر مسجّل. النسب بتتكتب كسور (0.85) عشان ads_calc بيقرا رسوم «0.5» على إنها 50%.</p>
     </details>
   </section>
 

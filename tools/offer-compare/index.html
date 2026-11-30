@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>خصم ولا شحن مجاني ولا Bundle؟ · Growth Marketing OS</title>
-<meta name="description" content="قارن الخصم والشحن المجاني والـBundle بالربح لكل 100 زيارة، مع حساب الدفع عند الاستلام والمرتجعات. أداة تعليمية مجانية، بدون تسجيل.">
+<title>Discount ولا Free Shipping ولا Bundle؟ · Growth Marketing OS</title>
+<meta name="description" content="قارن الـ Discount والـ Free Shipping والـ Bundle بالربح لكل 100 زيارة، مع حساب الدفع عند الاستلام والمرتجعات. أداة تعليمية مجانية، بدون تسجيل.">
 <link rel="stylesheet" href="../shared/base.css">
 <style>
   .offer-card h3 { margin: 0 0 8px; font-size: 1rem; }
@@ -27,7 +27,7 @@
     <a href="../../skills/offer-lab/SKILL.md">Offer Lab</a>
   </header>
 
-  <h1>خصم ولا شحن مجاني ولا Bundle؟</h1>
+  <h1>Discount ولا Free Shipping ولا Bundle؟</h1>
   <p class="lead">قارن العروض بالفلوس اللي بتفضل معاك لكل 100 زيارة، مش بعدد الطلبات. الأداة بتحسب المرتجعات ورفض الاستلام (COD) وتكلفة الشحن، وبتقولك الـCVR لازم يطلع قد إيه علشان العرض يغطي نفسه.</p>
   <p class="demo" id="demo-note">الأرقام المكتوبة دلوقتي <strong>أرقام تعليمية خيالية (DEMO DATA — fictional)</strong>. حط أرقامك أنت.</p>
 
@@ -37,14 +37,14 @@
       <div><label for="currency">العملة</label><input id="currency" type="text" maxlength="6"></div>
       <div><label for="price">سعر القطعة<span class="hint">اللي العميل بيدفعه</span></label><input id="price" type="number" step="any" min="0" inputmode="decimal"></div>
       <div><label for="product_cost">تكلفة القطعة<span class="hint">تكلفة المنتج واصل</span></label><input id="product_cost" type="number" step="any" min="0" inputmode="decimal"></div>
-      <div><label for="units_per_order">قطع في الطلب<span class="hint">متوسط</span></label><input id="units_per_order" type="number" step="any" min="0" inputmode="decimal"></div>
+      <div><label for="units_per_order">قطع في الطلب<span class="hint">في المتوسط</span></label><input id="units_per_order" type="number" step="any" min="0" inputmode="decimal"></div>
       <div><label for="shipping_cost">تكلفة الشحن عليك<span class="hint">لكل طلب، بتدفعها حتى لو رجع</span></label><input id="shipping_cost" type="number" step="any" min="0" inputmode="decimal"></div>
       <div><label for="shipping_fee">الشحن اللي العميل بيدفعه<span class="hint">لكل طلب (0 لو مجاني)</span></label><input id="shipping_fee" type="number" step="any" min="0" inputmode="decimal"></div>
-      <div><label for="payment_fee">رسوم الدفع / التحصيل %<span class="hint">من المبلغ المحصّل</span></label><input id="payment_fee" type="number" step="any" min="0" max="100" inputmode="decimal"></div>
-      <div><label for="return_rate">نسبة المرتجع + رفض الاستلام %<span class="hint">من الطلبات المسجّلة</span></label><input id="return_rate" type="number" step="any" min="0" max="100" inputmode="decimal"></div>
+      <div><label for="payment_fee">رسوم الدفع / الـ COD Fee %<span class="hint">من المبلغ المحصّل</span></label><input id="payment_fee" type="number" step="any" min="0" max="100" inputmode="decimal"></div>
+      <div><label for="return_rate">الـ Return Rate + رفض الاستلام %<span class="hint">من الطلبات المسجّلة</span></label><input id="return_rate" type="number" step="any" min="0" max="100" inputmode="decimal"></div>
       <div><label for="return_cost">تكلفة الطلب الراجع<span class="hint">شحن الرجوع والتعامل معاه</span></label><input id="return_cost" type="number" step="any" min="0" inputmode="decimal"></div>
-      <div><label for="cvr">نسبة التحويل CVR %<span class="hint">طلبات ÷ زيارات</span></label><input id="cvr" type="number" step="any" min="0" max="100" inputmode="decimal"></div>
-      <div><label for="ad_cost_per_visit">تكلفة الإعلان لكل زيارة<span class="hint">اختياري (CPC ÷ نسبة الوصول للصفحة)</span></label><input id="ad_cost_per_visit" type="number" step="any" min="0" inputmode="decimal"></div>
+      <div><label for="cvr">الـ Conversion Rate (CVR) %<span class="hint">طلبات ÷ زيارات</span></label><input id="cvr" type="number" step="any" min="0" max="100" inputmode="decimal"></div>
+      <div><label for="ad_cost_per_visit">الـ Ad Spend لكل زيارة<span class="hint">اختياري (CPC ÷ نسبة الوصول للصفحة)</span></label><input id="ad_cost_per_visit" type="number" step="any" min="0" inputmode="decimal"></div>
     </div>
   </section>
 
@@ -62,12 +62,12 @@
   <section class="card">
     <h2>4 · شارك أو جهّز التجربة</h2>
     <div class="row">
-      <button id="share" type="button">انسخ لينك السيناريو</button>
+      <button id="share" type="button">انسخ لينك الـ Scenario</button>
       <button id="exp" type="button" class="secondary">جهّز التجربة في Experiment Coach</button>
     </div>
     <p id="share-status" class="note hidden"></p>
     <div id="exp-out" class="hidden">
-      <p class="note">الـPrompt ده ابعته لـExperiment Coach، والأمر يحسبلك حجم العينة من المستودع.</p>
+      <p class="note">الـPrompt ده ابعته لـExperiment Coach، والأمر يحسبلك الـ Sample Size من المستودع.</p>
       <pre class="box" id="exp-prompt"></pre>
       <pre class="box" id="exp-cmd"></pre>
       <button id="exp-copy" type="button" class="secondary">انسخ الـPrompt والأمر</button>
@@ -88,7 +88,7 @@
   </section>
 
   <footer>
-    أداة تعليمية. مفيش أي بيانات بتتبعت لأي سيرفر؛ اللينك فيه السيناريو بس. جزء من <a href="https://github.com/growthack88/growth-marketing-os">Growth Marketing OS</a> · MIT · Mahmoud Omar.
+    أداة تعليمية. مفيش أي بيانات بتتبعت لأي سيرفر؛ اللينك فيه الـ Scenario بس. جزء من <a href="https://github.com/growthack88/growth-marketing-os">Growth Marketing OS</a> · MIT · Mahmoud Omar.
   </footer>
 </main>
 <script src="../shared/share.js"></script>

@@ -32,13 +32,13 @@
     { key: "price", ar: "سعر البيع", en: "Selling price", unit: "money", basis: "delivered", required: true, positive: true },
     { key: "cogs", ar: "تكلفة المنتج", en: "Product cost", unit: "money", basis: "delivered", required: true },
     { key: "orders", ar: "الأوردرات المسجّلة في الشهر", en: "Registered orders per month", unit: "orders", basis: "registered", required: true },
-    { key: "confirmPct", ar: "نسبة التأكيد", en: "Confirmation rate", unit: "% of registered", basis: "registered", required: true, pct: true },
-    { key: "deliverPct", ar: "نسبة التوصيل", en: "Delivery rate", unit: "% of confirmed", basis: "confirmed", required: true, pct: true },
+    { key: "confirmPct", ar: "Confirmation Rate", en: "Confirmation rate", unit: "% of registered", basis: "registered", required: true, pct: true },
+    { key: "deliverPct", ar: "Delivery Rate", en: "Delivery rate", unit: "% of confirmed", basis: "confirmed", required: true, pct: true },
     { key: "shipping", ar: "شحن الذهاب", en: "Outbound shipping", unit: "money", basis: "confirmed" },
     { key: "returnCost", ar: "تكلفة المرتجع", en: "Return / RTO cost", unit: "money", basis: "returned" },
-    { key: "codFeePct", ar: "رسوم التحصيل %", en: "Collection / COD fee %", unit: "% of price", basis: "delivered", pct: true },
-    { key: "codFeeFixed", ar: "رسوم التحصيل الثابتة", en: "Collection / COD fee (fixed)", unit: "money", basis: "delivered" },
-    { key: "adSpend", ar: "صرف الإعلانات في الشهر", en: "Ad spend per month", unit: "money", basis: "registered", required: true },
+    { key: "codFeePct", ar: "COD Fee %", en: "Collection / COD fee %", unit: "% of price", basis: "delivered", pct: true },
+    { key: "codFeeFixed", ar: "الـ COD Fee الثابتة", en: "Collection / COD fee (fixed)", unit: "money", basis: "delivered" },
+    { key: "adSpend", ar: "الـ Ad Spend في الشهر", en: "Ad spend per month", unit: "money", basis: "registered", required: true },
   ];
 
   /** Demo defaults = the `cod` example in skills/mena-ads/SKILL.md plus the 3% fee from its `breakeven` example.
@@ -114,22 +114,22 @@
       { key: "product", ar: "تكلفة المنتج", en: "Product cost", basis: "delivered", perUnit: x.cogs, units: D, total: costs.product },
       { key: "shipping", ar: "شحن الذهاب", en: "Outbound shipping", basis: "confirmed", perUnit: x.shipping, units: C, total: costs.shipping },
       { key: "returns", ar: "تكلفة المرتجع", en: "Return / RTO cost", basis: "returned", perUnit: x.returnCost, units: F, total: costs.returns },
-      { key: "codFee", ar: "رسوم التحصيل", en: "Collection / COD fee", basis: "delivered", perUnit: feePerDelivered, units: D, total: costs.codFee },
+      { key: "codFee", ar: "COD Fee", en: "Collection / COD fee", basis: "delivered", perUnit: feePerDelivered, units: D, total: costs.codFee },
       { key: "ads", ar: "الإعلانات", en: "Ad spend", basis: "registered", perUnit: div(x.adSpend, R), units: R, total: costs.ads },
     ];
 
     const warnings = [];
     const warn = (code, ar, en) => warnings.push({ code, ar, en });
-    if (R === 0) warn("zero_orders", "مفيش أوردرات مسجّلة: الأرقام لكل أوردر مش محسوبة، والصرف كله خسارة.",
+    if (R === 0) warn("zero_orders", "مفيش أوردرات مسجّلة: الأرقام لكل أوردر مش محسوبة، والـ Ad Spend كله خسارة.",
       "No registered orders: per-order numbers are undefined and all ad spend is a loss.");
-    else if (D === 0) warn("zero_delivered", "مفيش أوردرات متسلّمة (التأكيد أو التوصيل = 0): مفيش إيراد، والشحن والمرتجع والإعلانات خسارة.",
+    else if (D === 0) warn("zero_delivered", "مفيش أوردرات متسلّمة (الـ Confirmation Rate أو الـ Delivery Rate = 0): مفيش Revenue، والشحن والمرتجع والإعلانات خسارة.",
       "No delivered orders (confirmation or delivery is 0): no revenue; shipping, returns and ads are all loss.");
     if (unitMargin <= 0) warn("negative_unit_margin", "الأوردر المتسلّم نفسه خسران قبل الإعلانات: صلّح السعر أو التكاليف الأول.",
       "Each delivered order loses money before ads: fix price or costs first.");
     if (R > 0 && beforeAds <= 0) warn("loses_before_ads", "الأوردر المسجّل خسران حتى من غير إعلانات: مفيش CPA ينفع.",
       "Each registered order loses money even before ads: no CPA can work.");
     else if (afterAds < 0) warn("loss_after_ads", "خسارة بعد الإعلانات.", "Loss after ads.");
-    if (beDelivery !== null && beDelivery > 100) warn("be_delivery_unreachable", "حتى لو كل الأوردرات المؤكدة اتسلّمت، مش هتغطي الصرف ده.",
+    if (beDelivery !== null && beDelivery > 100) warn("be_delivery_unreachable", "حتى لو كل الأوردرات المؤكدة اتسلّمت، مش هتغطي الـ Ad Spend ده.",
       "Even 100% delivery would not cover this ad spend.");
 
     return {

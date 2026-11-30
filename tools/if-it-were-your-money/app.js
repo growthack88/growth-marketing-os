@@ -51,7 +51,7 @@
     const d = G.dashboardView(c);
     const dash = $("dash");
     dash.textContent = "";
-    kpi(dash, "الصرف", fmt(d.spend, 0), c.currency + " في " + c.days + " يوم");
+    kpi(dash, "الـ Ad Spend", fmt(d.spend, 0), c.currency + " في " + c.days + " يوم");
     kpi(dash, "Purchases", fmt(d.purchases, 0), "حسب المنصة");
     kpi(dash, "ROAS", fmt(d.roas), "مرة · حسب المنصة");
     kpi(dash, "CPA", fmt(d.cpa), c.currency + " لكل Purchase");
@@ -118,16 +118,16 @@
     const box = $("truth");
     box.textContent = "";
     const cur = c.currency;
-    kpi(box, "الربح بعد الإعلانات", fmt(t.contributionAfterAds, 0), cur + " في " + c.days + " يوم", t.contributionAfterAds < 0 ? "bad" : "good");
-    kpi(box, "Real ROAS", fmt(t.realRoas), "مرة · إيراد المتسلّم ÷ الصرف");
+    kpi(box, "الـ Profit after Ads", fmt(t.contributionAfterAds, 0), cur + " في " + c.days + " يوم", t.contributionAfterAds < 0 ? "bad" : "good");
+    kpi(box, "Real ROAS", fmt(t.realRoas), "مرة · الـ Revenue من المتسلّم ÷ الـ Ad Spend");
     kpi(box, "Real CPA", fmt(t.realCpa), cur + " لكل أوردر متسلّم");
-    kpi(box, "أقصى تكلفة إعلان لكل أوردر مسجّل", fmt(t.maxAdCostPerRegistered), cur + " · المصروف فعلًا " + fmt(t.currentAdCostPerRegistered) + " " + cur,
+    kpi(box, "أقصى CPA لكل أوردر مسجّل", fmt(t.maxAdCostPerRegistered), cur + " · المصروف فعلًا " + fmt(t.currentAdCostPerRegistered) + " " + cur,
       t.maxAdCostPerRegistered !== null && t.currentAdCostPerRegistered > t.maxAdCostPerRegistered ? "bad" : "good");
     const u = t.units;
     $("truth-funnel").textContent = fmt(u.registered, 1) + " مسجّل في المتجر ← " + fmt(u.confirmed, 1) + " مؤكد ← " +
-      fmt(u.delivered, 1) + " متسلّم + " + fmt(u.returned, 1) + " مرتجع · الإيراد الحقيقي " + fmt(t.revenue, 0) + " " + cur +
+      fmt(u.delivered, 1) + " متسلّم + " + fmt(u.returned, 1) + " مرتجع · الـ Revenue الحقيقي " + fmt(t.revenue, 0) + " " + cur +
       " · المنتج " + fmt(t.costs.product, 0) + " · الشحن " + fmt(t.costs.shipping, 0) + " · المرتجع " + fmt(t.costs.returns, 0) +
-      " · التحصيل " + fmt(t.costs.codFee, 0) + " · الإعلانات " + fmt(t.costs.ads, 0) + " (" + cur + ")";
+      " · الـ COD Fee " + fmt(t.costs.codFee, 0) + " · الإعلانات " + fmt(t.costs.ads, 0) + " (" + cur + ")";
 
     const cmp = $("compare");
     cmp.classList.toggle("hidden", !state.friend);
