@@ -134,3 +134,8 @@ GrowthLab is a separate simulation app that rehearses launches and messages on s
 - Pass lines depend on your economics; when you don't know a number, it marks it as an assumption for a test to replace.
 - Small pre-launch samples give directional answers with wide ranges. The skill shows the range instead of hiding it.
 - It won't predict conversion rates or lifts. No one can do that honestly before a test.
+
+---
+
+📱 **Growth Hack Academy app — free on [App Store](https://apps.apple.com/app/id6833508421) · [Google Play](https://play.google.com/store/apps/details?id=com.growthhackacademy.app)**: tracks, lessons and tools to learn growth on your phone.
+<p dir="rtl">📱 حمّل تطبيق Growth Hack Academy مجانًا على <a href="https://apps.apple.com/app/id6833508421">App Store</a> و<a href="https://play.google.com/store/apps/details?id=com.growthhackacademy.app">Google Play</a>: مسارات ودروس وأدوات تتعلّم بيها الـ Growth من موبايلك.</p>

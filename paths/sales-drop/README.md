@@ -72,3 +72,8 @@ Use growth-context.md for currency, timezone and what counts as a sale. No numbe
 - Then it shows the store totals for all days (the orders on gap days are real), the QA-adjusted decomposition, and — if a gap was found — the raw decomposition you would have trusted, so you can see how wrong it was.
 
 Tested end to end by [tests/test_path_sales_drop.py](../../tests/test_path_sales_drop.py) (the report must list the tracking gap first, then the decomposition, and the committed report must match a fresh run).
+
+---
+
+📱 **Growth Hack Academy app — free on [App Store](https://apps.apple.com/app/id6833508421) · [Google Play](https://play.google.com/store/apps/details?id=com.growthhackacademy.app)**: tracks, lessons and tools to learn growth on your phone.
+<p dir="rtl">📱 حمّل تطبيق Growth Hack Academy مجانًا على <a href="https://apps.apple.com/app/id6833508421">App Store</a> و<a href="https://play.google.com/store/apps/details?id=com.growthhackacademy.app">Google Play</a>: مسارات ودروس وأدوات تتعلّم بيها الـ Growth من موبايلك.</p>

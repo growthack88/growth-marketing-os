@@ -118,3 +118,8 @@ Self-check: `python3 paths/weekly-growth-meeting/weekly.py selftest`. Tests: [`t
 3. Every decision has one owner and a date. No owner = not a decision.
 4. One next experiment leaves the room with an owner and a due date.
 5. Open items carry over until someone closes them in `decisions.csv`.
+
+---
+
+📱 **Growth Hack Academy app — free on [App Store](https://apps.apple.com/app/id6833508421) · [Google Play](https://play.google.com/store/apps/details?id=com.growthhackacademy.app)**: tracks, lessons and tools to learn growth on your phone.
+<p dir="rtl">📱 حمّل تطبيق Growth Hack Academy مجانًا على <a href="https://apps.apple.com/app/id6833508421">App Store</a> و<a href="https://play.google.com/store/apps/details?id=com.growthhackacademy.app">Google Play</a>: مسارات ودروس وأدوات تتعلّم بيها الـ Growth من موبايلك.</p>

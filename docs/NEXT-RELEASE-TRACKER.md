@@ -59,3 +59,8 @@ Status as of 2026-11-30, branch `feat/next-release`. Every row was built, run an
 - First real failed experiment: needs verifiable, publishable numbers from the owner.
 - Tools are ready for GitHub Pages but not published (publishing is outside this release task).
 - Content Studio does not transcribe audio itself; it uses the host's transcription or asks for a transcript.
+
+---
+
+📱 **Growth Hack Academy app — free on [App Store](https://apps.apple.com/app/id6833508421) · [Google Play](https://play.google.com/store/apps/details?id=com.growthhackacademy.app)**: tracks, lessons and tools to learn growth on your phone.
+<p dir="rtl">📱 حمّل تطبيق Growth Hack Academy مجانًا على <a href="https://apps.apple.com/app/id6833508421">App Store</a> و<a href="https://play.google.com/store/apps/details?id=com.growthhackacademy.app">Google Play</a>: مسارات ودروس وأدوات تتعلّم بيها الـ Growth من موبايلك.</p>

@@ -57,3 +57,8 @@ No real case is invented to fill the bank. Until a real one is published, the on
 
 - [Experiment Coach](../skills/experiment-coach/SKILL.md) — `postmortem` writes most of a case for you; `readout` checks the result against the rule.
 - [Growth Strategy](../skills/growth-strategy/SKILL.md) — every experiment it designs ends with a stop line; a stopped test can come here.
+
+---
+
+📱 **Growth Hack Academy app — free on [App Store](https://apps.apple.com/app/id6833508421) · [Google Play](https://play.google.com/store/apps/details?id=com.growthhackacademy.app)**: tracks, lessons and tools to learn growth on your phone.
+<p dir="rtl">📱 حمّل تطبيق Growth Hack Academy مجانًا على <a href="https://apps.apple.com/app/id6833508421">App Store</a> و<a href="https://play.google.com/store/apps/details?id=com.growthhackacademy.app">Google Play</a>: مسارات ودروس وأدوات تتعلّم بيها الـ Growth من موبايلك.</p>
