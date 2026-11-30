@@ -1,0 +1,137 @@
+name: Failed experiment
+description: Share a growth experiment that didn't work, with real numbers, for the failed-experiments bank.
+title: "[Failed experiment] "
+labels: ["failed-experiment"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for sharing a failure: it saves the next team money. The fields match `failed-experiments/CASE_TEMPLATE.md`.
+        Real numbers only, from your own data, that you have the right to publish. Round or index them if needed and say so. No client names without written permission.
+  - type: input
+    id: title
+    attributes:
+      label: Title
+      description: The change and the market, in a few words.
+      placeholder: Free-shipping threshold on a COD store in Egypt
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - acquisition
+        - activation
+        - conversion
+        - retention
+        - monetization
+        - pricing
+        - referral
+        - content
+        - other
+    validations:
+      required: true
+  - type: input
+    id: market
+    attributes:
+      label: Market
+      description: Country or countries, not just "MENA".
+    validations:
+      required: true
+  - type: input
+    id: business_type
+    attributes:
+      label: Business type
+      placeholder: e-commerce (COD), SaaS, course, agency, B2B services
+    validations:
+      required: true
+  - type: input
+    id: date
+    attributes:
+      label: When did it run? (YYYY-MM)
+    validations:
+      required: true
+  - type: textarea
+    id: hypothesis
+    attributes:
+      label: Hypothesis
+      description: We believe [audience] will [behaviour] if we [change], because [evidence we had then].
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: Change
+      description: What exactly changed, where, for whom, for how long. What stayed the same.
+    validations:
+      required: true
+  - type: textarea
+    id: metric
+    attributes:
+      label: Metric
+      description: The primary metric (with its definition), the guardrail, and the decision rule written BEFORE the test. If there was no written rule, say so.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Result
+      description: Baseline vs test, sample size, period, cost. Units on every number.
+    validations:
+      required: true
+  - type: textarea
+    id: alternative_explanations
+    attributes:
+      label: Alternative explanations
+      description: Seasonality, budget or traffic-mix changes, tracking changes, small sample... Which could you rule out, and how?
+    validations:
+      required: true
+  - type: dropdown
+    id: evidence_level
+    attributes:
+      label: Evidence level
+      description: See the evidence-sufficiency scale in failed-experiments/README.md.
+      options:
+        - E0 · Anecdote
+        - E1 · Directional
+        - E2 · Before/after with a written rule
+        - E3 · Controlled test
+        - E4 · Replicated
+    validations:
+      required: true
+  - type: textarea
+    id: evidence_sufficiency
+    attributes:
+      label: Evidence sufficiency
+      description: Why this level? What made it that strong, and what kept it from the next level?
+    validations:
+      required: true
+  - type: textarea
+    id: next_test_inherits
+    attributes:
+      label: What the next test inherits
+      description: What should the next person keep, avoid, or test differently?
+    validations:
+      required: true
+  - type: input
+    id: evidence_link
+    attributes:
+      label: Evidence link (optional)
+      description: A public post, a screenshot of the export (numbers only, no personal data), or a file you can attach to this issue.
+  - type: input
+    id: contributor
+    attributes:
+      label: Credit as
+      description: Your name or handle, or "anonymous".
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirmation
+    attributes:
+      label: Confirmation
+      options:
+        - label: The numbers are real, come from my own data, and I have the right to publish them (no invented or illustrative figures).
+          required: true
+        - label: There are no client names or personal data in this issue unless I have written permission.
+          required: true

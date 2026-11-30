@@ -1,0 +1,89 @@
+{
+  "schema": "gmos-weekly-carry-over/1",
+  "week": 1,
+  "week_ending": "2026-11-22",
+  "goal": {
+    "metric": "delivered_orders",
+    "target": "300",
+    "deadline": "2026-12-31",
+    "owner": "Mona (growth lead)",
+    "why": "300 delivered orders a week covers fixed costs at today's margin (demo figure)"
+  },
+  "numbers": {
+    "sessions": 18400.0,
+    "orders_placed": 520.0,
+    "confirmation_rate": 0.81,
+    "delivery_rate": 0.56,
+    "delivered_orders": 236.0,
+    "cpa_delivered": 142.0,
+    "second_order_rate_60d": 0.29
+  },
+  "open_decisions": [
+    {
+      "id": "D-1-1",
+      "text": "EXP-07 pass: Roll v2 to all orders",
+      "owner": "Mona",
+      "due": "2026-11-29",
+      "source": "EXP-07 rule",
+      "from_week": 1
+    },
+    {
+      "id": "D-1-2",
+      "text": "EXP-08 in between: Rerun once with one change: Lower the threshold to 400 EGP",
+      "owner": "Hany",
+      "due": "2026-11-29",
+      "source": "EXP-08 rule",
+      "from_week": 1
+    },
+    {
+      "id": "D-1-3",
+      "text": "Find the cause of `cpa_delivered` +10.9% (worse) and report next week",
+      "owner": "Karim",
+      "due": "2026-11-29",
+      "source": "metric move",
+      "from_week": 1
+    }
+  ],
+  "running_experiments": [
+    {
+      "id": "EXP-05",
+      "name": "Trust badges above the COD button",
+      "owner": "Karim",
+      "deadline": "2026-11-27",
+      "sample_needed": "9000",
+      "sample_reached": "5200"
+    },
+    {
+      "id": "EXP-09",
+      "name": "Day-44 win-back WhatsApp (message only)",
+      "owner": "Mona",
+      "deadline": "2026-12-08",
+      "sample_needed": "700",
+      "sample_reached": "300"
+    }
+  ],
+  "next_experiment": {
+    "id": "EXP-10",
+    "name": "UGC video hook: before/after in 3 seconds",
+    "owner": "Karim",
+    "due": "2026-12-06"
+  },
+  "reviewed_experiments": [
+    "EXP-07",
+    "EXP-08"
+  ],
+  "owners": {
+    "Mona": [
+      "D-1-1",
+      "EXP-09"
+    ],
+    "Hany": [
+      "D-1-2"
+    ],
+    "Karim": [
+      "D-1-3",
+      "EXP-05",
+      "EXP-10"
+    ]
+  }
+}

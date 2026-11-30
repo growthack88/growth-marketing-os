@@ -1,0 +1,12 @@
+delivered revenue = sessions × (orders ÷ sessions) × (order value ÷ orders) × (delivered value ÷ order value)
+method: lmdi — LMDI-I: contribution = L(Db, Da) × ln(xb ÷ xa), L(x, y) = (x − y) ÷ (ln x − ln y)
+
+| Factor | Period A | Period B | Change | Contribution | Share of change |
+|---|---|---|---|---|---|
+| Traffic (sessions) | 28,000 | 28,280 | +1.0% | 2,449 | -5% |
+| Conversion (orders ÷ sessions) | 2.00% | 1.91% | -4.5% | -11,401 | 22% |
+| AOV (order value ÷ orders) | 650.0 | 630.0 | -3.1% | -7,693 | 15% |
+| Delivery rate (delivered value ÷ order value) | 75.00% | 65.00% | -13.3% | -35,225 | 68% |
+| **Delivered revenue** | 273,000 | 221,130 | -19.0% | **-51,870** | 100% |
+
+check: sum of contributions − change = 0

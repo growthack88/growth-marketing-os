@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>بنك التجارب الفاشلة · Failed experiments bank</title>
+  <link rel="stylesheet" href="../tools/shared/base.css">
+  <style>
+    .case h3 { margin: 4px 0 6px; font-size: 1.05rem; }
+    .case .meta { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+    .badge.edu { border-color: var(--warn); color: var(--warn); }
+    .case details { margin-top: 6px; }
+    .case summary { cursor: pointer; font-weight: 600; }
+    .case dt { font-weight: 700; margin-top: 10px; }
+    .case dd { margin: 2px 0 0; white-space: pre-line; }
+    .case [lang="en"] { direction: ltr; text-align: left; }
+  </style>
+</head>
+<body>
+<main>
+  <header class="top">
+    <strong>Growth Marketing OS</strong>
+    <a href="README.md">README · طريقة المساهمة</a>
+  </header>
+  <h1>بنك التجارب الفاشلة <span class="hint" lang="en">Failed experiments bank</span></h1>
+  <p class="lead">تجارب نمو ما نجحتش، مكتوبة بقالب واحد: الفرضية، التغيير، المؤشر، النتيجة، التفسيرات البديلة، قوة الدليل، واللي التجربة الجاية تورثه.</p>
+
+  <div class="card">
+    <div class="grid">
+      <div><label for="f-area">المجال <span class="hint">Area</span></label><select id="f-area"></select></div>
+      <div><label for="f-market">السوق <span class="hint">Market</span></label><select id="f-market"></select></div>
+      <div><label for="f-evidence">قوة الدليل <span class="hint">Evidence level</span></label><select id="f-evidence"></select></div>
+      <div><label for="f-q">بحث <span class="hint">Search</span></label><input id="f-q" type="search" placeholder="COD, pricing…"></div>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <label style="display:flex;gap:8px;align-items:center;margin:0;font-weight:400">
+        <input id="f-edu" type="checkbox" checked style="width:auto;min-height:auto"> اعرض الأمثلة التعليمية (خيالية) <span class="hint" lang="en">Show educational (fictional) examples</span>
+      </label>
+    </div>
+  </div>
+
+  <p id="count" class="note" aria-live="polite"></p>
+  <p id="err" class="error hidden"></p>
+  <div id="list"></div>
+
+  <p class="note">الأمثلة المعلّمة «تعليمي» بيانات خيالية للتعلّم، مش نتايج حقيقية. الحالات الحقيقية لازم تكون بأرقام حقيقية مسموح بنشرها. <span lang="en">Cases tagged "educational" are fictional demo data, not real results.</span></p>
+  <footer>MIT · <a href="https://github.com/growthack88/growth-marketing-os">growth-marketing-os</a> · الداتا من <code>cases.js</code> (مولّد من <code>cases/*.md</code>)</footer>
+</main>
+<script src="cases.js"></script>
+<script src="index.js"></script>
+</body>
+</html>

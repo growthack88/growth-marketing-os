@@ -17,11 +17,10 @@ else
 fi
 
 echo; echo "== Script self-tests =="
-for s in skills/*/scripts/*.py; do
-  if grep -q '"selftest"' "$s"; then
-    python3 "$s" selftest >/dev/null && echo "  ✓ $s selftest"
-  fi
+for s in skills/*/scripts/*.py paths/weekly-growth-meeting/weekly.py; do
+  python3 "$s" selftest >/dev/null && echo "  ✓ $s selftest"
 done
+python3 scripts/build_failed_index.py --check
 
 echo; echo "== Links =="
 python3 scripts/check_links.py

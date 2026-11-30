@@ -2,14 +2,14 @@
 
 <div align="center">
 
-<img src="_brand/social-preview.png" alt="Growth Marketing OS — مكتبة مفتوحة المصدر لأدوات التسويق بالذكاء الاصطناعي من محمود عمر: برومبتات، وكلاء، Skills، أدلة عملية وأرقام مرجعية موثّقة بالعربي والإنجليزي" width="100%">
+<img src="_brand/social-preview.png" alt="Growth Marketing OS: مرجع مفتوح المصدر للنمو والتسويق من محمود عمر، فيه Claude Plugins وSkills وأدوات تفاعلية وأدلة عملية بالعربي والإنجليزي" width="100%">
 
 # Growth Marketing OS
 
-**مكتبة مفتوحة المصدر لأدوات التسويق بالذكاء الاصطناعي: برومبتات، Claude Skills، وكلاء، أدلة عملية (Playbooks) وأرقام مرجعية موثّقة، بالعربي والإنجليزي.**
-بناها ويستخدمها [محمود عمر](https://mahmoudomar.com) في حسابات حقيقية للتجارة الإلكترونية والـ SaaS وتوليد العملاء في مصر والخليج والأسواق العالمية.
+**مرجع عملي مفتوح المصدر للنمو والتسويق، لمؤسسي الشركات والمسوقين وأصحاب المتاجر وفرق الوكالات، بالعربي والإنجليزي.**
+تدخل بسؤال تجاري وبياناتك، وتطلع بتحليل أو مادة جاهزة أو قرار تقدر تختبره، وتعرف هتقيس النتيجة إزاي.
 
-[طريقة الاستخدام](HOW-TO-USE.md) · [كتالوج الأصول](#كتالوج-الأصول) · [مركز قيادة الإعلانات](#مركز-قيادة-الإعلانات) · [المساهمة](CONTRIBUTING.md) · [رخصة MIT](LICENSE) · [English](README.md)
+[البداية السريعة](QUICKSTART.md) · [اسأل سؤالك](#اسأل-سؤالك) · [سبع Plugins](#سبع-plugins) · [ثلاث مسارات](#ثلاث-مسارات-كاملة) · [الأدوات](#الأدوات-التفاعلية) · [كتالوج الأصول](#كتالوج-الأصول) · [رخصة MIT](LICENSE) · [English](README.md)
 
 </div>
 
@@ -17,11 +17,17 @@
 
 ## المحتويات
 
+- [اسأل سؤالك](#اسأل-سؤالك)
+- [البداية السريعة](#البداية-السريعة)
+- [سبع Plugins](#سبع-plugins)
+- [ثلاث مسارات كاملة](#ثلاث-مسارات-كاملة)
+- [الأدوات التفاعلية](#الأدوات-التفاعلية)
+- [السياق المشترك وGrowth Strategist](#السياق-المشترك-وgrowth-strategist)
 - [ماذا ستجد هنا](#ماذا-ستجد-هنا)
 - [ابدأ من هنا](#ابدأ-من-هنا)
 - [مركز قيادة الإعلانات](#مركز-قيادة-الإعلانات)
 - [مدرب التجارب](#مدرب-التجارب)
-- [كتالوج الأصول](#كتالوج-الأصول)
+- [كتالوج الأصول](#كتالوج-الأصول) (للمستخدم المتقدم)
 - [خريطة الريبو](#خريطة-الريبو)
 - [كيف يبنى كل أصل](#كيف-يبنى-كل-أصل)
 - [ما الذي لم يكتمل بعد](#ما-الذي-لم-يكتمل-بعد)
@@ -29,21 +35,110 @@
 - [الترخيص والإسناد](#الترخيص-والإسناد)
 - [عن المؤلف](#عن-المؤلف)
 
+## اسأل سؤالك
+
+ابدأ من السؤال اللي عندك فعلًا. كل سطر بيشتغل مع Growth Strategist (هو اللي بيختار الطريق) أو مع الـ Skill المكتوبة قدامه مباشرة.
+
+| سؤالك | اللي بيشتغل | جرّبه على بيانات تجريبية |
+|---|---|---|
+| **«مبيعاتي نزلت»** | فحص القياس الأول ← تفكيك التغيّر (الزيارات × التحويل × متوسط الطلب × التسليم) ← أقوى سبب البيانات بتدعمه ← أول فحص أو تجربة | [المسار 1](paths/sales-drop/README.md) · `bash paths/sales-drop/run.sh` |
+| **«راجع إعلاني»** | أمر `decide` في [MENA Ads](skills/mena-ads/SKILL.md): كبّر / ثبّت / افحص / وقّف على أساس الأوردرات المُسلَّمة، مع الدليل المطلوب ووصف الـ Creative الجاي | [مثال](skills/mena-ads/examples/) |
+| **«راجع صفحة الـ Landing»** | الـ Skill ‏[CRO Audit](skills/cro-audit/SKILL.md): لقطات الموبايل، تطابق الإعلان مع الصفحة، الصفحة والـ Checkout، وكل ملاحظة متصنّفة «ملاحظة من الشكل» أو «مدعومة بالبيانات»، وبتتحوّل لتغيير + مقياس + حماية | [مثال](skills/cro-audit/examples/demo-audit-output.md) |
+| **«أرقامي مش راكبة على بعض»** | الـ Skill ‏[Analytics & Measurement](skills/analytics-measurement/SKILL.md): مشتريات متكررة، عملة وتوقيت، مطابقة المنصة مع المتجر مع GA4، والفرق اللي مالوش تفسير بيتقال بوضوح | [أمثلة](skills/analytics-measurement/examples/) |
+| **«اكتب محتوى من خبرتي»** | الـ Skill ‏[Content Studio](skills/content-studio/SKILL.md): أفكار من ملاحظاتك أو تفريغ رسالة صوتية، مسودات بصوتك (مصري، عربي أبيض، إنجليزي)، وفاحص ادعاءات بيعلّم على أي رقم أو قصة مش موجودة في مصادرك | [أمثلة](skills/content-studio/examples/) |
+| **«ساعدني أختار تجربة نمو»** | ‏[Growth Strategy](skills/growth-strategy/SKILL.md) ← [Experiment Coach](skills/experiment-coach/SKILL.md): عنق الزجاجة، قائمة تجارب مرتّبة، وتجربة واحدة بجمهورها وفرضيتها ومسؤولها وتكلفتها وقاعدة قرارها | [شرح خطوة بخطوة](skills/growth-strategy/examples/demo-walkthrough.md) |
+
+## البداية السريعة
+
+<div dir="ltr">
+
+```text
+/plugin marketplace add growthack88/growth-marketing-os
+/plugin install growth-os@growth-marketing-os
+```
+
+</div>
+
+بعدها انسخ ملف `context/growth-context.template.md` لمشروعك باسم `growth-context.md`، واسأل بكلامك. مش بتستخدم Claude Code؟ بعد ما تعمل Clone للريبو شغّل `bash paths/sales-drop/run.sh`، أو استخدم [الوضع اليدوي (انسخ والصق)](skills/growth-strategist/references/manual-mode.md) في ChatGPT أو Gemini. الخطوات كاملة بالعربي والإنجليزي: **[QUICKSTART.md](QUICKSTART.md)**.
+
+## سبع Plugins
+
+ثبّت كل حاجة مرة واحدة بـ `growth-os`، أو مجال واحد بس بـ `/plugin install <name>@growth-marketing-os`. كل Plugin معاها الـ Skill المشتركة [growth-context](skills/growth-context/SKILL.md).
+
+| المجال | الـ Plugin | الـ Skills | بتديك إيه |
+|---|---|---|---|
+| أ. أبحاث العميل والسوق | `customer-research` | ‏[customer-research](skills/customer-research/SKILL.md) + 5 Skills من المجتمع | صوت العميل وكل استنتاج مربوط برقم الاقتباس بتاعه، الدوافع، الاعتراضات، البدائل، JTBD، العميل المثالي (ICP)، عروض المنافسين، وافتراضات التسعير |
+| ب. استوديو المحتوى | `content-studio` | ‏[content-studio](skills/content-studio/SKILL.md)، [arabic-copy-localizer](skills/arabic-copy-localizer/SKILL.md)، [conversion-copywriter](skills/conversion-copywriter/SKILL.md) | استراتيجية مربوطة بهدف، من ملاحظاتك لـ LinkedIn ونشرة بريدية وScript فيديو وصفحة SEO، ملف صوتك ككاتب، وفحص الادعاءات |
+| ج. تحسين التحويل والعروض | `cro-offers` | ‏[cro-audit](skills/cro-audit/SKILL.md)، [offer-lab](skills/offer-lab/SKILL.md)، [funnel-decomposition](skills/funnel-decomposition/SKILL.md) | مراجعة الصفحة والـ Checkout، تطابق الإعلان مع الصفحة، والخصم مقابل الشحن المجاني مقابل الـ Bundle على أساس الهامش لكل 100 زيارة |
+| د. الإعلانات المدفوعة والـ Creative | `mena-ads` | ‏[mena-ads](skills/mena-ads/SKILL.md) + Skills الـ COD والكتابة والشراء الإعلاني والأرقام المرجعية | مراجعات، كبّر / ثبّت / افحص / وقّف، تشبّع الإعلان، كلمات البحث، ROAS على الأوردرات المُسلَّمة، CTWA، ونص إعلاني عربي حسب اللهجة |
+| هـ. التحليلات والقياس | `analytics-measurement` | ‏[analytics-measurement](skills/analytics-measurement/SKILL.md) | خطة تتبّع، قاموس الأحداث (Events)، مشتريات متكررة، مطابقة الأرقام، نوافذ الإسناد (Attribution)، الشرائح الزمنية (Cohorts)، وتقرير أسبوعي |
+| و. دورة حياة العميل والاحتفاظ | `lifecycle-retention` | ‏[lifecycle-retention](skills/lifecycle-retention/SKILL.md) + Skills الـ Churn والـ Onboarding | حدث التفعيل، الوقت لتاني شراء، الوقت لأول قيمة، Email وWhatsApp وPush، واسترجاع العملاء بمجموعة Holdout |
+| ز. استراتيجية النمو والتوزيع | `growth-strategy` | ‏[growth-strategy](skills/growth-strategy/SKILL.md)، [partner-map](skills/partner-map/SKILL.md)، [experiment-coach](skills/experiment-coach/SKILL.md) | عنق الزجاجة، اقتصاديات كل قناة، الشركاء والـ White-label، تجارب مرتّبة، وتجربة جاية واحدة واضحة |
+
+ثبّت مجال واحد في خطوة واحدة (Claude Code إصدار 2.1.275 أو أحدث):
+
+<div dir="ltr">
+
+```text
+/plugin install growth-strategist --marketplace growthack88/growth-marketing-os
+/plugin install customer-research --marketplace growthack88/growth-marketing-os
+/plugin install content-studio --marketplace growthack88/growth-marketing-os
+/plugin install cro-offers --marketplace growthack88/growth-marketing-os
+/plugin install mena-ads --marketplace growthack88/growth-marketing-os
+/plugin install analytics-measurement --marketplace growthack88/growth-marketing-os
+/plugin install lifecycle-retention --marketplace growthack88/growth-marketing-os
+/plugin install growth-strategy --marketplace growthack88/growth-marketing-os
+/plugin install growth-os --marketplace growthack88/growth-marketing-os
+```
+
+</div>
+
+في الإصدارات الأقدم: ضيف الـ Marketplace الأول (`/plugin marketplace add growthack88/growth-marketing-os`)، وبعدين `/plugin install <name>@growth-marketing-os`.
+
+اللي مثبّت عنده نسخة قديمة مش هيتأثر: `mena-ads` و`experiment-coach` لسه بنفس الأسماء ونفس الأوامر.
+
+## ثلاث مسارات كاملة
+
+كل مسار فيه نقطة بداية، وملفات تجريبية، وطريقة واحدة لتشغيله، ونتيجة مرجعية، وروابط للـ Skills اللي بيستخدمها. جرّبه على الملفات التجريبية، وبعدين حط ملفاتك مكانها.
+
+| المسار | بتدخّل | بتطلع |
+|---|---|---|
+| [«المبيعات نزلت ليه؟»](paths/sales-drop/README.md) | الأوردرات، صرف كل قناة، الزيارات، فترتين | فحص القياس الأول، التغيّر متقسّم على الزيارات والتحويل ومتوسط الطلب والتسليم، أقوى تفسير البيانات بتدعمه، حدوده، وأول فحص |
+| [«من صوت العميل للإعلان والصفحة»](paths/voc-to-ad-and-page/README.md) | تقييمات أو مقابلات، الإعلان الحالي، صفحة المنتج | اعتراض بأرقام الاقتباسات ← زاوية بيع ← نص إعلان ← تعديل مطابق في الصفحة ← اختبار محسوب حجمه |
+| [«اجتماع الجروث الأسبوعي»](paths/weekly-growth-meeting/README.md) | الهدف، أرقام الأسبوع، سجل التجارب | صفحة واحدة: إيه اللي اتغيّر، اتعلمنا إيه، القرارات، التجربة الجاية ومسؤولها وميعادها، وملف بينقل المفتوح للأسبوع اللي بعده |
+
+## الأدوات التفاعلية
+
+صفحات ثابتة في [`tools/`](tools/index.html): افتحها في المتصفح، من غير تسجيل، ومفيش حاجة بتخرج من جهازك. الأرقام الجاهزة فيها تعليمية.
+
+| الأداة | بتعمل إيه |
+|---|---|
+| [«لو دي فلوسك؟»](tools/if-it-were-your-money/index.html) | بتشوف حملة، تختار الأرقام الزيادة اللي محتاجها، تقرر تكبّر ولا توقّف ولا تطلب بيانات أكتر، وبعدها يبان التسليم والتكاليف. ابعت الحالة لصاحبك من غير الإجابة وقارنوا قراراتكم |
+| [«فاضل كام من الأوردر؟»](tools/order-profit/index.html) | هامش المساهمة في الـ COD بعد الإعلانات، أقصى تكلفة تستحملها لكل أوردر مسجّل، وأثر نسبة التسليم |
+| [«خصم ولا شحن مجاني ولا Bundle؟»](tools/offer-compare/index.html) | مقارنة العروض على أساس الهامش لكل 100 زيارة، مع التحويل ومتوسط الطلب اللي عندهم تتعادل، وبعدها تبعتها لـ Experiment Coach |
+| [بنك التجارب الفاشلة](failed-experiments/README.md) | تجارب ما نجحتش، فيها الفرضية والتغيير والنتيجة والتفسيرات التانية الممكنة. [ضيف تجربتك](failed-experiments/README.md) |
+| [تقرير الوكالة على n8n](workflows/n8n/agency-report/README.md) | تستورد Workflow، تحط ملف الأداء وملف الأوردرات، وتطلع بمسودة تقرير للعميل: إيه اللي اتغيّر، الأسباب المدعومة، المجهول، والقرار المطلوب |
+
+## السياق المشترك وGrowth Strategist
+
+- **ملف [growth-context.md](context/growth-context.template.md):** ملف واحد فيه منتجك وسوقك وعميلك المثالي وعرضك وهدفك وقنواتك وقيودك وصوتك ومصادر بياناتك، ومعناهم عندك لكلمات زي *تحويل* و*إيراد* و*عميل نشط* (وفي الـ COD: الأوردر المسجّل والمؤكد والمُسلَّم). كل Skill بتقراه وبتسأل بس عن الناقص. أمثلة: [متجر COD](context/examples/cod-store.growth-context.md) · [SaaS](context/examples/saas.growth-context.md) · [وكالة](context/examples/agency.growth-context.md).
+- **الـ Skill ‏[Growth Strategist](skills/growth-strategist/SKILL.md):** نقطة الدخول. بيقرا سؤالك بالعربي أو الإنجليزي، يختار الـ Skills وترتيبها، يمرّر النتايج من واحدة للتانية، ويرجّعلك إجابة واحدة فيها الدليل وحدود الثقة والخطوة الجاية. وبيقولك بصراحة إيه اللي الأداة اللي بتستخدمها تقدر تشغّله لوحدها، ويديك [Prompts جاهزة للنسخ](skills/growth-strategist/references/manual-mode.md) في الحالات اللي ما تقدرش.
+
 ## ماذا ستجد هنا
 
-في الريبو **60 أصلًا أصليًا**، ومعها **13 موردًا من المجتمع** مرخّصة ترخيصًا مفتوحًا ومضافة مع ذكر مصادرها كاملة.
+جنب الـ Plugins والمسارات والأدوات اللي فوق، الريبو فيه أصول تقدر تستخدمها لوحدها، ومعاها موارد من المجتمع مرخّصة ترخيص مفتوح ومضافة بذكر مصادرها كاملة.
 
-| النوع | العدد | يناسب |
-|---|:---:|---|
-| [البرومبتات](prompts/) | 25 | مهمة واحدة وإجابة واحدة: انسخ والصق في Claude أو ChatGPT أو Gemini |
-| [الـ Skills](skills/) | 8 أصلية + 11 من المجتمع | سير عمل متكرر يشغّله مساعدك الذكي عند الطلب |
-| [الوكلاء](agents/) و[الـ GPTs](gpts/) | 2 + 3 | مستشار دائم تجهّزه مرة واحدة كـ System Prompt أو Project أو Custom GPT |
-| [الأرقام المرجعية](benchmarks/) | 7 | سؤال "هل هذا الرقم جيد؟"، وكل رقم منسوب لدراسة باسمها |
-| [ملفات الإلهام (Swipe Files)](swipe-files/) | 4 | افتتاحيات وعناوين إيميل وعبارات CTA ورسائل واتساب بالعربي والإنجليزي |
-| [الأدلة العملية](playbooks/) و[الأطر](frameworks/) | 3 + 2 | خطوات إطلاق عملية، والنماذج الذهنية التي تقف خلفها |
-| [أمثلة تطبيقية](worked-examples/) | 4 | شرح كامل لمسار القرار (سيناريوهات افتراضية بأرقام مرجعية حقيقية) |
-| [وصفات MCP](mcps/) و[الأتمتة](workflows/) | 1 + 1 | ربط الذكاء الاصطناعي بمتجرك وبخط إنتاج المحتوى |
-| [موارد المجتمع](resources/) | 2 | دليل أدوات ومجموعة برومبتات منقولة بترخيصها (MIT / CC0) |
+| النوع | يناسب |
+|---|---|
+| ‏[الـ Prompts](prompts/) | مهمة واحدة وإجابة واحدة: انسخ والصق في Claude أو ChatGPT أو Gemini |
+| ‏[الـ Skills](skills/) | سير عمل متكرر يشغّله مساعدك الذكي عند الطلب (الأصلية + 11 من المجتمع) |
+| ‏[الوكلاء](agents/) و[الـ GPTs](gpts/) | مستشار دائم تجهّزه مرة واحدة كـ System Prompt أو Project أو Custom GPT |
+| ‏[الأرقام المرجعية](benchmarks/) | سؤال "هل هذا الرقم جيد؟"، وكل رقم منسوب لدراسة باسمها |
+| ‏[ملفات الإلهام (Swipe Files)](swipe-files/) | افتتاحيات وعناوين رسائل وعبارات CTA ورسائل WhatsApp بالعربي والإنجليزي |
+| ‏[الأدلة العملية](playbooks/) و[الأطر](frameworks/) | خطوات إطلاق عملية، والنماذج الذهنية اللي وراها |
+| ‏[أمثلة تطبيقية](worked-examples/) | شرح كامل لمسار القرار (سيناريوهات افتراضية بأرقام مرجعية حقيقية) |
+| ‏[وصفات MCP](mcps/) و[الأتمتة](workflows/) | ربط الذكاء الاصطناعي بمتجرك وبخط إنتاج المحتوى |
+| ‏[موارد المجتمع](resources/) | دليل أدوات ومجموعة Prompts منقولة بترخيصها (MIT / CC0) |
 
 ## ابدأ من هنا
 
@@ -55,9 +150,9 @@
 | تتأكد إن الرقم سيئ فعلًا | [الأرقام المرجعية](benchmarks/) + [Benchmark Analyst](skills/benchmark-analyst/SKILL.md) |
 | تراجع أو تكبّر إعلاناتك في العالم العربي | [مركز قيادة الإعلانات](skills/mena-ads/README.md) |
 | تشوف هل ChatGPT وClaude وGemini بيرشّحوا البراند بتاعك | [GEO LLM Visibility Audit](prompts/seo/geo-llm-visibility-audit.md) |
-| تكتب كوبي عربي مش باين إنه مترجم | [Arabic Copy Localizer](skills/arabic-copy-localizer/SKILL.md) + [Bilingual Hook Bank](swipe-files/hooks/bilingual-hook-bank.md) |
+| تكتب Copy عربي مش باين إنه مترجم | [Arabic Copy Localizer](skills/arabic-copy-localizer/SKILL.md) + [Bilingual Hook Bank](swipe-files/hooks/bilingual-hook-bank.md) |
 | تدير متجر دفع عند الاستلام (COD) بربح حقيقي | [COD Profit Funnel](frameworks/cod-profit-funnel.md) + [COD Operations Analyst](skills/cod-operations-analyst/SKILL.md) |
-| تبني أنظمة بدل برومبتات متفرقة | [المسار المتوسط](HOW-TO-USE.md#-intermediate-path--i-run-campaignsfunnels-and-use-ai-weekly) |
+| تبني أنظمة بدل Prompts متفرقة | [المسار المتوسط](HOW-TO-USE.md#-intermediate-path--i-run-campaignsfunnels-and-use-ai-weekly) |
 | تربط الأصول بأدواتك وخط عملك | [المسار المتقدم](HOW-TO-USE.md#-advanced-path--i-build-automations-agents-or-run-a-team) |
 | تختبر فكرة أو تدير تجارب بمجرد ما تسأل الـ AI بتاعك | [مدرب التجارب](skills/experiment-coach/README.md) |
 
@@ -102,9 +197,9 @@
 المستوى: 🟢 مبتدئ · 🟡 متوسط · 🔴 متقدم. اللغة: إنجليزي، أو عربي + إنجليزي للأصول التي لها نسخة عربية أصلية (مكتوبة بالعربي، مش مترجمة). أسماء الأصول بالإنجليزية كما هي في الملفات.
 
 <details open>
-<summary><b>برومبتات: الإعلانات المدفوعة</b> (6)</summary>
+<summary><b>قوالب Prompts: الإعلانات المدفوعة</b> (6)</summary>
 
-| البرومبت | استخدمه لما | المستوى | اللغة |
+| الـ Prompt | استخدمه لما | المستوى | اللغة |
 |---|---|:---:|:---:|
 | [Meta Ads Creative Diagnosis](prompts/paid-ads/meta-ads-creative-diagnosis.md) | إعلانات Meta بطّلت تحوّل وعايز تعرف السبب | 🟡 | إنجليزي |
 | [Ad Angle Matrix](prompts/paid-ads/ad-angle-matrix.md) | محتاج 12 زاوية مختلفة لمنتج واحد حسب مستوى وعي الجمهور | 🟡 | إنجليزي |
@@ -116,9 +211,9 @@
 </details>
 
 <details>
-<summary><b>برومبتات: SEO وGEO</b> (4)</summary>
+<summary><b>قوالب Prompts: SEO وGEO</b> (4)</summary>
 
-| البرومبت | استخدمه لما | المستوى | اللغة |
+| الـ Prompt | استخدمه لما | المستوى | اللغة |
 |---|---|:---:|:---:|
 | [GEO LLM Visibility Audit](prompts/seo/geo-llm-visibility-audit.md) | عايز تعرف هل ChatGPT وClaude وGemini بيرشّحوا البراند بتاعك | 🟢 | عربي + إنجليزي |
 | [llms.txt Generator](prompts/seo/llms-txt-generator.md) | موقعك محتاج ملف <code>llms.txt</code> عشان مساعدات الذكاء الاصطناعي تستشهد بيه | 🟢 | إنجليزي |
@@ -128,9 +223,9 @@
 </details>
 
 <details>
-<summary><b>برومبتات: الإيميل</b> (3)</summary>
+<summary><b>قوالب Prompts: الإيميل</b> (3)</summary>
 
-| البرومبت | استخدمه لما | المستوى | اللغة |
+| الـ Prompt | استخدمه لما | المستوى | اللغة |
 |---|---|:---:|:---:|
 | [Abandoned Cart Recovery Sequence](prompts/email/abandoned-cart-recovery-sequence.md) | عندك متجر (حتى لو COD) والسلات بتتساب | 🟢 | عربي + إنجليزي |
 | [Welcome Sequence Builder](prompts/email/welcome-sequence-builder.md) | المشتركين الجداد محتاجين 5 إيميلات من التسجيل لأول شراء | 🟡 | عربي + إنجليزي |
@@ -139,20 +234,20 @@
 </details>
 
 <details>
-<summary><b>برومبتات: تحسين معدل التحويل (CRO)</b> (3)</summary>
+<summary><b>قوالب Prompts: تحسين معدل التحويل (CRO)</b> (3)</summary>
 
-| البرومبت | استخدمه لما | المستوى | اللغة |
+| الـ Prompt | استخدمه لما | المستوى | اللغة |
 |---|---|:---:|:---:|
-| [Review Mining Copy Bank](prompts/cro/review-mining-copy-bank.md) | عايز تحوّل تقييمات العملاء لكوبي تقدر تستخدمه | 🟢 | عربي + إنجليزي |
+| [Review Mining Copy Bank](prompts/cro/review-mining-copy-bank.md) | عايز تحوّل تقييمات العملاء لـ Copy تقدر تستخدمه | 🟢 | عربي + إنجليزي |
 | [Landing Page CRO Teardown](prompts/cro/landing-page-cro-teardown.md) | صفحة أداؤها ضعيف وعايز تلاقي التسريب قبل ما تعيد تصميمها | 🟡 | إنجليزي |
 | [Pricing Page Optimizer](prompts/cro/pricing-page-optimizer.md) | الباقات أو الأسعار المرجعية أو زر الفوترة محتاجين مراجعة | 🔴 | إنجليزي |
 
 </details>
 
 <details>
-<summary><b>برومبتات: المحتوى والسوشيال</b> (6)</summary>
+<summary><b>قوالب Prompts: المحتوى والسوشيال</b> (6)</summary>
 
-| البرومبت | استخدمه لما | المستوى | اللغة |
+| الـ Prompt | استخدمه لما | المستوى | اللغة |
 |---|---|:---:|:---:|
 | [Content Repurposing Matrix](prompts/content/content-repurposing-matrix.md) | قطعة محتوى رئيسية واحدة لازم تغذي شهر توزيع | 🟢 | عربي + إنجليزي |
 | [Lead Magnet Designer](prompts/content/lead-magnet-designer.md) | محتاج هدية مجانية تمهّد لبيع المنتج المدفوع | 🟢 | إنجليزي |
@@ -164,9 +259,9 @@
 </details>
 
 <details>
-<summary><b>برومبتات: النمو والعروض</b> (3)</summary>
+<summary><b>قوالب Prompts: النمو والعروض</b> (3)</summary>
 
-| البرومبت | استخدمه لما | المستوى | اللغة |
+| الـ Prompt | استخدمه لما | المستوى | اللغة |
 |---|---|:---:|:---:|
 | [Growth Experiment Designer](prompts/growth/growth-experiment-designer.md) | "خلّينا نجرب حاجات" لازم تتحول لقائمة تجارب مرتبة بالأولوية | 🟡 | إنجليزي |
 | [Offer Stack Builder](prompts/growth/offer-stack-builder.md) | منتجك كويس بس لسه مش عرض الناس عايزاه | 🟡 | إنجليزي |
@@ -179,12 +274,12 @@
 
 | الأصل | وظيفته | اللغة |
 |---|---|:---:|
-| ⭐ [MENA Ads Command Center](skills/mena-ads/README.md) | Skill كامل للإعلانات في العالم العربي: مراجعات، خطط ميديا، كريتيف، تتبّع، وعائد COD الحقيقي | عربي + إنجليزي |
+| ⭐ [MENA Ads Command Center](skills/mena-ads/README.md) | Skill كامل للإعلانات في العالم العربي: مراجعات، خطط ميديا، Creative، تتبّع، وعائد COD الحقيقي | عربي + إنجليزي |
 | ⭐ [Experiment Coach](skills/experiment-coach/README.md) | يختبر الأفكار قبل الإطلاق ويدير التجارب بعده: مقابلات، اختبار دخان، بيع مسبق، حجم العينة، قراءة نتايج A/B، وسجل تجارب | عربي + إنجليزي |
 | [Funnel Decomposition Analyst](skills/funnel-decomposition/SKILL.md) | تشخيص بالأرقام لسؤال "ليه المبيعات نزلت؟" من البيانات الخام | إنجليزي |
 | [Benchmark Analyst](skills/benchmark-analyst/SKILL.md) | يجاوب "هل الرقم ده كويس؟" بأرقام مرجعية مطابقة وموثّقة | إنجليزي |
 | [COD Operations Analyst](skills/cod-operations-analyst/SKILL.md) | الإيراد الحقيقي، وتكلفة المرتجعات، ونسبة التسليم اللي عندها تتعادل في متاجر COD | إنجليزي |
-| [Arabic Copy Localizer](skills/arabic-copy-localizer/SKILL.md) | يحوّل كوبي إنجليزي لعامية طبيعية بقواعد واضحة للمزج بين اللغتين | عربي + إنجليزي |
+| [Arabic Copy Localizer](skills/arabic-copy-localizer/SKILL.md) | يحوّل Copy إنجليزي لعامية طبيعية بقواعد واضحة للمزج بين اللغتين | عربي + إنجليزي |
 | [Conversion Copywriter](skills/conversion-copywriter/SKILL.md) | كتابة إعلانية مباشرة بـ 5 أوضاع: كتابة، إعادة كتابة، مراجعة، افتتاحيات، تعليم | إنجليزي، يراعي العربي |
 | [Performance Media Buyer](skills/performance-media-buyer/SKILL.md) | الإعلانات المدفوعة بـ 6 أوضاع: تخطيط، بناء، تحسين، تشخيص، مراجعة، تقارير | إنجليزي |
 | [Growth Strategist Agent](agents/growth-strategist-agent.md) | System Prompt لمستشار نمو خبير | إنجليزي |
@@ -253,7 +348,7 @@
 | المورد | ما هو | المصدر |
 |---|---|---|
 | [Awesome AI Marketing](resources/awesome-ai-marketing.md) | دليل أدوات تسويق بالذكاء الاصطناعي مع متى تستخدم كل أداة | [jmedia65/awesome-ai-marketing](https://github.com/jmedia65/awesome-ai-marketing) (MIT) |
-| [Marketing prompts from prompts.chat](resources/marketing-prompts-from-prompts-chat.md) | 38 برومبت تسويقي منتقاة من مجموعة المجتمع | [f/prompts.chat](https://github.com/f/prompts.chat) (CC0) |
+| [Marketing prompts from prompts.chat](resources/marketing-prompts-from-prompts-chat.md) | 38 Prompt تسويقي منتقاة من مجموعة المجتمع | [f/prompts.chat](https://github.com/f/prompts.chat) (CC0) |
 
 </details>
 
@@ -263,8 +358,14 @@
 
 ```
 growth-marketing-os/
-├── prompts/          paid-ads · seo · email · cro · content · social · growth
+├── QUICKSTART.md     first result in about five minutes (AR + EN)
+├── context/          growth-context.md template + examples (COD store, SaaS, agency)
 ├── skills/           Claude / agent skills (SKILL.md) — community/ = curated MIT skills
+├── paths/            3 end-to-end paths: sales-drop · voc-to-ad-and-page · weekly-growth-meeting
+├── tools/            static interactive tools (open index.html, works offline)
+├── failed-experiments/  bank of failed growth experiments + template + browser index
+├── workflows/        n8n / Make blueprints — n8n/agency-report/ is an importable workflow
+├── prompts/          paid-ads · seo · email · cro · content · social · growth
 ├── agents/           system prompts for marketing agents
 ├── gpts/             Custom GPT, ChatGPT Project and Gemini Gem configs
 ├── benchmarks/       sourced market benchmarks
@@ -273,10 +374,13 @@ growth-marketing-os/
 ├── swipe-files/      hooks, subject lines, CTAs, WhatsApp scripts (EN + AR)
 ├── worked-examples/  labeled teaching scenarios
 ├── mcps/             MCP recipes for marketers
-├── workflows/        n8n / Make blueprints
 ├── case-studies/     real results (template ready, first entries pending)
 ├── resources/        vendored community resources
 ├── templates/        asset, case-study and experiment-log templates
+├── tests/            Python (unittest) and JS (node:test) tests
+├── scripts/          run_tests.sh, validate_repo.py, check_links.py
+├── docs/             AUTHORING.md: the authoring contract every new asset follows
+├── launch/           v2 release notes, launch posts, demo video script
 └── llms.txt          machine-readable summary for AI assistants
 ```
 
@@ -284,19 +388,24 @@ growth-marketing-os/
 
 ## كيف يبنى كل أصل
 
-- **قالب واحد.** كل أصل أصلي ماشي على [قالب الأصول](templates/ASSET_TEMPLATE.md)، ويبدأ ببيانات YAML (<code>title</code> و<code>category</code> و<code>type</code> و<code>level</code> و<code>works_with</code> و<code>language</code> و<code>last_verified</code>). البيانات دي مقروءة آليًا، فتقدر تحوّل الريبو لأدواتك الخاصة.
+- **قالب واحد.** كل أصل أصلي ماشي على [قالب الأصول](templates/ASSET_TEMPLATE.md)، ويبدأ ببيانات YAML (<code>title</code> و<code>category</code> و<code>type</code> و<code>level</code> و<code>works_with</code> و<code>language</code> و<code>last_verified</code>). البيانات دي مقروءة آليًا، فتقدر تحوّل الريبو لأدواتك الخاصة. والـ Skills الجديدة في v2 ماشية على [عقد الكتابة](docs/AUTHORING.md).
 - **قسم "When I use it".** كل أصل أصلي بيقول جه من أنهي موقف، وإمتى تستخدمه.
-- **أرقام موثّقة وبس.** الأرقام المرجعية منسوبة لدراسة باسمها وسنتها ورابطها، والأمثلة التطبيقية مكتوب عليها إنها افتراضية.
-- **عربي أصلي، مش ترجمة.** الأصول ثنائية اللغة مكتوبة بالعامية المصرية أو الفصحى، مع مزج طبيعي لمصطلحات التسويق الإنجليزية.
+- **أرقام موثّقة وبس.** الأرقام المرجعية منسوبة لدراسة باسمها وسنتها ورابطها، والأمثلة التطبيقية والبيانات التجريبية مكتوب عليها إنها افتراضية.
+- **عربي أصلي، مش ترجمة.** الأصول ثنائية اللغة مكتوبة بالعامية المصرية أو الفصحى، والمصطلحات الإنجليزية بتتكتب بالإنجليزي زي ما هي.
 - **المصدر واضح.** أي حاجة مش مكتوبة هنا موجودة في [`skills/community/`](skills/community/) أو [`resources/`](resources/) ومعاها مصدرها وترخيصها.
+- **الحسابات ليها اختبارات.** الحسابات اللي في Scripts الـ Skills وفي الأدوات ليها اختبارات. شغّلها كلها بأمر واحد: `bash scripts/run_tests.sh` (فحص الريبو، اختبارات Python وJS، الاختبارات الذاتية للـ Scripts، وفحص الروابط).
 - **الروابط بتتفحص.** فيه [فحص آلي](.github/workflows/link-check.yml) بيوقف أي Pull Request فيه رابط داخلي مكسور.
 
 ## ما الذي لم يكتمل بعد
 
 الصراحة في النواقص جزء من طريقة الشغل هنا:
 
-- **دراسات الحالة:** [القالب](templates/CASE_STUDY_TEMPLATE.md) جاهز، لكن أول دراسات حالة حقيقية (بدون أسماء العملاء) لسه ما اتنشرتش. لحد ما تنزل، شوف [الأمثلة التطبيقية](worked-examples/).
-- **ملفات JSON للأتمتة:** [الـ Workflows](workflows/) بتتنشر الأول كخرايط ومواصفات، وملف JSON بيتضاف بس بعد ما الفلو يشتغل فعلًا.
+- **أول تجربة فاشلة حقيقية:** [بنك التجارب الفاشلة](failed-experiments/README.md) فيه حالة تعليمية واحدة (افتراضية ومكتوب عليها كده). أول حالة حقيقية محتاجة أرقام حقيقية من صاحب الريبو وإذن بنشرها.
+- **ملفات ZIP لـ Claude.ai:** موجودة بس لـ `experiment-coach` و`mena-ads` (عن طريق `install.sh --zip`). الـ Skills الجديدة لسه ما لهاش ملف جاهز للرفع.
+- **مفيش ربط مباشر بالـ APIs:** الـ Skills والأدوات بتشتغل على ملفات بتصدّرها بنفسك (CSV، لقطات شاشة، نصوص)، مش على حسابات إعلانية أو متاجر متوصّلة.
+- **الأدوات مش منشورة على GitHub Pages لسه:** افتح `tools/index.html` من نسختك على جهازك.
+- **دراسات الحالة:** [القالب](templates/CASE_STUDY_TEMPLATE.md) جاهز، لكن أول دراسات حالة حقيقية (من غير أسماء العملاء) لسه ما اتنشرتش. لحد ما تنزل، شوف [الأمثلة التطبيقية](worked-examples/).
+- **ملفات JSON للأتمتة:** فيه Workflow واحد جاهز للاستيراد ([تقرير الوكالة](workflows/n8n/agency-report/README.md)). باقي [الـ Workflows](workflows/) لسه خرايط ومواصفات، وملف JSON بيتضاف بس بعد ما الـ Workflow يشتغل فعلًا.
 
 عايز أصل معيّن؟ [اطلبه من هنا](https://github.com/growthack88/growth-marketing-os/issues/new?template=asset-request.md)، أو [بلّغ عن حاجة قديمة](https://github.com/growthack88/growth-marketing-os/issues/new?template=broken-or-outdated.md).
 

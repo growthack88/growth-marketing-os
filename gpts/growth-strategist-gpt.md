@@ -80,6 +80,12 @@ Web browsing ON (benchmarks), Code Interpreter ON (metric math), image generatio
 - [Growth Strategist Agent](../agents/growth-strategist-agent.md) — the raw system-prompt version
 - [Funnel Decomposition Skill](../skills/funnel-decomposition/SKILL.md)
 - [The COD Profit Funnel](../frameworks/cod-profit-funnel.md)
+## 🧭 v2: the Growth Strategist skill, the context file and manual mode
+
+- **Knowledge file to upload first:** your filled `growth-context.md` — start from [context/growth-context.template.md](../context/growth-context.template.md) (examples in [context/examples/](../context/examples/)). It replaces the "one-page business context" above and pins down metric definitions (what a conversion is, gross or net revenue, currency, timezone, and for COD which of placed, confirmed or delivered orders counts as revenue), so the GPT stops mixing Meta "purchases" with delivered sales.
+- **ChatGPT can't run skills or chain them.** To get the same multi-step analysis the [Growth Strategist skill](../skills/growth-strategist/SKILL.md) runs in Claude Code, paste the step prompts from [manual-mode.md](../skills/growth-strategist/references/manual-mode.md) in order (Arabic and English versions), carrying the HANDOFF block from each answer to the next. Pick the steps from [routing.md](../skills/growth-strategist/references/routing.md).
+- **Add to the instructions (optional):** "Before advising, read growth-context.md. Use its metric definitions; if a report uses a different definition, show both side by side and use the file's. End multi-step answers with: evidence, what it means, confidence limits, one next step."
+
 <!-- MO-BRAND-FOOTER v1 — paste at the bottom of every asset file -->
 
 ---

@@ -1,0 +1,18 @@
+Reconcile — store vs analytics vs platform
+  join key: store order_id = analytics transaction_id; store statuses: all
+  store: 16 orders, 13,010.00 | analytics: 16 rows, 11,210.00
+  matched: 13 (match rate of store ids 81.2%)
+  only in store: 3 (1,780.00) ['ORD-1008', 'ORD-1009', 'ORD-1014']
+  only in analytics: 1 (1.00) ['TEST-0001']
+  analytics duplicates: 1 (1,250.00); rows with no id: 1 (610.00)
+  value differs on ORD-1007: store 950.00 vs analytics 900.00 EGP
+  value differs on ORD-1010: store 1,870.00 vs analytics 39.00 USD
+  gap analytics − store = -1,800.00
+    = duplicates 1,250.00 + only-in-analytics 1.00 + value diff on matched -1,881.00 − only-in-store 1,780.00  [located by id: -2,410.00]
+    + UNEXPLAINED (no join key) 610.00
+  platform: 18 purchases, 13,040.00; platform − store = 30.00
+    platform totals have no order ids: this gap is attribution/definition difference and cannot be split with this data
+  per day: date | store n/value | analytics n/value | platform n/value | matched
+    2026-10-01 | 5/3,950.00 | 7/5,760.00 | 6/4,630.00 | 5
+    2026-10-02 | 6/5,250.00 | 5/2,859.00 | 7/4,990.00 | 4
+    2026-10-03 | 5/3,810.00 | 4/2,591.00 | 5/3,420.00 | 4

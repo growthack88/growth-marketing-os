@@ -4,6 +4,34 @@
 
 Every asset is copy-paste ready, includes a real usage scenario with results, and follows a consistent structured format with YAML frontmatter (title, category, type, level, works_with, language, last_verified).
 
+## Start here (v2)
+- /QUICKSTART.md : first result in about five minutes, in Arabic and English: run a path with Python only, install the plugins in Claude Code, or use manual mode in ChatGPT/Gemini
+- /skills/growth-strategist/ : Growth Strategist — the entry point; takes a growth question in Arabic or English, reads growth-context.md, picks the skills and their order, returns one answer with evidence, confidence limits and the next step; manual-mode prompts for hosts without skills
+- /context/ : growth-context.md template (product, market, ICP, offer, goal, channels, voice, data sources, metric definitions incl. placed vs confirmed vs delivered for COD) plus COD store, SaaS and agency examples; maintained by /skills/growth-context/
+
+## Plugins (v2; install with /plugin marketplace add growthack88/growth-marketing-os, then /plugin install <name>@growth-marketing-os)
+- growth-os : everything in one install
+- growth-strategist : the entry point plus growth-context
+- customer-research (/skills/customer-research/) : voice of customer from reviews, comments, WhatsApp and interviews, every conclusion tied to its quote ID; motives, objections, segments, ICP, competitors
+- content-studio (/skills/content-studio/) : founder notes and transcripts to LinkedIn, newsletter, video script and SEO page in Egyptian, White Arabic or English, with a claim checker that flags any number or story not in the sources
+- cro-offers (/skills/cro-audit/, /skills/offer-lab/) : landing, product and checkout audits with evidence labels; discount vs free shipping vs bundle compared on margin per 100 visits
+- mena-ads (/skills/mena-ads/) : paid media for the Arab world; v2 adds decide (scale / hold / investigate / stop on delivered orders) and reconcile; v1 commands unchanged
+- analytics-measurement (/skills/analytics-measurement/) : measurement QA first, then reconciliation, attribution windows, metric decomposition (LMDI), cohorts and a weekly report
+- lifecycle-retention (/skills/lifecycle-retention/) : activation event, time to second purchase, time to first value, email / WhatsApp / push, win-back with a holdout
+- growth-strategy (/skills/growth-strategy/, /skills/partner-map/) : the one constraint, channel economics, partners and white-label, ranked experiments, one next experiment for Experiment Coach
+
+## Paths (v2; each has demo data, one way to run it and a reference output)
+- /paths/sales-drop/ : «المبيعات نزلت ليه؟» why did sales drop — bash paths/sales-drop/run.sh checks measurement first, then splits delivered revenue into traffic, conversion, AOV and delivery
+- /paths/voc-to-ad-and-page/ : «من صوت العميل للإعلان والصفحة» customer voice to objection, selling angle, ad copy, page edit and a sized A/B test
+- /paths/weekly-growth-meeting/ : «اجتماع الجروث الأسبوعي» one-page weekly growth meeting with decisions, next experiment and a carry-over file for next week
+
+## Tools (v2; static pages, work offline, no sign-up)
+- /tools/if-it-were-your-money/ : «لو دي فلوسك؟» ad-decision challenge: pick the data you need, decide scale / stop / ask more, then delivery and costs are revealed; shareable blind case
+- /tools/order-profit/ : «فاضل كام من الأوردر؟» COD contribution margin after ads, max cost per registered order, effect of delivery rate
+- /tools/offer-compare/ : «خصم ولا شحن مجاني ولا Bundle؟» offers compared on margin per 100 visits with break-even conversion and AOV
+- /failed-experiments/ : bank of failed growth experiments with hypothesis, change, result, alternative explanations and an evidence level (E0–E4)
+- /workflows/n8n/agency-report/ : importable n8n workflow that turns ad-performance and store-order CSVs into a client report draft
+
 ## Core sections
 - /prompts/ : AI prompts for paid ads (Meta, Google, TikTok), SEO/GEO/AEO, email marketing, CRO, content, social media, and growth/offer construction
 - /skills/ : Claude and agent skills in SKILL.md format for marketing workflows

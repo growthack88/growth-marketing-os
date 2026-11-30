@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>خصم ولا شحن مجاني ولا Bundle؟ · Growth Marketing OS</title>
+<meta name="description" content="قارن الخصم والشحن المجاني والـBundle بالربح لكل 100 زيارة، مع حساب الدفع عند الاستلام والمرتجعات. أداة تعليمية مجانية، بدون تسجيل.">
+<link rel="stylesheet" href="../shared/base.css">
+<style>
+  .offer-card h3 { margin: 0 0 8px; font-size: 1rem; }
+  .fields { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); margin-top: 8px; }
+  .winner { border: 2px solid var(--accent); }
+  .lines li { margin-bottom: 6px; }
+  tr.is-winner td { background: var(--soft); font-weight: 700; }
+  td.neg { color: var(--bad); } td.pos { color: var(--good); }
+  pre.box { white-space: pre-wrap; word-break: break-word; direction: ltr; text-align: left; background: var(--soft);
+    border: 1px solid var(--line); border-radius: 10px; padding: 12px; font-size: .85rem; margin: 8px 0; }
+  .demo { background: var(--soft); border: 1px dashed var(--warn); border-radius: 10px; padding: 8px 12px; font-size: .88rem; }
+  details summary { cursor: pointer; font-weight: 600; }
+  @media (max-width: 420px) { th, td { padding: 6px 4px; font-size: .82rem; } }
+</style>
+</head>
+<body>
+<main>
+  <header class="top">
+    <strong>Growth Marketing OS</strong>
+    <a href="../../skills/offer-lab/SKILL.md">Offer Lab</a>
+  </header>
+
+  <h1>خصم ولا شحن مجاني ولا Bundle؟</h1>
+  <p class="lead">قارن العروض بالفلوس اللي بتفضل معاك لكل 100 زيارة، مش بعدد الطلبات. الأداة بتحسب المرتجعات ورفض الاستلام (COD) وتكلفة الشحن، وبتقولك الـCVR لازم يطلع قد إيه علشان العرض يغطي نفسه.</p>
+  <p class="demo" id="demo-note">الأرقام المكتوبة دلوقتي <strong>أرقام تعليمية خيالية (DEMO DATA — fictional)</strong>. حط أرقامك أنت.</p>
+
+  <section class="card">
+    <h2>1 · وضعك النهارده (Baseline)</h2>
+    <div class="fields">
+      <div><label for="currency">العملة</label><input id="currency" type="text" maxlength="6"></div>
+      <div><label for="price">سعر القطعة<span class="hint">اللي العميل بيدفعه</span></label><input id="price" type="number" step="any" min="0" inputmode="decimal"></div>
+      <div><label for="product_cost">تكلفة القطعة<span class="hint">تكلفة المنتج واصل</span></label><input id="product_cost" type="number" step="any" min="0" inputmode="decimal"></div>
+      <div><label for="units_per_order">قطع في الطلب<span class="hint">متوسط</span></label><input id="units_per_order" type="number" step="any" min="0" inputmode="decimal"></div>
+      <div><label for="shipping_cost">تكلفة الشحن عليك<span class="hint">لكل طلب، بتدفعها حتى لو رجع</span></label><input id="shipping_cost" type="number" step="any" min="0" inputmode="decimal"></div>
+      <div><label for="shipping_fee">الشحن اللي العميل بيدفعه<span class="hint">لكل طلب (0 لو مجاني)</span></label><input id="shipping_fee" type="number" step="any" min="0" inputmode="decimal"></div>
+      <div><label for="payment_fee">رسوم الدفع / التحصيل %<span class="hint">من المبلغ المحصّل</span></label><input id="payment_fee" type="number" step="any" min="0" max="100" inputmode="decimal"></div>
+      <div><label for="return_rate">نسبة المرتجع + رفض الاستلام %<span class="hint">من الطلبات المسجّلة</span></label><input id="return_rate" type="number" step="any" min="0" max="100" inputmode="decimal"></div>
+      <div><label for="return_cost">تكلفة الطلب الراجع<span class="hint">شحن الرجوع والتعامل معاه</span></label><input id="return_cost" type="number" step="any" min="0" inputmode="decimal"></div>
+      <div><label for="cvr">نسبة التحويل CVR %<span class="hint">طلبات ÷ زيارات</span></label><input id="cvr" type="number" step="any" min="0" max="100" inputmode="decimal"></div>
+      <div><label for="ad_cost_per_visit">تكلفة الإعلان لكل زيارة<span class="hint">اختياري (CPC ÷ نسبة الوصول للصفحة)</span></label><input id="ad_cost_per_visit" type="number" step="any" min="0" inputmode="decimal"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>2 · العروض اللي عايز تقارنها</h2>
+    <div id="offers"></div>
+  </section>
+
+  <section class="card" aria-live="polite">
+    <h2>3 · النتيجة لكل 100 زيارة</h2>
+    <p id="error" class="error hidden"></p>
+    <div id="results"></div>
+  </section>
+
+  <section class="card">
+    <h2>4 · شارك أو جهّز التجربة</h2>
+    <div class="row">
+      <button id="share" type="button">انسخ لينك السيناريو</button>
+      <button id="exp" type="button" class="secondary">جهّز التجربة في Experiment Coach</button>
+    </div>
+    <p id="share-status" class="note hidden"></p>
+    <div id="exp-out" class="hidden">
+      <p class="note">الـPrompt ده ابعته لـExperiment Coach، والأمر يحسبلك حجم العينة من المستودع.</p>
+      <pre class="box" id="exp-prompt"></pre>
+      <pre class="box" id="exp-cmd"></pre>
+      <button id="exp-copy" type="button" class="secondary">انسخ الـPrompt والأمر</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <details>
+      <summary>الحسبة بالظبط (المعادلات)</summary>
+      <ul class="lines num" dir="ltr" style="text-align:left">
+        <li>margin per placed order m = (1 − return rate) × ((order value + shipping fee) × (1 − payment fee) − units × product cost) − shipping cost − return rate × return cost</li>
+        <li>contribution per 100 visits = 100 × CVR × m − 100 × ad cost per visit</li>
+        <li>break-even CVR = today's CVR × today's m ÷ offer's m (none if the offer's m ≤ 0)</li>
+        <li>break-even AOV = ((m* + shipping cost + r × return cost) ÷ (1 − r) − avg shipping fee × (1 − f)) ÷ (1 − f − product cost share), m* = today's CVR × today's m ÷ offer CVR</li>
+      </ul>
+      <p class="note">الشرح الكامل ومثال محسوب بالإيد: <a href="../../skills/offer-lab/references/formulas.md">formulas.md</a>. نفس الحسبة في <span class="num">skills/offer-lab/scripts/offer_calc.py</span>.</p>
+    </details>
+  </section>
+
+  <footer>
+    أداة تعليمية. مفيش أي بيانات بتتبعت لأي سيرفر؛ اللينك فيه السيناريو بس. جزء من <a href="https://github.com/growthack88/growth-marketing-os">Growth Marketing OS</a> · MIT · Mahmoud Omar.
+  </footer>
+</main>
+<script src="../shared/share.js"></script>
+<script src="offer.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

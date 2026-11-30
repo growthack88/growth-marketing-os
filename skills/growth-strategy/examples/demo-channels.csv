@@ -1,0 +1,6 @@
+# DEMO DATA — fictional, for learning. Money in EGP, one month of spend per channel.
+channel,spend,new_customers,first_order_margin,monthly_margin_per_customer,retention_months_assumed
+Meta ads,30000,120,150,60,4
+Google Search,12000,40,150,60,4
+Creators (3 posts),9000,18,150,60,4
+WhatsApp list,1500,30,150,60,4

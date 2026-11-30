@@ -5,21 +5,111 @@
     "url": "https://mahmoudomar.com"
   },
   "metadata": {
-    "description": "Growth Marketing OS by Mahmoud Omar: bilingual (EN + AR) marketing skills built for MENA and global markets.",
-    "version": "1.0.0"
+    "description": "Growth Marketing OS by Mahmoud Omar: an open-source growth and marketing reference for founders, marketers, store owners and agencies. Bilingual (EN + AR), built for MENA and global markets.",
+    "version": "2.0.0"
   },
   "plugins": [
     {
+      "name": "growth-strategist",
+      "description": "Start here. Growth Strategist: ask any growth question in Arabic or English; it reads your growth-context.md, picks the right skills in order, passes results between them and returns one answer with evidence, confidence limits and the next step.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/growth-strategist",
+        "./skills/growth-context"
+      ]
+    },
+    {
+      "name": "customer-research",
+      "description": "Customer & Market Research: voice of customer from reviews and interviews (every conclusion tied to its quote), motives, objections, alternatives, JTBD, segments and ICP, competitor offers, positioning and pricing assumptions.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/customer-research",
+        "./skills/growth-context",
+        "./skills/community/voice-of-customer-synthesis",
+        "./skills/community/icp-research",
+        "./skills/community/battlecards",
+        "./skills/community/win-loss",
+        "./skills/community/positioning-messaging-framework"
+      ]
+    },
+    {
+      "name": "content-studio",
+      "description": "Content Studio: content strategy tied to a business goal, ideas from founder notes or transcripts, outline, draft, edit and claim review, LinkedIn, newsletters, video scripts and SEO pages, in the founder's own voice, in Egyptian, White Arabic and English. Never invents numbers or testimonials.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/content-studio",
+        "./skills/growth-context",
+        "./skills/arabic-copy-localizer",
+        "./skills/conversion-copywriter",
+        "./skills/community/programmatic-seo"
+      ]
+    },
+    {
+      "name": "cro-offers",
+      "description": "CRO & Offers: mobile page review from screenshots, ad-to-page match, landing, product and checkout audits, funnel drop-off with evidence levels, and offer maths (discount vs free shipping vs bundle per 100 visits) turned into a test with a metric and a guardrail.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/cro-audit",
+        "./skills/offer-lab",
+        "./skills/growth-context",
+        "./skills/funnel-decomposition",
+        "./skills/conversion-copywriter",
+        "./skills/community/marketing-psychology"
+      ]
+    },
+    {
       "name": "mena-ads",
-      "description": "MENA Ads Command Center: audits, media plans, scale/kill decisions, creative and Arabic ad copy, tracking and COD real-ROAS maths across Meta, Google, TikTok, Snapchat and more, built for the Arab market.",
+      "description": "Paid Media & Creative (MENA Ads Command Center): audits, media plans, scale / hold / investigate / stop decisions on delivered orders, creative fatigue, search terms, ad-to-page match, Arabic ad copy by dialect, tracking and COD real-ROAS maths across Meta, Google, TikTok, Snapchat and Click-to-WhatsApp.",
       "source": "./",
       "strict": false,
       "skills": [
         "./skills/mena-ads",
+        "./skills/growth-context",
         "./skills/cod-operations-analyst",
         "./skills/arabic-copy-localizer",
         "./skills/performance-media-buyer",
         "./skills/benchmark-analyst"
+      ]
+    },
+    {
+      "name": "analytics-measurement",
+      "description": "Analytics & Measurement: GA4/GTM review from exports, tracking plan and event dictionary, duplicate or missing purchases, currency and timezone issues, platform vs store vs analytics reconciliation, attribution windows, funnels, cohorts, metric decomposition and a weekly measurement report.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/analytics-measurement",
+        "./skills/growth-context",
+        "./skills/funnel-decomposition",
+        "./skills/benchmark-analyst"
+      ]
+    },
+    {
+      "name": "lifecycle-retention",
+      "description": "Lifecycle & Retention: onboarding and the activation event, time to second purchase, time to first value, email / WhatsApp / push by journey stage, churn diagnosis and win-back with segments, timing and a holdout, keeping correlation apart from cause.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/lifecycle-retention",
+        "./skills/growth-context",
+        "./skills/community/churn-prevention",
+        "./skills/community/onboarding"
+      ]
+    },
+    {
+      "name": "growth-strategy",
+      "description": "Growth Strategy & Distribution: find the bottleneck, choose channels with their economics, partnerships, white-label and referral loops ('who already has my customer?'), rank experiments by impact, evidence, cost and learning speed, and design the next one with Experiment Coach.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/growth-strategy",
+        "./skills/partner-map",
+        "./skills/growth-context",
+        "./skills/experiment-coach",
+        "./skills/funnel-decomposition"
       ]
     },
     {
@@ -32,6 +122,42 @@
         "./skills/benchmark-analyst",
         "./skills/funnel-decomposition",
         "./skills/community/ab-testing"
+      ]
+    },
+    {
+      "name": "growth-os",
+      "description": "Everything in one install: the Growth Strategist plus all seven plugins (research, content, CRO & offers, paid media, analytics, lifecycle, growth strategy) and Experiment Coach.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/growth-strategist",
+        "./skills/growth-context",
+        "./skills/customer-research",
+        "./skills/content-studio",
+        "./skills/cro-audit",
+        "./skills/offer-lab",
+        "./skills/mena-ads",
+        "./skills/analytics-measurement",
+        "./skills/lifecycle-retention",
+        "./skills/growth-strategy",
+        "./skills/partner-map",
+        "./skills/experiment-coach",
+        "./skills/funnel-decomposition",
+        "./skills/benchmark-analyst",
+        "./skills/cod-operations-analyst",
+        "./skills/arabic-copy-localizer",
+        "./skills/conversion-copywriter",
+        "./skills/performance-media-buyer",
+        "./skills/community/ab-testing",
+        "./skills/community/voice-of-customer-synthesis",
+        "./skills/community/icp-research",
+        "./skills/community/battlecards",
+        "./skills/community/win-loss",
+        "./skills/community/positioning-messaging-framework",
+        "./skills/community/programmatic-seo",
+        "./skills/community/marketing-psychology",
+        "./skills/community/churn-prevention",
+        "./skills/community/onboarding"
       ]
     }
   ]

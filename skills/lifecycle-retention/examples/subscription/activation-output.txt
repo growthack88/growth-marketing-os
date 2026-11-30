@@ -1,0 +1,36 @@
+$ python3 scripts/retention.py activation --users examples/subscription/users.csv --activation-lift 10 --weekly-signups 15
+TIME TO FIRST VALUE (signup → first_value_date)
+  data up to 2026-11-27 · 240 users · 144 reached value · 96 not yet
+  days: p25 0.0 · median 1.0 · p75 2.0 · p90 5.0
+  reached value within  1d: 91 ÷ 239 users old enough = 38.1%
+  reached value within  3d: 124 ÷ 235 users old enough = 52.8%
+  reached value within  7d: 131 ÷ 226 users old enough = 58.0%
+  reached value within 14d: 132 ÷ 211 users old enough = 62.6%
+
+D30 RETENTION — activated vs not
+  176 users with a known D30 result (64 too young, excluded)
+  activated:     61.5% of 65
+  not activated: 27.9% of 111
+  gap = 33.6 pts (95% CI 19.1 to 48.1 pts)
+  ⚠ CORRELATION — activated users retaining better does not prove the activation event causes retention.
+    Users who activate may simply be more motivated. Only a randomised test of an onboarding
+    change that pushes people to the event, read by ASSIGNMENT (not by activated status), shows cause.
+
+HOLDOUT SIZE TO TEST CAUSE
+  baseline = overall D30 retention 40.3%; holdout share 0.5; α 0.05, power 0.8
+  per arm (equal) n = (z₁₋α/₂·√(2p̄(1−p̄)) + z₁₋β·√(p1(1−p1)+p2(1−p2)))² ÷ (p2−p1)²
+  total with holdout share h: N = n × (1/h + 1/(1−h)) ÷ 2
+  upper-bound lift: activation lift 10.0 pts × observed gap 33.6 pts = 3.36 pts (only if the whole gap were causal)
+  illustrative  +1.00 pts → n/arm 37,927 · total 75,854 · holdout 37,927 · ~5057 weeks of sign-ups
+  illustrative  +2.00 pts → n/arm 9,516 · total 19,032 · holdout 9,516 · ~1269 weeks of sign-ups
+  illustrative  +3.00 pts → n/arm 4,244 · total 8,488 · holdout 4,244 · ~566 weeks of sign-ups
+  illustrative  +5.00 pts → n/arm 1,537 · total 3,074 · holdout 1,537 · ~205 weeks of sign-ups
+  upper bound   +3.36 pts → n/arm 3,385 · total 6,770 · holdout 3,385 · ~452 weeks of sign-ups
+  The MDEs above are illustrative. Pick the smallest retention lift worth the work (--mde).
+
+$ python3 ../experiment-coach/scripts/exp_calc.py ab --baseline 0.381 --mde 0.10 --daily-visitors 2.1
+A/B SAMPLE SIZE (two-sided, two arms, equal split)
+  baseline 38.10% → variant 48.10% (detecting a 10.00-point absolute change)
+  alpha 0.05, power 0.8 → 384 visitors PER ARM, 768 total
+  at 2 eligible visitors/day: 366 days → run 53 full week(s) to cover weekday cycles
+  ⚠ Longer than ~6 weeks: test a bigger change, a higher-traffic step, or use a pre-launch method instead.

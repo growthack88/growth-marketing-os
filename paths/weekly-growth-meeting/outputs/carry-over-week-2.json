@@ -1,0 +1,99 @@
+{
+  "schema": "gmos-weekly-carry-over/1",
+  "week": 2,
+  "week_ending": "2026-11-29",
+  "goal": {
+    "metric": "delivered_orders",
+    "target": "300",
+    "deadline": "2026-12-31",
+    "owner": "Mona (growth lead)",
+    "why": "300 delivered orders a week covers fixed costs at today's margin (demo figure)"
+  },
+  "numbers": {
+    "sessions": 19100.0,
+    "orders_placed": 548.0,
+    "confirmation_rate": 0.84,
+    "delivery_rate": 0.6,
+    "delivered_orders": 276.0,
+    "cpa_delivered": 131.0,
+    "second_order_rate_60d": 0.29
+  },
+  "open_decisions": [
+    {
+      "id": "D-1-3",
+      "text": "Find the cause of `cpa_delivered` +10.9% (worse) and report next week",
+      "owner": "Karim",
+      "due": "2026-11-29",
+      "source": "metric move",
+      "from_week": 1
+    },
+    {
+      "id": "D-2-1",
+      "text": "EXP-05 fail: Remove the badges",
+      "owner": "Karim",
+      "due": "2026-12-06",
+      "source": "EXP-05 rule",
+      "from_week": 2
+    },
+    {
+      "id": "D-2-2",
+      "text": "EXP-05: the team decision «Keep the badges» differs from the pre-written rule «Remove the badges». Confirm or write down why",
+      "owner": "Karim",
+      "due": "2026-12-06",
+      "source": "EXP-05 rule check",
+      "from_week": 2
+    }
+  ],
+  "running_experiments": [
+    {
+      "id": "EXP-08b",
+      "name": "Free shipping from 400 EGP (rerun)",
+      "owner": "Hany",
+      "deadline": "2026-12-07",
+      "sample_needed": "800",
+      "sample_reached": "310"
+    },
+    {
+      "id": "EXP-09",
+      "name": "Day-44 win-back WhatsApp (message only)",
+      "owner": "Mona",
+      "deadline": "2026-12-08",
+      "sample_needed": "700",
+      "sample_reached": "520"
+    },
+    {
+      "id": "EXP-10",
+      "name": "UGC video hook: before/after in 3 seconds",
+      "owner": "Karim",
+      "deadline": "2026-12-06",
+      "sample_needed": "400",
+      "sample_reached": "150"
+    }
+  ],
+  "next_experiment": {
+    "id": "EXP-11",
+    "name": "Bundle: cleanser + serum at 599 EGP",
+    "owner": "Hany",
+    "due": "2026-12-13"
+  },
+  "reviewed_experiments": [
+    "EXP-05",
+    "EXP-07",
+    "EXP-08"
+  ],
+  "owners": {
+    "Karim": [
+      "D-1-3",
+      "D-2-1",
+      "D-2-2",
+      "EXP-10"
+    ],
+    "Hany": [
+      "EXP-08b",
+      "EXP-11"
+    ],
+    "Mona": [
+      "EXP-09"
+    ]
+  }
+}

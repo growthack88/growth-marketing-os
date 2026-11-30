@@ -11,6 +11,9 @@ Commands
   verdict    SCALE / HOLD / REDUCE / PAUSE (+ REFRESH) call for one campaign or ad set
   vat        Ad spend including platform VAT by country
   split      Split a monthly budget across funnel stages and platforms
+  decide     scale / hold / investigate / stop per campaign from a CSV (delivered-order basis when available)
+  reconcile  Platform purchases vs store placed/confirmed/delivered/returned per campaign: real CPA, real ROAS, gap %
+  selftest   Run the built-in hand-checked cases
 
 Examples
   python3 ads_calc.py breakeven --price 499 --cogs 150 --shipping 45 --fees 3 --confirm 0.85 --deliver 0.78 --return-cost 30
@@ -20,10 +23,15 @@ Examples
   python3 ads_calc.py verdict --spend 3000 --conversions 4 --target-cpa 400 --days 5
   python3 ads_calc.py vat --budget 10000 --country SA
   python3 ads_calc.py split --budget 30000 --goal sales --market KSA
+  python3 ads_calc.py decide --csv ../examples/demo-campaigns.csv --price 499 --cogs 150 --shipping 45 \
+      --fees 3 --confirm 0.85 --deliver 0.78 --return-cost 30
+  python3 ads_calc.py reconcile --csv ../examples/demo-reconcile.csv
 
 Add --json to any command for machine-readable output.
 """
 import argparse
+import csv
+import os
 import json
 import sys
 
@@ -305,6 +313,501 @@ def cmd_split(a):
     out(a, data, lines)
 
 
+# ---------------------------------------------------------------------------
+# v2 — decide / reconcile / selftest
+# ---------------------------------------------------------------------------
+# Decision thresholds mirror references/budget-scaling.md §3 and references/decision-rules.md.
+# They are practitioner heuristics, not platform law: recalibrate on the account's own 90-day baseline.
+SCALE_BETTER = 0.85      # cost per result at or below 85% of target -> scale candidate
+HOLD_BAND = 1.15         # within +/-15% of target -> hold
+FIX_BAND = 1.25          # 15-25% over target -> hold + fix
+STOP_RATIO = 2.0         # more than 2x target -> stop (with enough evidence)
+MIN_SCALE_CONV = 30      # conversions needed before a scale call
+MIN_STOP_CONV = 20       # conversions needed before a stop call on CPA alone
+MIN_DATA_CONV = 10       # below this and below 3x target spend: not enough data
+MIN_DAYS = 7             # days since launch / last significant edit before scale or cut
+FATIGUE_FREQ = 3.0       # 7-day frequency at which a CTR drop reads as fatigue
+FATIGUE_DROP = 0.20      # CTR (or hook rate) down 20%+ vs the previous period
+DELIVERY_GAP = 0.85      # delivered share below 85% of the expected share -> delivery flag
+TRACKING_GAP = 0.20      # platform vs store placed orders differ by more than 20% -> signal problem
+
+DECIDE_REQUIRED = ("campaign", "spend", "platform_purchases")
+DECIDE_OPTIONAL = ("delivered_orders", "returned_orders", "revenue_delivered", "frequency", "ctr_now",
+                   "ctr_prev", "hook_rate_now", "hook_rate_prev", "days_live", "target_cpa", "target_cpa_delivered")
+RECONCILE_REQUIRED = ("campaign", "spend", "platform_purchases", "placed", "confirmed", "delivered")
+RECONCILE_OPTIONAL = ("returned", "revenue_delivered", "platform_revenue")
+
+
+def read_csv_rows(path, required):
+    """Read a CSV; lines starting with # are comments (e.g. the DEMO DATA header). Header names are case-insensitive."""
+    if not os.path.exists(path):
+        raise ValueError(f"CSV not found: {path}")
+    with open(path, encoding="utf-8-sig", newline="") as fh:
+        lines = [ln for ln in fh if ln.strip() and not ln.lstrip().startswith("#")]
+    reader = csv.DictReader(lines)
+    if not reader.fieldnames:
+        raise ValueError("CSV has no header row")
+    rows = []
+    for raw in reader:
+        rows.append({(k or "").strip().lower(): (v or "").strip() for k, v in raw.items()})
+    if not rows:
+        raise ValueError("CSV has a header but no rows")
+    missing = [c for c in required if c not in rows[0]]
+    if missing:
+        raise ValueError(f"CSV is missing required column(s): {', '.join(missing)}")
+    return rows
+
+
+def cell(row, key, line):
+    """Blank -> None. Accepts 1,200 and 2.1%. Negative numbers are rejected."""
+    v = row.get(key, "")
+    if v is None or v == "":
+        return None
+    try:
+        x = float(v.replace(",", "").replace("%", ""))
+    except ValueError:
+        raise ValueError(f"row {line} ({row.get('campaign', '?')}): {key} = '{v}' is not a number")
+    if x < 0:
+        raise ValueError(f"row {line} ({row.get('campaign', '?')}): {key} cannot be negative")
+    return x
+
+
+def economics_targets(price, cogs, shipping=0.0, fees=0.0, other=0.0, confirm=None, deliver=None, return_cost=0.0):
+    """Same maths as `breakeven`, as a function. Returns break-even and working targets (break-even / 1.2)."""
+    fees = rate(fees, "fees", small=True) if fees else 0.0
+    c = rate(confirm, "confirm") if confirm else 1.0
+    d = rate(deliver, "deliver") if deliver else 1.0
+    cash = c * d
+    margin = price - cogs - shipping - other - price * fees
+    if margin <= 0:
+        raise ValueError("Unit margin is zero or negative before ads: no CPA target exists.")
+    profit_placed = cash * margin - c * (1 - d) * (shipping + return_cost)
+    if profit_placed <= 0:
+        raise ValueError("Each placed order loses money before ads at these confirmation/delivery rates.")
+    return {"cash_rate": round(cash, 4), "breakeven_cpa_placed": round(profit_placed, 2),
+            "breakeven_cpa_delivered": round(profit_placed / cash, 2),
+            "target_cpa_placed": round(profit_placed / 1.2, 2),
+            "target_cpa_delivered": round(profit_placed / cash / 1.2, 2),
+            "source": "break-even / 1.2 from the economics flags"}
+
+
+def _brief(kind, target, basis):
+    goal = (f"real CPA <= {money(target)} per delivered order after 7 days" if basis == "delivered"
+            else f"CPA <= {money(target)} per platform purchase, then confirm on delivered orders")
+    briefs = {
+        "scale": {"why": "Scaling raises frequency; prepare the next creatives before fatigue, not after.",
+                  "angle": "Keep the winning angle. Add 1 new angle from the angle matrix as a reserve.",
+                  "hook": "3 new first-3-second hooks on the winning angle (different archetypes: contrast, confession, demo).",
+                  "must_show": "Same offer, price and delivery terms as the winner so results stay comparable."},
+        "fatigue": {"why": "Frequency is up while CTR/hook rate fell: people have seen it.",
+                    "angle": "A genuinely new angle (different buying driver), not a re-edit of the tired one.",
+                    "hook": "New first frame and first line; test 3 hooks.",
+                    "must_show": "The product in use within 3 seconds; keep the offer that worked."},
+        "delivery": {"why": "Orders are placed but not delivered: the ad may be attracting the wrong buyer or over-promising.",
+                     "angle": "Expectation-setting: real size, real result, who it is NOT for.",
+                     "hook": "A qualifying hook (calls out the exact buyer) instead of a curiosity hook.",
+                     "must_show": "Full price incl. delivery, COD terms, delivery time, and the product as it arrives."},
+        "cpa": {"why": "Cost per result is above target without a clear fatigue signal.",
+                "angle": "Test 1 new angle and 1 offer change, one variable at a time.",
+                "hook": "New hook on the strongest customer reason to buy (from reviews / comments / sales calls).",
+                "must_show": "The page must repeat the ad's promise above the fold (ad-to-page match)."},
+        "stop": {"why": "This angle/offer loses money on the evidence available.",
+                 "angle": "Replace the angle or the offer entirely; do not relaunch a re-edit.",
+                 "hook": "Start from the angle matrix: pick an untested driver.",
+                 "must_show": "One clear claim, one proof, the price, and the COD/delivery promise."},
+        "data": {"why": "Not enough evidence yet; creative changes would reset learning.",
+                 "angle": "Keep the current creatives live.",
+                 "hook": "Prepare (don't launch) 1 new angle so it is ready if the call turns to investigate.",
+                 "must_show": "-"},
+    }
+    b = dict(briefs[kind])
+    b["kind"] = kind
+    b["format"] = "9:16 master + 4:5 cut; Arabic captions in the market's dialect"
+    b["success_metric"] = goal
+    return b
+
+
+def decide_row(row, line=0, targets=None, platform="meta"):
+    """One campaign/ad set -> scale / hold / investigate / stop, with reasons, evidence needed and the next brief."""
+    targets = targets or {}
+    name = row.get("campaign") or f"row {line}"
+    spend = cell(row, "spend", line)
+    purchases = cell(row, "platform_purchases", line)
+    if spend is None or purchases is None:
+        raise ValueError(f"row {line} ({name}): spend and platform_purchases are required")
+    delivered = cell(row, "delivered_orders", line)
+    returned = cell(row, "returned_orders", line)
+    revenue = cell(row, "revenue_delivered", line)
+    freq = cell(row, "frequency", line)
+    ctr_now, ctr_prev = cell(row, "ctr_now", line), cell(row, "ctr_prev", line)
+    hook_now, hook_prev = cell(row, "hook_rate_now", line), cell(row, "hook_rate_prev", line)
+    days = cell(row, "days_live", line)
+    tp = cell(row, "target_cpa", line) or targets.get("target_cpa_placed")
+    td = cell(row, "target_cpa_delivered", line) or targets.get("target_cpa_delivered")
+    if not tp and not td:
+        raise ValueError(f"row {line} ({name}): no target. Give target_cpa in the CSV, --target-cpa, "
+                         "or the economics flags (--price --cogs ...) to derive one")
+    gate = tp or td
+    reasons, evidence, flags = [], [], []
+    platform_cpa = spend / purchases if purchases else None
+    real_cpa = spend / delivered if delivered else None
+    real_roas = revenue / spend if (revenue is not None and spend) else None
+    delivered_share = delivered / purchases if (delivered is not None and purchases) else None
+    return_rate = (returned / (delivered + returned)) if (returned is not None and delivered is not None
+                                                          and delivered + returned > 0) else None
+    ctr_change = (ctr_now - ctr_prev) / ctr_prev if (ctr_now is not None and ctr_prev) else None
+    hook_change = (hook_now - hook_prev) / hook_prev if (hook_now is not None and hook_prev) else None
+
+    # Signals ------------------------------------------------------------
+    fatigue = False
+    if freq is None or ctr_change is None:
+        flags.append("fatigue not checked (needs frequency + ctr_now + ctr_prev)")
+    elif freq >= FATIGUE_FREQ and -ctr_change >= FATIGUE_DROP:
+        fatigue = True
+        reasons.append(f"Fatigue: frequency {freq:.1f} with CTR down {pct(-ctr_change)} ({ctr_prev:g}% -> {ctr_now:g}%).")
+    if hook_change is not None and -hook_change >= FATIGUE_DROP:
+        fatigue = fatigue or (freq is not None and freq >= FATIGUE_FREQ)
+        reasons.append(f"Hook rate down {pct(-hook_change)} ({hook_prev:g}% -> {hook_now:g}%): the first 3 seconds stopped working.")
+    delivery_problem = False
+    if delivered_share is not None and targets.get("cash_rate"):
+        expected = targets["cash_rate"]
+        if delivered_share < expected * DELIVERY_GAP:
+            delivery_problem = True
+            reasons.append(f"Delivered share {pct(delivered_share)} of platform purchases vs {pct(expected)} expected "
+                           "from your confirmation x delivery rates.")
+    if return_rate is not None:
+        reasons.append(f"Return/RTO rate {pct(return_rate)} of resolved shipments ({returned:.0f} returned, {delivered:.0f} delivered).")
+    if delivered is not None and purchases and delivered > purchases * 1.2:
+        flags.append("store delivered more than the platform reports: the platform under-counts (CTWA/phone orders?)")
+
+    # Basis --------------------------------------------------------------
+    if delivered is not None and td:
+        basis, target = "delivered", td
+        cost = real_cpa if delivered else float("inf")
+    else:
+        basis, target = "platform", tp or td
+        cost = platform_cpa if purchases else float("inf")
+        if delivered is None:
+            flags.append("no delivered orders: judged on platform purchases (unverified)")
+        elif not td:
+            flags.append("delivered orders given but no delivered-order target: pass the economics flags or target_cpa_delivered")
+    ratio = cost / target if cost != float("inf") else float("inf")
+    in_learning = days is not None and days < MIN_DAYS
+
+    # Decision -----------------------------------------------------------
+    brief = "cpa"
+    if purchases == 0:
+        if spend >= 3 * gate:
+            decision = "stop"
+            reasons.insert(0, f"Spent {spend / gate:.1f}x target CPA with zero purchases (rule: 0 after 3x target -> stop).")
+            evidence = ["Store orders for this campaign are also zero (rules out a tracking break)",
+                        "Ads were delivering (impressions/clicks present), not stuck in review or payment failure"]
+            brief = "stop"
+        else:
+            decision = "hold"
+            reasons.insert(0, f"0 purchases on {spend / gate:.1f}x target CPA spend: not enough data yet.")
+            evidence = [f"Let it reach 3x target CPA ({money(3 * gate)}) before judging; no edits meanwhile"]
+            brief = "data"
+    elif delivered == 0 and purchases >= MIN_DATA_CONV:
+        decision = "investigate"
+        reasons.insert(0, f"{purchases:.0f} platform purchases but 0 delivered: delivery data not in yet, or the orders are junk.")
+        evidence = ["Order statuses for this campaign (pending / unreachable / refused / delivered)",
+                    "Delivery lag: how many days from order to delivery in your store",
+                    "Tracking: does the Purchase event fire on order placement or on a page reload?"]
+        brief = "delivery"
+    elif spend < 3 * gate and purchases < MIN_DATA_CONV:
+        decision = "hold"
+        reasons.insert(0, f"Only {spend / gate:.1f}x target CPA spent and {purchases:.0f} purchases "
+                          f"(needs 3x spend or {MIN_DATA_CONV} purchases). Don't edit; edits reset learning.")
+        evidence = [f"Wait for 3x target CPA spend ({money(3 * gate)}) or {MIN_DATA_CONV}+ purchases"]
+        brief = "data"
+    elif in_learning:
+        if platform_cpa and platform_cpa > STOP_RATIO * (tp or gate) and spend >= 3 * gate:
+            decision = "stop"
+            reasons.insert(0, f"Day {days:.0f} of learning, but platform CPA {money(platform_cpa)} is "
+                              f"{platform_cpa / (tp or gate):.2f}x target after {spend / gate:.1f}x target spend.")
+            evidence = ["Store orders confirm the platform is not under-counting",
+                        "No tracking change during the period"]
+            brief = "stop"
+        else:
+            decision = "hold"
+            reasons.insert(0, f"Day {days:.0f} since launch/last edit (< {MIN_DAYS}): learning phase. "
+                              "No scale or cut yet; delivered orders also lag in the first week.")
+            evidence = [f"Re-check on day {MIN_DAYS} with delivered orders for the same dates"]
+            brief = "data"
+    elif ratio > STOP_RATIO and (purchases >= MIN_STOP_CONV or spend >= 3 * gate):
+        decision = "stop"
+        unit = "delivered order" if basis == "delivered" else "purchase"
+        if ratio == float("inf"):
+            reasons.insert(0, f"0 delivered orders from {purchases:.0f} purchases after {spend / gate:.1f}x target spend.")
+        else:
+            reasons.insert(0, f"Cost per {unit} {money(cost)} is {ratio:.2f}x target {money(target)} "
+                              f"on {purchases:.0f} purchases.")
+        evidence = ["Store orders for this campaign confirm the platform is not under-counting (CTWA/phone orders)",
+                    "The conversion-lag and delivery window have passed",
+                    "Pause, don't delete: keep the learnings and the comments"]
+        brief = "stop"
+    elif ratio > FIX_BAND:
+        decision = "investigate"
+        reasons.insert(0, f"Cost per {'delivered order' if basis == 'delivered' else 'purchase'} {money(cost)} is "
+                          f"{pct(ratio - 1)} over target {money(target)}. Cut ~20% while you find the broken layer.")
+        evidence = ["Layer check, current vs previous period: CPM (auction), CTR/hook rate (attention), "
+                    "landing-page CVR (page), confirmation + delivery rate (operations)"]
+        brief = "fatigue" if fatigue else ("delivery" if delivery_problem else "cpa")
+    elif ratio > HOLD_BAND:
+        decision = "hold"
+        reasons.insert(0, f"{pct(ratio - 1)} over target {money(target)}: keep the budget, fix the weakest layer, "
+                          "re-check in 3-5 days.")
+        evidence = ["Re-check in 3-5 days on the same basis"]
+        brief = "fatigue" if fatigue else ("delivery" if delivery_problem else "cpa")
+    elif ratio > SCALE_BETTER:
+        decision = "hold"
+        reasons.insert(0, f"Within +/-15% of target ({ratio:.2f}x {money(target)}). Keep spending; add new angles.")
+        evidence = ["Re-check weekly; watch frequency and CTR trend"]
+        brief = "fatigue" if fatigue else ("delivery" if delivery_problem else "scale")
+    else:
+        better = f"{pct(1 - ratio)} better than target {money(target)}"
+        if purchases < MIN_SCALE_CONV:
+            decision = "hold"
+            reasons.insert(0, f"{better}, but only {purchases:.0f} purchases (scale needs {MIN_SCALE_CONV}+).")
+            evidence = [f"Reach {MIN_SCALE_CONV}+ purchases at this cost"]
+            brief = "scale"
+        elif basis != "delivered":
+            decision = "investigate"
+            reasons.insert(0, f"Looks scalable on platform numbers ({better}), but there are no delivered orders "
+                              "to confirm it. Scale calls on COD need delivered orders: capped at investigate.")
+            evidence = ["Delivered (and returned) orders for this campaign, same date range: run `reconcile`",
+                        "Give target_cpa_delivered or the economics flags so the delivered basis can be judged"]
+            brief = "scale"
+        elif days is None:
+            decision = "hold"
+            reasons.insert(0, f"{better} on delivered orders, but days_live is missing: can't confirm "
+                              f"{MIN_DAYS}+ days at target.")
+            evidence = ["Days since launch or last significant edit"]
+            brief = "scale"
+        elif fatigue:
+            decision = "hold"
+            reasons.insert(0, f"{better} on delivered orders, but the creative is tiring: refresh first, "
+                              "scale after the new creatives hold the cost.")
+            evidence = ["New creatives live for 3-5 days at or below target", "Frequency back under 3"]
+            brief = "fatigue"
+        else:
+            decision = "scale"
+            reasons.insert(0, f"Real CPA {money(cost)} per delivered order is {better} on {purchases:.0f} purchases "
+                              f"over {days:.0f} days.")
+            reasons.append("+15-20% budget per step, one step per 72 h, or duplicate into a new campaign/geo. "
+                           "Roll back if real CPA runs > 20% over target for 3 days.")
+            evidence = ["The same result on delivered orders for 7+ days, not one good day",
+                        "No significant edit in the last 72 h",
+                        "Stock and confirmation-call capacity for +15-20% more orders"]
+            brief = "fatigue" if fatigue else "scale"
+    if fatigue and decision in ("investigate", "stop") and "Frequency and CTR by ad" not in " ".join(evidence):
+        evidence.append("Frequency and CTR by ad (not campaign) over 14 days; hook rate trend per concept")
+    metrics = {"spend": spend, "platform_purchases": purchases,
+               "platform_cpa": round(platform_cpa, 2) if platform_cpa else None,
+               "delivered_orders": delivered, "returned_orders": returned,
+               "real_cpa": round(real_cpa, 2) if real_cpa else None,
+               "real_roas": round(real_roas, 2) if real_roas is not None else None,
+               "delivered_share": round(delivered_share, 4) if delivered_share is not None else None,
+               "return_rate": round(return_rate, 4) if return_rate is not None else None,
+               "frequency": freq, "ctr_change": round(ctr_change, 4) if ctr_change is not None else None,
+               "hook_rate_change": round(hook_change, 4) if hook_change is not None else None,
+               "days_live": days}
+    return {"campaign": name, "decision": decision, "basis": basis, "target_cpa_used": round(target, 2),
+            "cost_vs_target": None if ratio == float("inf") else round(ratio, 2),
+            "metrics": metrics, "reasons": reasons, "evidence_needed": evidence, "flags": flags,
+            "next_brief": _brief(brief, target, basis)}
+
+
+def decide_targets(a):
+    if a.price is not None:
+        if a.cogs is None:
+            raise ValueError("--price needs --cogs to derive targets")
+        t = economics_targets(a.price, a.cogs, a.shipping, a.fees, a.other, a.confirm, a.deliver, a.return_cost)
+    else:
+        t = {}
+    if a.target_cpa:
+        t["target_cpa_placed"] = a.target_cpa
+        t["source"] = "--target-cpa" + (" (+ economics for delivered)" if a.price is not None else "")
+    if a.target_cpa_delivered:
+        t["target_cpa_delivered"] = a.target_cpa_delivered
+    return t
+
+
+def cmd_decide(a):
+    try:
+        rows = read_csv_rows(a.csv, DECIDE_REQUIRED)
+        targets = decide_targets(a)
+        results = [decide_row(r, i + 1, targets, a.platform) for i, r in enumerate(rows)]
+    except ValueError as e:
+        sys.exit(f"decide: {e}")
+    summary = {k: sum(1 for r in results if r["decision"] == k) for k in ("scale", "hold", "investigate", "stop")}
+    data = {"targets": targets, "summary": summary, "rows": results}
+    tl = []
+    if targets.get("target_cpa_placed"):
+        tl.append(f"placed {money(targets['target_cpa_placed'])}")
+    if targets.get("target_cpa_delivered"):
+        tl.append(f"delivered {money(targets['target_cpa_delivered'])}")
+    lines = [f"DECIDE — {len(results)} campaigns · target CPA {' / '.join(tl) if tl else 'per row (CSV)'}"
+             + (f" · source: {targets['source']}" if targets.get("source") else ""),
+             "  " + " · ".join(f"{k} {v}" for k, v in summary.items())]
+    for r in results:
+        m = r["metrics"]
+        lines.append("")
+        lines.append(f"[{r['decision'].upper()}] {r['campaign']}  (basis: {r['basis']}, target {money(r['target_cpa_used'])})")
+        parts = [f"spend {money(m['spend'])}", f"platform CPA {money(m['platform_cpa']) if m['platform_cpa'] else 'n/a'}"]
+        if m["real_cpa"]:
+            parts.append(f"real CPA {money(m['real_cpa'])}")
+        if m["real_roas"] is not None:
+            parts.append(f"real ROAS {m['real_roas']:.2f}")
+        lines.append("  " + " · ".join(parts))
+        lines += [f"  why: {x}" for x in r["reasons"]]
+        lines += [f"  evidence needed: {x}" for x in r["evidence_needed"]]
+        lines += [f"  note: {x}" for x in r["flags"]]
+        b = r["next_brief"]
+        lines.append(f"  next brief ({b['kind']}): {b['angle']} Hook: {b['hook']} Success: {b['success_metric']}.")
+    lines.append("")
+    lines.append("  Thresholds are heuristics (references/decision-rules.md). Live-account changes need the owner's yes.")
+    out(a, data, lines)
+
+
+def reconcile_row(row, line=0, aov=None):
+    name = row.get("campaign") or f"row {line}"
+    spend = cell(row, "spend", line)
+    p = cell(row, "platform_purchases", line)
+    placed = cell(row, "placed", line)
+    confirmed = cell(row, "confirmed", line)
+    delivered = cell(row, "delivered", line)
+    returned = cell(row, "returned", line)
+    revenue = cell(row, "revenue_delivered", line)
+    p_rev = cell(row, "platform_revenue", line)
+    for k, v in (("spend", spend), ("platform_purchases", p), ("placed", placed), ("confirmed", confirmed),
+                 ("delivered", delivered)):
+        if v is None:
+            raise ValueError(f"row {line} ({name}): {k} is required")
+    if confirmed > placed:
+        raise ValueError(f"row {line} ({name}): confirmed ({confirmed:g}) > placed ({placed:g}); check the columns")
+    if delivered + (returned or 0) > confirmed:
+        raise ValueError(f"row {line} ({name}): delivered + returned > confirmed; check the columns")
+    if revenue is None and aov:
+        revenue = delivered * aov
+    flags = []
+    tracking_gap = (p - placed) / placed if placed else None
+    if tracking_gap is not None and abs(tracking_gap) > TRACKING_GAP:
+        flags.append(f"platform vs store placed orders differ by {pct(abs(tracking_gap))} (> 20%): "
+                     "fix the signal before judging this campaign")
+    pending = confirmed - delivered - returned if returned is not None else None
+    if pending is not None and confirmed and pending / confirmed > 0.10:
+        flags.append(f"{pending:.0f} confirmed orders still in transit ({pct(pending / confirmed)}): numbers not final")
+    res = {"campaign": name, "spend": spend, "platform_purchases": p, "placed": placed, "confirmed": confirmed,
+           "delivered": delivered, "returned": returned, "pending": pending,
+           "tracking_gap_pct": round(tracking_gap * 100, 1) if tracking_gap is not None else None,
+           "confirmation_rate": round(confirmed / placed, 4) if placed else None,
+           "delivery_rate": round(delivered / confirmed, 4) if confirmed else None,
+           "return_rate": round(returned / (delivered + returned), 4) if (returned is not None and delivered + returned) else None,
+           "platform_cpa": round(spend / p, 2) if p else None,
+           "real_cpa": round(spend / delivered, 2) if delivered else None,
+           "platform_roas": round(p_rev / spend, 2) if (p_rev is not None and spend) else None,
+           "real_roas": round(revenue / spend, 2) if (revenue is not None and spend) else None,
+           "gap_pct": round((p - delivered) / p * 100, 1) if p else None,
+           "flags": flags}
+    if not delivered:
+        res["flags"].append("0 delivered: real CPA has no denominator")
+    return res
+
+
+def cmd_reconcile(a):
+    try:
+        rows = read_csv_rows(a.csv, RECONCILE_REQUIRED)
+        results = [reconcile_row(r, i + 1, a.aov) for i, r in enumerate(rows)]
+    except ValueError as e:
+        sys.exit(f"reconcile: {e}")
+    tot = {"campaign": "TOTAL"}
+    for k in ("spend", "platform_purchases", "placed", "confirmed", "delivered"):
+        tot[k] = sum(r[k] for r in results)
+    rev = [r["real_roas"] * r["spend"] for r in results if r["real_roas"] is not None]
+    total_row = reconcile_row({k: str(v) for k, v in tot.items()}, 0, None)
+    if len(rev) == len(results):
+        total_row["real_roas"] = round(sum(rev) / tot["spend"], 2) if tot["spend"] else None
+    data = {"rows": results, "total": total_row}
+    lines = ["RECONCILE — platform purchases vs store orders (real = delivered)",
+             f"  {'campaign':<30}{'spend':>11}{'platf.':>8}{'placed':>8}{'deliv.':>8}{'track gap':>11}"
+             f"{'gap':>8}{'pCPA':>9}{'realCPA':>9}{'realROAS':>9}"]
+
+    def fmt(r):
+        g = f"{r['tracking_gap_pct']:+.1f}%" if r["tracking_gap_pct"] is not None else "n/a"
+        gp = f"{r['gap_pct']:.1f}%" if r["gap_pct"] is not None else "n/a"
+        roas = f"{r['real_roas']:.2f}" if r["real_roas"] is not None else "n/a"
+        return (f"  {r['campaign'][:29]:<30}{money(r['spend']):>11}{r['platform_purchases']:>8.0f}{r['placed']:>8.0f}"
+                f"{r['delivered']:>8.0f}{g:>11}{gp:>8}"
+                f"{(money(r['platform_cpa']) if r['platform_cpa'] else 'n/a'):>9}"
+                f"{(money(r['real_cpa']) if r['real_cpa'] else 'n/a'):>9}"
+                f"{roas:>9}")
+    for r in results:
+        lines.append(fmt(r))
+    lines.append(fmt(total_row))
+    for r in results:
+        for f in r["flags"]:
+            lines.append(f"  ! {r['campaign']}: {f}")
+    lines += ["  track gap = (platform purchases - store placed) / placed; gap = platform purchases that never became",
+              "  a delivered order. Judge and report on real CPA / real ROAS (delivered), not platform numbers."]
+    out(a, data, lines)
+
+
+def selftest_checks():
+    """Hand-checked cases. Returns a list of (name, ok, detail)."""
+    checks = []
+
+    def eq(name, got, want, tol=0.01):
+        ok = got is not None and abs(got - want) <= tol
+        checks.append((name, ok, f"got {got}, want {want}"))
+
+    # Economics of the SKILL.md example: margin 499-150-45-14.97 = 289.03; cash 0.85*0.78 = 0.663;
+    # profit/placed = 0.663*289.03 - 0.85*0.22*(45+30) = 191.627 - 14.025 = 177.60; delivered 177.60/0.663 = 267.88.
+    t = economics_targets(499, 150, 45, 3, 0, 0.85, 0.78, 30)
+    eq("breakeven placed", t["breakeven_cpa_placed"], 177.60)
+    eq("breakeven delivered", t["breakeven_cpa_delivered"], 267.88)
+    eq("target delivered", t["target_cpa_delivered"], 223.23)
+    # Scale: spend 9000, 60 purchases, 40 delivered -> real CPA 225... use 45 delivered -> 200 <= 0.85*250=212.5.
+    r = decide_row({"campaign": "s", "spend": "9000", "platform_purchases": "60", "delivered_orders": "45",
+                    "frequency": "1.8", "ctr_now": "1.5", "ctr_prev": "1.6", "days_live": "14",
+                    "target_cpa": "150", "target_cpa_delivered": "250"})
+    checks.append(("scale on delivered basis", r["decision"] == "scale", r["decision"]))
+    eq("scale real CPA", r["metrics"]["real_cpa"], 200.0)
+    # Same row without delivered data -> capped at investigate.
+    r = decide_row({"campaign": "s2", "spend": "9000", "platform_purchases": "60", "frequency": "1.8",
+                    "ctr_now": "1.5", "ctr_prev": "1.6", "days_live": "14", "target_cpa": "180"})
+    checks.append(("scale capped without delivered", r["decision"] == "investigate", r["decision"]))
+    # Stop: 0 purchases after 3x target (spend 600 >= 3*150=450).
+    r = decide_row({"campaign": "z", "spend": "600", "platform_purchases": "0", "days_live": "9", "target_cpa": "150"})
+    checks.append(("stop at 0 after 3x", r["decision"] == "stop", r["decision"]))
+    # Learning: day 3 -> hold.
+    r = decide_row({"campaign": "l", "spend": "2000", "platform_purchases": "15", "days_live": "3", "target_cpa": "150"})
+    checks.append(("learning hold", r["decision"] == "hold", r["decision"]))
+    # Reconcile: 100 platform, 80 placed, 68 confirmed, 50 delivered, 10 returned, spend 5000, revenue 25000.
+    # tracking gap (100-80)/80 = 25%; real CPA 5000/50 = 100; real ROAS 25000/5000 = 5; gap (100-50)/100 = 50%.
+    rr = reconcile_row({"campaign": "r", "spend": "5000", "platform_purchases": "100", "placed": "80",
+                        "confirmed": "68", "delivered": "50", "returned": "10", "revenue_delivered": "25000"})
+    eq("reconcile tracking gap", rr["tracking_gap_pct"], 25.0)
+    eq("reconcile real CPA", rr["real_cpa"], 100.0)
+    eq("reconcile real ROAS", rr["real_roas"], 5.0)
+    eq("reconcile gap", rr["gap_pct"], 50.0)
+    checks.append(("reconcile flags tracking", any("20%" in f for f in rr["flags"]), rr["flags"]))
+    return checks
+
+
+def cmd_selftest(a):
+    checks = selftest_checks()
+    bad = [c for c in checks if not c[1]]
+    data = {"passed": len(checks) - len(bad), "failed": len(bad), "failures": [f"{n}: {d}" for n, _, d in bad]}
+    lines = [f"SELFTEST {'OK' if not bad else 'FAILED'} — {len(checks) - len(bad)}/{len(checks)} checks"]
+    lines += [f"  FAIL {n}: {d}" for n, _, d in bad]
+    out(a, data, lines)
+    if bad:
+        sys.exit(1)
+
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     common = argparse.ArgumentParser(add_help=False)
@@ -356,9 +859,33 @@ def main():
     s.add_argument("--goal", default="sales", choices=sorted(FUNNEL))
     s.add_argument("--market", default="GCC", help="KSA, UAE, EGYPT, GCC, ANY")
 
+    dc = sub.add_parser("decide", parents=[common], help="scale / hold / investigate / stop per campaign from a CSV")
+    dc.add_argument("--csv", required=True, help="columns: campaign, spend, platform_purchases [, delivered_orders, "
+                    "returned_orders, revenue_delivered, frequency, ctr_now, ctr_prev, hook_rate_now, hook_rate_prev, "
+                    "days_live, target_cpa, target_cpa_delivered]")
+    dc.add_argument("--target-cpa", type=float, help="target CPA per platform purchase (placed order)")
+    dc.add_argument("--target-cpa-delivered", type=float, help="target CPA per delivered order")
+    dc.add_argument("--platform", choices=sorted(LEARNING), default="meta")
+    dc.add_argument("--price", type=float, help="economics: selling price (derives targets = break-even / 1.2)")
+    dc.add_argument("--cogs", type=float, help="economics: product cost")
+    dc.add_argument("--shipping", type=float, default=0, help="economics: outbound shipping per order")
+    dc.add_argument("--fees", type=float, default=0, help="economics: COD/payment fee %% of price")
+    dc.add_argument("--other", type=float, default=0, help="economics: other per delivered order (fixed COD fee...)")
+    dc.add_argument("--confirm", type=float, help="economics: confirmation rate of placed orders")
+    dc.add_argument("--deliver", type=float, help="economics: delivery rate of confirmed orders")
+    dc.add_argument("--return-cost", type=float, default=0, help="economics: return leg per failed delivery")
+
+    rc = sub.add_parser("reconcile", parents=[common], help="platform purchases vs store orders per campaign")
+    rc.add_argument("--csv", required=True, help="columns: campaign, spend, platform_purchases, placed, confirmed, "
+                    "delivered [, returned, revenue_delivered, platform_revenue]")
+    rc.add_argument("--aov", type=float, help="revenue per delivered order when revenue_delivered is missing")
+
+    sub.add_parser("selftest", parents=[common], help="run the built-in hand-checked cases")
+
     a = p.parse_args()
     {"breakeven": cmd_breakeven, "cod": cmd_cod, "learning": cmd_learning,
-     "verdict": cmd_verdict, "vat": cmd_vat, "split": cmd_split}[a.cmd](a)
+     "verdict": cmd_verdict, "vat": cmd_vat, "split": cmd_split, "decide": cmd_decide,
+     "reconcile": cmd_reconcile, "selftest": cmd_selftest}[a.cmd](a)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,5 @@
+# DEMO DATA — fictional, for learning. Ads platform 'Purchases' and 'Purchase value' by day (7-day click / 1-day view), no order ids.
+date,platform,purchases,purchase_value
+2026-10-01,meta,6,4630
+2026-10-02,meta,7,4990
+2026-10-03,meta,5,3420

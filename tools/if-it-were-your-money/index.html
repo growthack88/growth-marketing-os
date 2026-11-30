@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>لو دي فلوسك؟ · تحدّي قرار الإعلانات · Growth Marketing OS</title>
+  <meta name="description" content="تحدّي تعليمي: شوف داشبورد إعلانات، اختار 3 معلومات بس، وقرّر تكبّر ولا توقف ولا تطلب بيانات. بعدها شوف الربح الحقيقي بعد التوصيل والمرتجع.">
+  <link rel="stylesheet" href="../shared/base.css">
+  <style>
+    .kpis { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
+    .kpis .card { margin: 0; }
+    .kpis .label { font-size: .85rem; color: var(--muted); }
+    .kpis .unit { font-size: .8rem; color: var(--muted); }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chips button { background: var(--soft); color: var(--ink); border: 1px solid var(--line); font-weight: 500; }
+    .chips button.on { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+    .decide { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+    .case-list button { width: 100%; text-align: start; margin-bottom: 8px; background: var(--surface); color: var(--ink); border: 1px solid var(--line); }
+    .verdict { font-size: 1.2rem; font-weight: 700; }
+    .verdict.held { color: var(--good); } .verdict.partly { color: var(--warn); } .verdict.not { color: var(--bad); }
+    #revealed li { margin-bottom: 6px; }
+    .story { font-size: 1.05rem; }
+  </style>
+</head>
+<body>
+<main>
+  <header class="top">
+    <span class="badge">Growth Marketing OS · تحدّي</span>
+    <a href="../order-profit/index.html">حاسبة «فاضل كام من الأوردر؟»</a>
+  </header>
+
+  <h1>لو دي فلوسك؟</h1>
+  <p class="lead">قدامك داشبورد إعلانات زي اللي بتشوفه كل يوم. تقدر تطلب 3 معلومات بس، واختيار المعلومة جزء من اللعبة. بعدين قرّر: تكبّر، توقف، ولا تطلب بيانات أكتر؟ وفي الآخر تشوف الفلوس الحقيقية بعد التوصيل والمرتجع.</p>
+  <p class="note">كل الحالات والأرقام هنا خيالية وتعليمية (DEMO DATA — fictional)، مش نتايج متاجر حقيقية ولا متوسطات سوق.</p>
+
+  <section id="pick" class="hidden">
+    <h2>اختار حالة</h2>
+    <div class="case-list" id="case-list"></div>
+  </section>
+
+  <section id="play" class="hidden">
+    <div id="friend-banner" class="card hidden" role="status"></div>
+    <h2 id="case-title"></h2>
+    <p class="story" id="case-story"></p>
+
+    <h3>اللي المنصة بتقوله</h3>
+    <div class="kpis" id="dash"></div>
+
+    <h3>عايز تعرف إيه كمان؟ <span class="badge" id="picks"></span></h3>
+    <div class="chips" id="chips"></div>
+    <ul id="revealed"></ul>
+
+    <h3>قرارك</h3>
+    <div class="decide" id="decide"></div>
+  </section>
+
+  <section id="result" class="hidden" aria-live="polite">
+    <h2>اللي حصل فعلًا</h2>
+    <div class="card">
+      <div class="verdict" id="verdict"></div>
+      <p id="why"></p>
+      <p class="hint" id="keydata"></p>
+    </div>
+    <div class="kpis" id="truth"></div>
+    <p class="card num" id="truth-funnel" style="direction:rtl"></p>
+
+    <div id="compare" class="card hidden">
+      <h3 style="margin-top:0">إنت وصاحبك</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th></th><th>إنت</th><th>صاحبك</th></tr></thead>
+        <tbody id="compare-body"></tbody>
+      </table></div>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <button type="button" id="share-compare">انسخ لينك «قارن مع صاحبك»</button>
+        <button type="button" class="secondary" id="share-blind">انسخ لينك الحالة من غير إجابة</button>
+        <a class="btn secondary" id="open-calc" href="../order-profit/index.html">افتح الأرقام في حاسبة الربح</a>
+        <button type="button" class="secondary" id="again">حالة تانية</button>
+      </div>
+      <p class="hint" id="share-msg" role="status" aria-live="polite"></p>
+      <p class="note">لينك «قارن مع صاحبك» فيه قرارك والمعلومات اللي اخترتها بس، مش الإجابة ولا الأرقام المخفية. صاحبك هيشوف الحالة من غير ما يعرف قرارك، ويقرر، وبعدين يشوف القرارين جنب بعض.</p>
+    </div>
+  </section>
+
+  <footer>
+    تعليمي: الحالات خيالية والأرقام للتعلّم بس، مش نصيحة مالية. الحسبة نفس معادلات حاسبة الربح و<code>ads_calc.py</code>.
+    جزء من <a href="https://github.com/growthack88/growth-marketing-os">Growth Marketing OS</a> (MIT) · Mahmoud Omar.
+  </footer>
+</main>
+<script src="../shared/share.js"></script>
+<script src="../shared/econ.js"></script>
+<script src="cases.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

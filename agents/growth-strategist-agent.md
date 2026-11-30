@@ -56,6 +56,14 @@ OUTPUT STYLE:
 
 - [Funnel Decomposition Skill](../skills/funnel-decomposition/SKILL.md)
 - [Meta Ads Creative Diagnosis](../prompts/paid-ads/meta-ads-creative-diagnosis.md)
+## 🧭 v2: the Growth Strategist skill, the context file and manual mode
+
+This prompt now has a full skill version that routes each question to the right specialists and returns one combined answer.
+
+- **Skill:** [skills/growth-strategist](../skills/growth-strategist/SKILL.md) — classifies the request («مبيعاتي نزلت», «راجع إعلاني», «أرقامي مختلفة»…), picks the skill chain from [routing.md](../skills/growth-strategist/references/routing.md), passes a [handoff packet](../skills/growth-strategist/references/handoff.md) between steps, and ends with evidence, interpretation, confidence limits and one next step.
+- **Context file:** copy [context/growth-context.template.md](../context/growth-context.template.md) to your project as `growth-context.md` (filled examples in [context/examples/](../context/examples/)). It replaces the "add your product context as a second message" tip above, and it fixes metric definitions — conversion, gross/net revenue, currency, timezone, and for COD placed vs confirmed vs delivered — so every answer uses the same numbers. Check it with the [growth-context](../skills/growth-context/SKILL.md) skill.
+- **No skills in your host?** Keep using this system prompt, paste your `growth-context.md` as the first message, and run the chain by hand with the copy-paste prompts in [manual-mode.md](../skills/growth-strategist/references/manual-mode.md) (Arabic and English).
+
 <!-- MO-BRAND-FOOTER v1 — paste at the bottom of every asset file -->
 
 ---
