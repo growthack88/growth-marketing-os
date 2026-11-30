@@ -102,3 +102,8 @@ Every bilingual asset has native Egyptian Arabic versions — not translations. 
 **English or Arabic?** Both. Check the `language` field in each file's frontmatter. Bilingual assets carry native AR versions.
 
 **How often do new assets drop?** In batches, when they've been used on real work — there's no fixed schedule. Watch the repo (Releases or All Activity) to get notified, or follow along via [mahmoudomar.com](https://mahmoudomar.com) and [YouTube — Growth Hack Academy](https://www.youtube.com/@GrowthHackAcademy?sub_confirmation=1).
+
+---
+
+📱 **Growth Hack Academy app — free on [App Store](https://apps.apple.com/app/id6833508421) · [Google Play](https://play.google.com/store/apps/details?id=com.growthhackacademy.app)**: tracks, lessons and tools to learn growth on your phone.
+<p dir="rtl">📱 حمّل تطبيق Growth Hack Academy مجانًا على <a href="https://apps.apple.com/app/id6833508421">App Store</a> و<a href="https://play.google.com/store/apps/details?id=com.growthhackacademy.app">Google Play</a>: مسارات ودروس وأدوات تتعلّم بيها الـ Growth من موبايلك.</p>

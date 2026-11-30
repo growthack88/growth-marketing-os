@@ -9,3 +9,8 @@ Original, battle-tested assets. Every file follows the [master template](../temp
 | [Pre-Launch Validation Playbook](pre-launch-validation-playbook.md) | Real feedback before launch: interviews → smoke test → fake door → pre-sale, each with a decision rule written in advance (EN + AR) | Beginner |
 
 Maintained by [Mahmoud Omar](https://mahmoudomar.com) · [Growth Hack Academy on YouTube](https://www.youtube.com/@GrowthHackAcademy?sub_confirmation=1)
+
+---
+
+📱 **Growth Hack Academy app — free on [App Store](https://apps.apple.com/app/id6833508421) · [Google Play](https://play.google.com/store/apps/details?id=com.growthhackacademy.app)**: tracks, lessons and tools to learn growth on your phone.
+<p dir="rtl">📱 حمّل تطبيق Growth Hack Academy مجانًا على <a href="https://apps.apple.com/app/id6833508421">App Store</a> و<a href="https://play.google.com/store/apps/details?id=com.growthhackacademy.app">Google Play</a>: مسارات ودروس وأدوات تتعلّم بيها الـ Growth من موبايلك.</p>

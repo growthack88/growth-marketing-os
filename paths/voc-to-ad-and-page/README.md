@@ -75,3 +75,8 @@ You are a customer researcher for a store in [country]. Below are customer state
 ## Checks
 
 [tests/test_path_voc.py](../../tests/test_path_voc.py) checks that every quote ID in [reference-output.md](reference-output.md) exists in `reviews.csv` with that exact text, that the chain has all six links, and that the pasted command outputs match a fresh run.
+
+---
+
+📱 **Growth Hack Academy app — free on [App Store](https://apps.apple.com/app/id6833508421) · [Google Play](https://play.google.com/store/apps/details?id=com.growthhackacademy.app)**: tracks, lessons and tools to learn growth on your phone.
+<p dir="rtl">📱 حمّل تطبيق Growth Hack Academy مجانًا على <a href="https://apps.apple.com/app/id6833508421">App Store</a> و<a href="https://play.google.com/store/apps/details?id=com.growthhackacademy.app">Google Play</a>: مسارات ودروس وأدوات تتعلّم بيها الـ Growth من موبايلك.</p>

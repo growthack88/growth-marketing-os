@@ -29,3 +29,8 @@ python3 scripts/voc_tag.py selftest
 ```
 
 Full instructions: [SKILL.md](SKILL.md). Worked example: [examples/](examples/voc-tag-output.md) and [Path 2 «من صوت العميل للإعلان والصفحة»](../../paths/voc-to-ad-and-page/README.md).
+
+---
+
+📱 **Growth Hack Academy app — free on [App Store](https://apps.apple.com/app/id6833508421) · [Google Play](https://play.google.com/store/apps/details?id=com.growthhackacademy.app)**: tracks, lessons and tools to learn growth on your phone.
+<p dir="rtl">📱 حمّل تطبيق Growth Hack Academy مجانًا على <a href="https://apps.apple.com/app/id6833508421">App Store</a> و<a href="https://play.google.com/store/apps/details?id=com.growthhackacademy.app">Google Play</a>: مسارات ودروس وأدوات تتعلّم بيها الـ Growth من موبايلك.</p>

@@ -64,3 +64,8 @@ cp workflows/n8n/agency-report/output/agency-report-draft.md workflows/n8n/agenc
 ```
 
 All ten nodes ran; the disabled email node only passed the item through (no credentials, nothing sent). [output-example.md](output-example.md) is that run's file, unedited. `tests/js/agency-report.test.mjs` re-runs the Code node on the samples with plain Node and checks it reproduces `output-example.md` exactly, plus the node chain and that no enabled node can send data out.
+
+---
+
+📱 **Growth Hack Academy app — free on [App Store](https://apps.apple.com/app/id6833508421) · [Google Play](https://play.google.com/store/apps/details?id=com.growthhackacademy.app)**: tracks, lessons and tools to learn growth on your phone.
+<p dir="rtl">📱 حمّل تطبيق Growth Hack Academy مجانًا على <a href="https://apps.apple.com/app/id6833508421">App Store</a> و<a href="https://play.google.com/store/apps/details?id=com.growthhackacademy.app">Google Play</a>: مسارات ودروس وأدوات تتعلّم بيها الـ Growth من موبايلك.</p>

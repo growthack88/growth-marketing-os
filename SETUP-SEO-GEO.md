@@ -33,3 +33,8 @@ How to make this repo rank on Google AND get cited by LLMs.
 ## Phase 2 (after 500+ stars)
 - [ ] GitHub Pages / Astro site mirroring the repo → real sitemap.xml, schema.org markup, hreflang AR/EN → this is where serious Google ranking happens
 - [ ] Each asset = one page at marketingos.mahmoudomar.com/[category]/[slug]
+
+---
+
+📱 **Growth Hack Academy app — free on [App Store](https://apps.apple.com/app/id6833508421) · [Google Play](https://play.google.com/store/apps/details?id=com.growthhackacademy.app)**: tracks, lessons and tools to learn growth on your phone.
+<p dir="rtl">📱 حمّل تطبيق Growth Hack Academy مجانًا على <a href="https://apps.apple.com/app/id6833508421">App Store</a> و<a href="https://play.google.com/store/apps/details?id=com.growthhackacademy.app">Google Play</a>: مسارات ودروس وأدوات تتعلّم بيها الـ Growth من موبايلك.</p>

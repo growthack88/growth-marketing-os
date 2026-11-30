@@ -45,3 +45,8 @@ Battle-tested AI prompts for real marketing work. Every prompt is copy-paste rea
 ⭐ Featured: [Meta Ads Creative Diagnosis](paid-ads/meta-ads-creative-diagnosis.md) · [GEO LLM Visibility Audit](seo/geo-llm-visibility-audit.md) · [Offer Stack Builder](growth/offer-stack-builder.md) · [Competitor Ads Teardown](paid-ads/competitor-ads-teardown.md) · [Abandoned Cart Recovery (COD)](email/abandoned-cart-recovery-sequence.md)
 
 Maintained by [Mahmoud Omar](https://mahmoudomar.com) · [YouTube: Growth Hack Academy](https://www.youtube.com/@GrowthHackAcademy?sub_confirmation=1)
+
+---
+
+📱 **Growth Hack Academy app — free on [App Store](https://apps.apple.com/app/id6833508421) · [Google Play](https://play.google.com/store/apps/details?id=com.growthhackacademy.app)**: tracks, lessons and tools to learn growth on your phone.
+<p dir="rtl">📱 حمّل تطبيق Growth Hack Academy مجانًا على <a href="https://apps.apple.com/app/id6833508421">App Store</a> و<a href="https://play.google.com/store/apps/details?id=com.growthhackacademy.app">Google Play</a>: مسارات ودروس وأدوات تتعلّم بيها الـ Growth من موبايلك.</p>

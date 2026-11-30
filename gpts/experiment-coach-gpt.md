@@ -111,6 +111,7 @@ Here are my A/B results — did B win?
 | 📕 GrowthOS Guide · Building Growth Machine | [buildinggrowthmachine.com](https://buildinggrowthmachine.com) |
 | 🛠️ Growth Duck Up — 17-tool growth SaaS for growth teams | [growthduckup.com](https://growthduckup.com) |
 | 🎓 Growth Hack Academy | [growthhackacademy.com](https://growthhackacademy.com) |
+| 📱 Growth Hack Academy app (free) — learn growth on your phone | [App Store](https://apps.apple.com/app/id6833508421) · [Google Play](https://play.google.com/store/apps/details?id=com.growthhackacademy.app) |
 | 🚀 StartupKit Pro — Startup OS for MENA founders | [startupkit.pro](https://startupkit.pro) |
 | 🍅 DuckDoro — calm productivity app | [duckdoro.com](https://duckdoro.com) |
 | 🎥 YouTube (40K+ marketers) | [Subscribe → Growth Hack Academy](https://www.youtube.com/@GrowthHackAcademy?sub_confirmation=1) |

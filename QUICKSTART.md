@@ -97,3 +97,8 @@ Open [`tools/index.html`](tools/index.html) in a browser. Every tool works offli
 | Weekly growth meeting | see [the path README](paths/weekly-growth-meeting/README.md) | [week-1](paths/weekly-growth-meeting/outputs/week-1.md) → [week-2](paths/weekly-growth-meeting/outputs/week-2.md) |
 
 Run every check in the repo: `bash scripts/run_tests.sh`
+
+---
+
+📱 **Growth Hack Academy app — free on [App Store](https://apps.apple.com/app/id6833508421) · [Google Play](https://play.google.com/store/apps/details?id=com.growthhackacademy.app)**: tracks, lessons and tools to learn growth on your phone.
+<p dir="rtl">📱 حمّل تطبيق Growth Hack Academy مجانًا على <a href="https://apps.apple.com/app/id6833508421">App Store</a> و<a href="https://play.google.com/store/apps/details?id=com.growthhackacademy.app">Google Play</a>: مسارات ودروس وأدوات تتعلّم بيها الـ Growth من موبايلك.</p>
