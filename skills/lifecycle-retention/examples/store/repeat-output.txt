@@ -1,0 +1,31 @@
+$ python3 scripts/retention.py repeat --orders examples/store/orders.csv
+REPEAT PURCHASE — days from 1st to 2nd order
+  data up to 2026-06-30 · 1200 customers · 336 bought twice or more
+  all-time repeat rate = repeat customers ÷ customers = 336 ÷ 1200 = 28.0%
+  gap (days), n = 336:  p25 21.0 · median 31.0 · p75 44.0 · p90 58.0
+  percentile = linear interpolation, position = (n − 1) × p
+
+REPEAT RATE BY FIRST-ORDER MONTH (window = 58 days)
+  cohort    customers  repeat(all)  eligible  repeat≤window
+  2026-01        199        32.2%       199          27.1%
+  2026-02        177        40.7%       177          36.2%
+  2026-03        184        45.1%       184          38.0%
+  2026-04        185        30.8%       185          29.7%
+  2026-05        223        23.3%        23          43.5%
+  2026-06        232         3.4%         0      too young
+  'repeat(all)' favours old cohorts (more time to come back). Compare cohorts on 'repeat≤window':
+  only customers whose first order is at least the window old count as eligible.
+
+SUGGESTED WIN-BACK SEND WINDOWS — a starting hypothesis, not a rule
+  day   31 after first order · nudge     · median gap: half of repeat buyers have bought again by now
+  day   44 after first order · win-back  · p75 gap: three in four repeat buyers have bought again
+  day   58 after first order · last call · p90 gap: after this a second order is rare in your data
+  Test it: send to a random share of the window and hold the rest out (see `winback`).
+  baseline for `winback`: of 481 customers with no 2nd order by day 44 (and watched 30 more days),
+  65 came back by day 74 with no special send = 13.51% (assumes no win-back sends ran in this history)
+
+ONE-TIME BUYERS TODAY, BY WINDOW
+  not_due_yet (age < median)           233
+  nudge window (median ≤ age < p75)    80
+  win-back window (p75 ≤ age < p90)    69
+  lapsed (age ≥ p90)                   482

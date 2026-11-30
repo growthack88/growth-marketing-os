@@ -1,0 +1,304 @@
+{
+  "_about": "Built-in tag dictionary for voc_tag.py. Keywords are matched after Arabic normalisation (alef/ya/ta marbuta/hamza variants, tashkeel and tatweel removed, letters stretched 3+ times collapsed), so write them any way. A keyword matches the START of a word (so غالي also catches غاليه, scam catches scammed); Arabic clitics و ف ب ل ك ال are stripped first. End a keyword with $ to match the whole word only (cod$). Multi-word keywords match as a phrase. Keywords carry polarity: put complaint phrases under objection and praise phrases under motive; a neutral word like سعر or delivery belongs nowhere. This is a first pass: the model reads every tagged row and corrects it.",
+  "objection": {
+    "price": {
+      "label_en": "Price",
+      "label_ar": "السعر",
+      "keywords": [
+        "غالي",
+        "كتير عليها",
+        "كتير عليه",
+        "سعرها كتير",
+        "سعره كتير",
+        "السعر عالي",
+        "مكلف",
+        "مبالغ",
+        "expensive",
+        "overpriced",
+        "pricey",
+        "too much money",
+        "half the price",
+        "cheaper"
+      ]
+    },
+    "trust": {
+      "label_en": "Trust / is it real",
+      "label_ar": "الثقة / هل هو حقيقي",
+      "keywords": [
+        "زي الصور",
+        "مش زي الصوره",
+        "مو مثل الصوره",
+        "نصب",
+        "نصابين",
+        "اتنصب",
+        "مضروب",
+        "تقليد",
+        "اصلي",
+        "اوريجينال",
+        "مش واثق",
+        "خايف",
+        "قلقان",
+        "حد جربها",
+        "حد جربه",
+        "ميموري فوم حقيقي",
+        "اسفنج عادي",
+        "fake",
+        "scam",
+        "legit",
+        "original",
+        "like the photos",
+        "like the pictures",
+        "anyone actually tried"
+      ]
+    },
+    "delivery": {
+      "label_en": "Delivery delay / courier",
+      "label_ar": "تأخير التوصيل / المندوب",
+      "keywords": [
+        "اتاخر",
+        "متاخر",
+        "تاخر",
+        "تاخير",
+        "مجاش",
+        "موصلش",
+        "ماوصل",
+        "المندوب",
+        "late",
+        "delay",
+        "still waiting",
+        "never arrived",
+        "courier"
+      ]
+    },
+    "quality": {
+      "label_en": "Product quality",
+      "label_ar": "جودة المنتج",
+      "keywords": [
+        "خامه وحشه",
+        "الخامه وحشه",
+        "خامتها وحشه",
+        "رديء",
+        "بايظ",
+        "اتقطع",
+        "ريحه",
+        "ريحت",
+        "هبطت",
+        "فشت",
+        "poor quality",
+        "cheap material",
+        "smell",
+        "went flat",
+        "ripped",
+        "broke"
+      ]
+    },
+    "size_fit": {
+      "label_en": "Size / fit / height",
+      "label_ar": "المقاس / الارتفاع",
+      "keywords": [
+        "عاليه",
+        "واطيه",
+        "ارتفاعها",
+        "مقاس",
+        "too high",
+        "too low",
+        "too big",
+        "too small",
+        "size",
+        "height"
+      ]
+    },
+    "payment_cod": {
+      "label_en": "Payment / COD / open before paying",
+      "label_ar": "الدفع / الدفع عند الاستلام / الفتح قبل الدفع",
+      "keywords": [
+        "افتح",
+        "يفتح",
+        "نفتح",
+        "فتح الطرد",
+        "فتح العلبه",
+        "اعاين",
+        "معاينه",
+        "الدفع عند الاستلام",
+        "كاش",
+        "دفع مقدم",
+        "ادفع مقدم",
+        "فيزا",
+        "انستاباي",
+        "open the box",
+        "open it first",
+        "check it before",
+        "before paying",
+        "cash on delivery",
+        "cod$",
+        "prepay",
+        "pay upfront"
+      ]
+    },
+    "support": {
+      "label_en": "Support / no reply",
+      "label_ar": "خدمة العملاء / مفيش رد",
+      "keywords": [
+        "محدش بيرد",
+        "محدش رد",
+        "مفيش رد",
+        "مبيردوش",
+        "ما يردون",
+        "مايردون",
+        "خدمه العملاء",
+        "no reply",
+        "no response",
+        "nobody answered",
+        "customer service",
+        "ignored"
+      ]
+    },
+    "returns": {
+      "label_en": "Returns / exchange",
+      "label_ar": "الاسترجاع / الاستبدال",
+      "keywords": [
+        "استرجاع",
+        "ارجعها",
+        "ارجعه",
+        "ارجاع",
+        "استبدال",
+        "رجعتها",
+        "return",
+        "refund",
+        "exchange"
+      ]
+    }
+  },
+  "motive": {
+    "pain_relief": {
+      "label_en": "Health / pain relief",
+      "label_ar": "الصحة / راحة من الوجع",
+      "keywords": [
+        "رقبتي",
+        "رقبه",
+        "وجع",
+        "الم$",
+        "صداع",
+        "ضهري",
+        "neck",
+        "pain",
+        "ache",
+        "stiff"
+      ]
+    },
+    "comfort_sleep": {
+      "label_en": "Comfort / better sleep",
+      "label_ar": "الراحة / نوم أحسن",
+      "keywords": [
+        "مريح",
+        "نمت",
+        "نوم",
+        "بنام",
+        "sleep",
+        "slept",
+        "comfortable",
+        "comfy"
+      ]
+    },
+    "gift": {
+      "label_en": "Gift",
+      "label_ar": "هدية",
+      "keywords": [
+        "هديه",
+        "لماما",
+        "لبابا",
+        "لجوزي",
+        "لمراتي",
+        "gift",
+        "for my mom",
+        "for my dad"
+      ]
+    },
+    "value": {
+      "label_en": "Worth the money",
+      "label_ar": "يستاهل فلوسه",
+      "keywords": [
+        "يستاهل",
+        "تستاهل",
+        "سعرها حلو",
+        "سعره حلو",
+        "worth",
+        "value for money",
+        "good price"
+      ]
+    },
+    "recommendation": {
+      "label_en": "Recommended / seen on social",
+      "label_ar": "ترشيح / شافه على السوشيال",
+      "keywords": [
+        "رشحت",
+        "رشحه",
+        "نصحني",
+        "نصحتني",
+        "صاحبتي",
+        "صاحبي",
+        "تيك توك",
+        "انستجرام",
+        "recommended",
+        "my friend",
+        "tiktok",
+        "instagram"
+      ]
+    },
+    "looks": {
+      "label_en": "Looks / packaging",
+      "label_ar": "الشكل / التغليف",
+      "keywords": [
+        "شكلها حلو",
+        "شكله حلو",
+        "شيك",
+        "التغليف",
+        "looks nice",
+        "looks great",
+        "packaging"
+      ]
+    }
+  },
+  "alternative": {
+    "marketplaces": {
+      "label_en": "Marketplaces (Amazon, Noon, Jumia…)",
+      "label_ar": "المنصات (أمازون، نون، جوميا…)",
+      "keywords": [
+        "امازون",
+        "نون$",
+        "جوميا",
+        "تيمو",
+        "شي ان",
+        "amazon",
+        "noon$",
+        "jumia",
+        "temu",
+        "shein"
+      ]
+    },
+    "pharmacy_store": {
+      "label_en": "Pharmacy / physical store",
+      "label_ar": "الصيدلية / المحل",
+      "keywords": [
+        "صيدليه",
+        "محل",
+        "مول",
+        "pharmacy",
+        "store",
+        "mall"
+      ]
+    },
+    "keep_current": {
+      "label_en": "Keep the current pillow (do nothing)",
+      "label_ar": "يفضل على مخدته القديمة",
+      "keywords": [
+        "مخدتي القديمه",
+        "المخده القديمه",
+        "مخده عاديه",
+        "old pillow",
+        "regular pillow",
+        "two pillows"
+      ]
+    }
+  }
+}

@@ -1,0 +1,43 @@
+$ python3 scripts/retention.py winback --segment 400 --baseline-return 13.51 --expected-lift 25 --margin-per-order 140 --holdout-share 0.2 --cost-per-contact 0.5 --discount-per-order 30
+WIN-BACK — expected incremental orders and profit vs a holdout
+  segment 400 → treated 320 · holdout 80 (share 0.2)
+  return rate: baseline 13.51% → with send 16.89% (+25.0% relative, expected lift is an ASSUMPTION — the holdout measures the real one)
+  orders the treated group places anyway = 320 × 13.51% = 43.2
+  orders with the send                  = 320 × 16.89% = 54.0
+  incremental orders = 54.0 − 43.2 = 10.8
+  incremental profit = incremental orders × margin − contact cost − discount cost
+                     = 10.8 × 140 − 160.0 − 1,621.2 = -268.1
+  Note: the discount is paid on EVERY returning order in the treated group, including the ones
+        that would have come back anyway. That is why the holdout matters.
+  break-even relative lift = (cost/contact + discount × baseline) ÷ (baseline × (margin − discount)) = 30.6%
+  holdout opportunity cost (if the assumed lift is real) ≈ 257.2
+  can the holdout detect this lift? need ~5,541 people at this share (per arm equal n 1,773); segment has 400 → NO
+    even a 50/50 split is too small: pool several weeks of the segment, or read it as directional.
+
+$ python3 scripts/retention.py winback --segment 400 --baseline-return 13.51 --expected-lift 25 --margin-per-order 140 --holdout-share 0.2 --cost-per-contact 0.5
+WIN-BACK — expected incremental orders and profit vs a holdout
+  segment 400 → treated 320 · holdout 80 (share 0.2)
+  return rate: baseline 13.51% → with send 16.89% (+25.0% relative, expected lift is an ASSUMPTION — the holdout measures the real one)
+  orders the treated group places anyway = 320 × 13.51% = 43.2
+  orders with the send                  = 320 × 16.89% = 54.0
+  incremental orders = 54.0 − 43.2 = 10.8
+  incremental profit = incremental orders × margin − contact cost − discount cost
+                     = 10.8 × 140 − 160.0 − 0.0 = 1,353.1
+  break-even relative lift = (cost/contact + discount × baseline) ÷ (baseline × (margin − discount)) = 2.6%
+  holdout opportunity cost (if the assumed lift is real) ≈ 338.3
+  can the holdout detect this lift? need ~5,541 people at this share (per arm equal n 1,773); segment has 400 → NO
+    even a 50/50 split is too small: pool several weeks of the segment, or read it as directional.
+
+$ python3 scripts/retention.py winback --segment 1500 --baseline-return 13.51 --expected-lift 25 --margin-per-order 140 --holdout-share 0.5 --cost-per-contact 0.5
+WIN-BACK — expected incremental orders and profit vs a holdout
+  segment 1,500 → treated 750 · holdout 750 (share 0.5)
+  return rate: baseline 13.51% → with send 16.89% (+25.0% relative, expected lift is an ASSUMPTION — the holdout measures the real one)
+  orders the treated group places anyway = 750 × 13.51% = 101.3
+  orders with the send                  = 750 × 16.89% = 126.7
+  incremental orders = 126.7 − 101.3 = 25.3
+  incremental profit = incremental orders × margin − contact cost − discount cost
+                     = 25.3 × 140 − 375.0 − 0.0 = 3,171.4
+  break-even relative lift = (cost/contact + discount × baseline) ÷ (baseline × (margin − discount)) = 2.6%
+  holdout opportunity cost (if the assumed lift is real) ≈ 3,171.4
+  can the holdout detect this lift? need ~3,546 people at this share (per arm equal n 1,773); segment has 1,500 → NO
+    even a 50/50 split is too small: pool several weeks of the segment, or read it as directional.

@@ -1,0 +1,9 @@
+# DEMO DATA — fictional, for learning. Week ending 2026-11-29. last_week is left blank on purpose: weekly.py fills it from carry-over-week-1.json.
+metric,this_week,last_week,unit,better,owner
+sessions,19100,,visits,up,Karim
+orders_placed,548,,orders,up,Karim
+confirmation_rate,0.84,,share of placed orders,up,Mona
+delivery_rate,0.60,,share of confirmed orders,up,Hany
+delivered_orders,276,,orders,up,Mona
+cpa_delivered,131,,EGP per delivered order,down,Karim
+second_order_rate_60d,0.29,,share of first-time buyers,up,Mona

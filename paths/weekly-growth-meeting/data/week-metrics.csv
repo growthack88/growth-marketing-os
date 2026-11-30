@@ -1,0 +1,9 @@
+# DEMO DATA — fictional, for learning. Week ending 2026-11-22. better = up or down (which direction is good).
+metric,this_week,last_week,unit,better,owner
+sessions,18400,17900,visits,up,Karim
+orders_placed,520,505,orders,up,Karim
+confirmation_rate,0.81,0.79,share of placed orders,up,Mona
+delivery_rate,0.56,0.61,share of confirmed orders,up,Hany
+delivered_orders,236,245,orders,up,Mona
+cpa_delivered,142,128,EGP per delivered order,down,Karim
+second_order_rate_60d,0.29,0.28,share of first-time buyers,up,Mona

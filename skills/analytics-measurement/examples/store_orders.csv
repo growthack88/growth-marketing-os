@@ -1,0 +1,18 @@
+# DEMO DATA — fictional, for learning. Store order export in Cairo time (UTC+2), values in EGP.
+order_id,date,value,status
+ORD-1001,2026-10-01,640,delivered
+ORD-1002,2026-10-01,890,delivered
+ORD-1003,2026-10-01,450,returned
+ORD-1004,2026-10-01,1250,delivered
+ORD-1005,2026-10-01,720,delivered
+ORD-1006,2026-10-02,560,delivered
+ORD-1007,2026-10-02,950,delivered
+ORD-1008,2026-10-02,610,confirmed
+ORD-1009,2026-10-02,480,delivered
+ORD-1010,2026-10-02,1870,delivered
+ORD-1011,2026-10-02,780,returned
+ORD-1012,2026-10-03,530,delivered
+ORD-1013,2026-10-03,1100,delivered
+ORD-1014,2026-10-03,690,registered
+ORD-1015,2026-10-03,670,delivered
+ORD-1016,2026-10-03,820,delivered

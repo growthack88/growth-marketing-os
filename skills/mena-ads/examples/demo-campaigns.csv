@@ -1,0 +1,8 @@
+# DEMO DATA — fictional, for learning. An Egyptian COD store selling a 499 EGP product, last 30 days. Money in EGP.
+campaign,spend,platform_purchases,delivered_orders,returned_orders,revenue_delivered,frequency,ctr_now,ctr_prev,hook_rate_now,hook_rate_prev,days_live
+EG_meta_sales_broad_summer,18000,140,100,22,49900,1.9,1.4,1.5,33,34,21
+EG_meta_sales_lookalike,12000,110,,,,2.1,1.3,1.35,,,14
+EG_tiktok_sales_ugc,15000,95,38,30,18962,2.4,1.1,1.2,29,30,18
+EG_meta_sales_retarget_offer,9000,70,48,9,23952,4.1,0.9,1.4,22,31,35
+EG_snap_sales_test,6000,12,6,3,2994,1.6,0.6,0.7,,,12
+EG_meta_sales_new_bundle,2500,14,,,,1.2,1.6,,,,4

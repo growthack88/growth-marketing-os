@@ -1,0 +1,11 @@
+Purchase export QA
+  reported: 16 purchases, revenue 11,210.00
+  rule: duplicate = a later row whose transaction_id was already seen; inflated revenue = sum of those later rows' value
+  DUPLICATES: 1 extra row(s) → inflated count +1, inflated revenue +1,250.00 (11.15% of reported revenue)
+    - transaction_id ORD-1004 (row 6, 2026-10-01): 1,250.00
+  after de-duplication: 15 purchases, revenue 9,960.00
+  MISSING IDS: 1 row(s), 610.00 — cannot be de-duplicated or joined to orders
+  CURRENCY: 1 row(s) in USD (value 39.00 USD) summed as if EGP — size it with your own FX rate
+  TIMEZONE: 2 row(s), 1,090.00, fall on a different day in UTC+2 than in the export
+    - ORD-1006: export 2026-10-01 → local 2026-10-02 (560.00)
+    - ORD-1012: export 2026-10-02 → local 2026-10-03 (530.00)

@@ -4,6 +4,18 @@
 
 ---
 
+## v2: start with a question
+
+You don't have to pick an asset first. Bring the business question you have («مبيعاتي نزلت», "review my ad", "my numbers don't match") and let the [Growth Strategist](skills/growth-strategist/SKILL.md) pick the skills and their order. It returns one answer with evidence, confidence limits and the next step.
+
+1. **Fastest first result:** follow [QUICKSTART.md](QUICKSTART.md). With Python 3 only, `bash paths/sales-drop/run.sh` runs a full analysis on demo data.
+2. **Claude Code:** install `growth-os` (or one area), copy `context/growth-context.template.md` into your project as `growth-context.md`, then ask in your own words.
+3. **ChatGPT, Gemini or any chat:** use the Growth Strategist's [manual mode](skills/growth-strategist/references/manual-mode.md): one copy-paste prompt per step.
+
+The six common questions and what runs for each are in the [README](README.md#ask-a-question). The paths below still work for the individual prompts, skills and playbooks.
+
+---
+
 ## 🟢 Beginner Path — "I use ChatGPT/Claude sometimes, I'm not technical"
 
 **Goal: get one real result today. No tools, no setup, no code.**

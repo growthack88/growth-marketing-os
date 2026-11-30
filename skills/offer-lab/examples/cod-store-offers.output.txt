@@ -1,0 +1,20 @@
+DEMO DATA — fictional, for learning. Output of: python3 skills/offer-lab/scripts/offer_calc.py compare --file skills/offer-lab/examples/cod-store-offers.json
+
+OFFER COMPARISON — per 100 visits (EGP)
+  margin per order m = (1 − return rate) × ((order value + shipping fee) × (1 − payment fee) − units × product cost) − shipping cost − return rate × return cost
+  contribution per 100 visits = 100 × CVR × m − 100 × ad cost per visit
+  break-even CVR = baseline CVR × baseline m ÷ offer m
+
+  offer                       CVR     m/order  orders   contrib/100    vs today  break-even CVR  lift needed
+  baseline                 2.00%       117.72    2.00         85.44       +0.00           2.00%        +0.0%
+  10% off                  2.00%*       94.20    2.00         38.40      -47.04           2.50%       +25.0%
+  Free shipping 500+       2.00%*      163.99    2.00        177.98      +92.54           1.44%       -28.2%
+                        ↳ AOV 420.00 EGP vs break-even AOV 320.28 EGP
+  2 for 500                2.00%*      135.96    2.00        121.92      +36.48           1.73%       -13.4%
+                        ↳ AOV 360.00 EGP vs break-even AOV 318.29 EGP
+  Prepaid 5% off           2.00%*      130.16    2.00        110.31      +24.87           1.81%        -9.6%
+
+  * CVR not given for this offer: shown at today's CVR ("if conversion does not move"). The break-even CVR is the real decision line.
+  Today's CVR needed just to pay for the ads: 1.27%
+
+  Highest contribution per 100 visits at the CVRs shown: Free shipping 500+ (uses an assumed CVR — test it)

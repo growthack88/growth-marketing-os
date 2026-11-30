@@ -1,0 +1,7 @@
+# DEMO DATA — fictional, for learning. Platform purchases vs the store's order statuses, same 30 days. Money in EGP.
+campaign,spend,platform_purchases,placed,confirmed,delivered,returned,revenue_delivered
+EG_meta_sales_broad_summer,18000,140,138,124,100,22,49900
+EG_meta_sales_lookalike,12000,110,104,90,61,14,30439
+EG_tiktok_sales_ugc,15000,95,72,70,38,30,18962
+EG_meta_sales_retarget_offer,9000,70,66,59,48,9,23952
+EG_snap_sales_test,6000,12,11,9,6,3,2994

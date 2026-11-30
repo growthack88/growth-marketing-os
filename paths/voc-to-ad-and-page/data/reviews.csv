@@ -1,0 +1,42 @@
+# DEMO DATA — fictional, for learning. «Nomi» cervical memory-foam pillow, 650 EGP, cash on delivery, Egypt. No real customers.
+id,source,text,rating,segment,date
+R-001,fb_comment,هي دي ميموري فوم أصلي ولا تقليد؟ شكلها في الإعلان حلو بس خايف,,neck_pain,2026-10-02
+R-002,site_review,رقبتي كانت بتوجعني كل يوم الصبح، من أسبوع بنام عليها والوجع خف,5,neck_pain,2026-10-03
+R-003,whatsapp,ينفع أفتح الطرد وأشوفها قبل ما أدفع للمندوب؟,,office_worker,2026-10-04
+R-004,fb_comment,650 جنيه كتير عليها، في الصيدلية في مخدة طبية بأقل,,neck_pain,2026-10-05
+R-005,site_review,الطلب اتأخر 9 أيام والمندوب مكانش بيرد,2,office_worker,2026-10-06
+R-006,courier_note,رفض الاستلام: العميل قال عايز يفتح الأول ويتأكد إنها زي الصور,,neck_pain,2026-10-07
+R-007,site_review,جبتها هدية لماما وعجبتها جدًا، بتقول نومها اتحسن,5,gift_buyer,2026-10-08
+R-008,fb_comment,Is this legit? Same pillow is on Amazon for half the price,,office_worker,2026-10-09
+R-009,site_review,I work 10 hours at a desk and my neck stopped feeling stiff after a week,4,office_worker,2026-10-10
+R-010,whatsapp,هي عالية شوية عليا؟ أنا بنام على جنبي,,neck_pain,2026-10-11
+R-011,site_review,اللي وصلني مش زي الصورة خالص، الخامة شكلها مضروب,1,neck_pain,2026-10-12
+R-012,fb_comment,عايزة أجيبها هدية لبابا بس خايفة تطلع نصب زي صفحات كتير,,gift_buyer,2026-10-13
+R-013,site_review,Delivery was late by a week and nobody answered on WhatsApp,2,office_worker,2026-10-14
+R-014,fb_comment,السعر غالي على مخدة بصراحة,,neck_pain,2026-10-15
+R-015,site_review,تستاهل كل جنيه، أول مرة أصحى من غير صداع,5,neck_pain,2026-10-16
+R-016,whatsapp,ينفع أدفع فيزا بدل كاش؟ مش بحب أدفع للمندوب,,office_worker,2026-10-17
+R-017,courier_note,رفض الاستلام: العميل قال السعر غالي ومش هيدفع 650,,office_worker,2026-10-18
+R-018,site_review,كويسة بس ريحتها كانت قوية أول يومين,3,neck_pain,2026-10-19
+R-019,fb_comment,شفتها على تيك توك، حد جربها بجد ولا كله إعلانات؟,,office_worker,2026-10-20
+R-020,site_review,طلبت استبدال عشان طلعت عالية على والدي ومحدش رد عليا لحد دلوقتي,2,gift_buyer,2026-10-21
+R-021,fb_comment,مش غالي خالص لو بتحل وجع الرقبة فعلًا,,neck_pain,2026-10-22
+R-022,site_review,صاحبتي رشحتهالي وفعلًا فرقت معايا في الشغل,5,office_worker,2026-10-23
+R-023,whatsapp,هي ميموري فوم حقيقي؟ في صفحات بتبيع إسفنج عادي بنفس الشكل,,neck_pain,2026-10-24
+R-024,site_review,"Bought it as a gift for my dad, he says he sleeps better",4,gift_buyer,2026-10-25
+R-025,courier_note,رفض الاستلام: المندوب مسمحش بفتح الطرد,,neck_pain,2026-10-26
+R-026,fb_comment,عندي مخدتي القديمة وشغالة، ليه أغيرها؟,,office_worker,2026-10-27
+R-027,site_review,"The height is too high for me, I wish there was a lower size",3,neck_pain,2026-10-28
+R-028,fb_comment,Can I pay cash on delivery and open the box first?,,gift_buyer,2026-10-29
+R-029,site_review,بعد شهر هبطت من النص ومحدش بيرد على الشكوى,1,office_worker,2026-10-30
+R-030,whatsapp,التوصيل للإسكندرية بياخد قد إيه؟,,neck_pain,2026-11-01
+R-031,site_review,نومي اتظبط والرقبة بقت أحسن بكتير,5,neck_pain,2026-11-02
+R-032,fb_comment,فيه ألوان تانية غير الرمادي؟,,neck_pain,2026-11-03
+R-033,fb_comment,Looks nice but I've been scammed before by pages like this,,office_worker,2026-11-04
+R-034,site_review,حلوة والتغليف شيك، تنفع هدية,4,gift_buyer,2026-11-05
+R-035,whatsapp,عندكم فرع أشوفها فيه قبل ما أطلب؟,,office_worker,2026-11-06
+R-036,site_review,دفعت 650 وبعد أسبوع حسيت إنها واطية ومش مريحة,2,neck_pain,2026-11-07
+R-037,fb_comment,ممكن أرجعها لو ماعجبتش والدتي؟,,gift_buyer,2026-11-08
+R-038,site_review,"worth it, my back and neck pain at the office went down",5,office_worker,2026-11-09
+R-039,courier_note,رفض الاستلام: العميل مكانش موجود والتليفون مقفول,,office_worker,2026-11-10
+R-040,fb_comment,في الصيدلية شفت واحدة شبهها بس مش متأكد إنها نفس الجودة، دي أصلية؟,,neck_pain,2026-11-11

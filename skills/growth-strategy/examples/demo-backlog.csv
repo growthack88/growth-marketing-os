@@ -1,0 +1,7 @@
+# DEMO DATA — fictional, for learning. Scores 1-5; cost 5 = cheap; speed 5 = we learn fast.
+idea,impact,evidence,cost,speed,audience,owner,metric
+Referral credit for repeat buyers,4,3,4,3,Customers with 2+ delivered orders (Egypt),Sara,referred delivered orders per 100 customers
+Prepaid discount at checkout,4,4,4,4,New COD buyers in Cairo and Giza,Omar,share of orders prepaid
+Gym partnership bundle,3,2,3,2,Gym members in Cairo,,delivered orders from partner code
+TikTok creator series,5,2,2,2,Women 18-30 in Egypt,,cost per delivered order
+New landing page design,3,2,2,3,All paid traffic,,visitor to order rate

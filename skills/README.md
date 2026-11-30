@@ -2,6 +2,26 @@
 
 Original, battle-tested assets. Every file follows the [master template](../templates/ASSET_TEMPLATE.md) and includes a real proof scenario.
 
+## v2: seven plugins
+
+New in v2. Every skill reads the shared [growth-context.md](../context/growth-context.template.md) first, marks anything without a source `[needs data]`, and replies in Egyptian Arabic, White Arabic or English. Install them as plugins: see [the seven plugins](../README.md#the-seven-plugins) and [QUICKSTART.md](../QUICKSTART.md).
+
+| Skill | Plugin | What it does | Language |
+|---|---|---|---|
+| ⭐ [Growth Strategist](growth-strategist/SKILL.md) | `growth-strategist` | Entry point: reads your question, picks the skills and their order, passes results along, returns one answer with evidence, confidence limits and the next step. [Manual mode](growth-strategist/references/manual-mode.md) for ChatGPT / Gemini | EN + AR |
+| [Growth Context](growth-context/SKILL.md) | every plugin | Creates and validates `growth-context.md`: product, market, ICP, offer, goal, channels, voice, data sources and metric definitions (placed vs confirmed vs delivered for COD) | EN + AR |
+| [Customer Research](customer-research/SKILL.md) | `customer-research` | Voice of customer from reviews, comments, WhatsApp and interviews; every conclusion tied to its quote ID; motives, objections, segments, competitors; `voc_tag.py` first-pass tagger | EN + AR (Egyptian, Gulf) |
+| [Content Studio](content-studio/SKILL.md) | `content-studio` | Notes and transcripts → LinkedIn, newsletter, video script, SEO page in the founder's voice; `claim_check.py` flags any number, quote or story not in the sources | EN + AR (Egyptian, White) |
+| [CRO Audit](cro-audit/SKILL.md) | `cro-offers` | Landing, product and checkout audits from screenshots, ad-to-page match, findings labelled UI observation or data-supported, each turned into a testable change | EN + AR |
+| [Offer Lab](offer-lab/SKILL.md) | `cro-offers` | Discount vs free shipping vs bundle vs prepaid on margin per 100 visits, COD-aware, with break-even CVR and AOV | EN + AR |
+| [Analytics & Measurement](analytics-measurement/SKILL.md) | `analytics-measurement` | Measurement QA before analysis: duplicate purchases, currency and timezone, platform vs store vs GA4 reconciliation, LMDI decomposition, cohorts, weekly report | EN + AR |
+| [Lifecycle & Retention](lifecycle-retention/SKILL.md) | `lifecycle-retention` | Activation event, time to second purchase, time to first value, email / WhatsApp / push by stage, win-back with a holdout | EN + AR |
+| [Growth Strategy](growth-strategy/SKILL.md) | `growth-strategy` | The one constraint, channel economics (CAC, payback, LTV:CAC), ranked experiment backlog, one next experiment handed to Experiment Coach | EN + AR |
+| [Partner Map](partner-map/SKILL.md) | `growth-strategy` | «مين عنده عميلي بالفعل؟» Three partner types, the offer, a first message and the smallest pilot with a decision rule | EN + AR |
+| [MENA Ads](mena-ads/README.md) (extended) | `mena-ads` | v2 adds `decide` (scale / hold / investigate / stop per campaign from a CSV) and `reconcile` (platform purchases vs store orders). v1 commands unchanged | EN + AR |
+
+## v1 skills
+
 | Skill | What it does | Language |
 |---|---|---|
 | ⭐ [MENA Ads Command Center](mena-ads/README.md) | Complete paid-ads OS for the Arab world: 0-100 scored audits, media plans, scale/kill calls, creative + Arabic copy by dialect, tracking, COD real ROAS, Snapchat/CTWA, Ramadan planning — Meta, Google, TikTok, Snapchat, LinkedIn, X. Installs in Claude Code as a plugin; works in ChatGPT/Gemini via the [GPT config](../gpts/mena-ads-gpt.md) | EN + AR |

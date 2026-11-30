@@ -1,0 +1,317 @@
+{
+  "id": "gmosAgencyRpt001",
+  "name": "GMOS — Agency report draft «تقرير الوكالة الجاهز»",
+  "active": false,
+  "nodes": [
+    {
+      "id": "n1",
+      "name": "Run manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "n2",
+      "name": "Settings",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        0
+      ],
+      "notes": "Change folder to the agency-report folder on your machine (or set env GMOS_AGENCY_DIR). Periods: YYYY-MM-DD:YYYY-MM-DD, or leave empty to split the date range in two halves.",
+      "notesInFlow": true,
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1",
+              "name": "folder",
+              "value": "={{ $env.GMOS_AGENCY_DIR || '/CHANGE/ME/growth-marketing-os/workflows/n8n/agency-report' }}",
+              "type": "string"
+            },
+            {
+              "id": "a2",
+              "name": "client",
+              "value": "Demo store (fictional)",
+              "type": "string"
+            },
+            {
+              "id": "a3",
+              "name": "currency",
+              "value": "EGP",
+              "type": "string"
+            },
+            {
+              "id": "a4",
+              "name": "period_a",
+              "value": "2026-11-02:2026-11-08",
+              "type": "string"
+            },
+            {
+              "id": "a5",
+              "name": "period_b",
+              "value": "2026-11-09:2026-11-15",
+              "type": "string"
+            },
+            {
+              "id": "a6",
+              "name": "output_file",
+              "value": "agency-report-draft.md",
+              "type": "string"
+            },
+            {
+              "id": "a7",
+              "name": "demo_note",
+              "value": "DEMO DATA — fictional, for learning. Replace samples/ with your client's files.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "n3",
+      "name": "Read performance",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "fileSelector": "={{ $json.folder }}/samples/performance.csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "n4",
+      "name": "Extract performance",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        660,
+        0
+      ],
+      "parameters": {
+        "options": {
+          "fromLine": 2
+        }
+      },
+      "notes": "fromLine 2 skips the '# DEMO DATA' first line. Set it to 1 if your file starts with the header.",
+      "notesInFlow": true
+    },
+    {
+      "id": "n5",
+      "name": "Read orders",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        880,
+        0
+      ],
+      "executeOnce": true,
+      "parameters": {
+        "fileSelector": "={{ $('Settings').first().json.folder }}/samples/orders.csv",
+        "options": {}
+      }
+    },
+    {
+      "id": "n6",
+      "name": "Extract orders",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        1100,
+        0
+      ],
+      "parameters": {
+        "options": {
+          "fromLine": 2
+        }
+      }
+    },
+    {
+      "id": "n7",
+      "name": "Build report",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1320,
+        0
+      ],
+      "parameters": {
+        "jsCode": "// «تقرير الوكالة الجاهز» — agency report draft. Growth Marketing OS (MIT), by Mahmoud Omar.\n// Pure JavaScript: reads the two extracted CSVs, computes the period change, supported causes,\n// unknowns and the decision needed from the client, and returns one item with the Markdown draft.\n// Nothing is sent anywhere. Every number comes from the two files or a formula written in the report.\nconst S = $('Settings').first().json;\nconst isDay = (v) => /^\\d{4}-\\d{2}-\\d{2}$/.test(String(v || '').trim());\nconst n = (v) => { const x = parseFloat(String(v ?? '').replace(/,/g, '')); return Number.isFinite(x) ? x : 0; };\n// normalise headers (trim, lower-case, strip stray \\r) so files saved on Windows or with spaces still work\nconst norm = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [String(k).replace(/\\r/g, '').trim().toLowerCase(), typeof v === 'string' ? v.replace(/\\r/g, '').trim() : v]));\nconst perf = $('Extract performance').all().map((i) => norm(i.json)).filter((r) => isDay(r.date));\nconst orders = $('Extract orders').all().map((i) => norm(i.json)).filter((r) => isDay(r.date));\nconst cur = S.currency || 'EGP';\nconst fmt = (x, d = 0) => (x === null || x === undefined || !Number.isFinite(x)) ? 'n/a'\n  : x.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });\nconst pct = (x, d = 1) => (x === null || !Number.isFinite(x)) ? 'n/a' : (x * 100).toFixed(d) + '%';\nconst spct = (x, d = 1) => (x === null || !Number.isFinite(x)) ? 'n/a' : (x >= 0 ? '+' : '') + (x * 100).toFixed(d) + '%';\nconst chg = (a, b) => (a ? (b - a) / a : null);\nconst div = (a, b) => (b ? a / b : null);\n\n// ── periods: from Settings, or split the date range in two halves ──\nconst allDays = [...new Set(perf.map((r) => r.date).concat(orders.map((r) => r.date)))].sort();\nlet pa, pb;\nif (S.period_a && S.period_b) {\n  pa = String(S.period_a).split(':'); pb = String(S.period_b).split(':');\n} else {\n  const h = Math.floor(allDays.length / 2);\n  pa = [allDays[0], allDays[h - 1]]; pb = [allDays[h], allDays[allDays.length - 1]];\n}\nconst inP = (d, p) => d >= p[0] && d <= p[1];\nconst paid = [...new Set(perf.map((r) => String(r.channel).toLowerCase()))].sort();\n\nfunction totals(p) {\n  const t = { spend: 0, impressions: 0, clicks: 0, platform_purchases: 0, platform_revenue: 0,\n    orders: 0, order_value: 0, delivered: 0, delivered_value: 0, returned: 0, pending: 0, pending_value: 0,\n    all_orders: 0, all_delivered_value: 0, ch: {} };\n  const C = (c) => (t.ch[c] = t.ch[c] || { spend: 0, clicks: 0, platform_purchases: 0, orders: 0, order_value: 0, delivered: 0, delivered_value: 0, returned: 0 });\n  for (const r of perf) {\n    if (!inP(r.date, p)) continue;\n    const c = C(String(r.channel).toLowerCase());\n    for (const k of ['spend', 'impressions', 'clicks', 'platform_purchases', 'platform_revenue']) t[k] += n(r[k]);\n    c.spend += n(r.spend); c.clicks += n(r.clicks); c.platform_purchases += n(r.platform_purchases);\n  }\n  for (const o of orders) {\n    if (!inP(o.date, p)) continue;\n    const ch = String(o.channel || 'unknown').toLowerCase();\n    const st = String(o.status || '').toLowerCase();\n    const v = n(o.value);\n    t.all_orders += 1;\n    if (st === 'delivered') t.all_delivered_value += v;\n    if (!paid.includes(ch)) continue;\n    const c = C(ch);\n    t.orders += 1; t.order_value += v; c.orders += 1; c.order_value += v;\n    if (st === 'delivered') { t.delivered += 1; t.delivered_value += v; c.delivered += 1; c.delivered_value += v; }\n    else if (st === 'returned') { t.returned += 1; c.returned += 1; }\n    else { t.pending += 1; t.pending_value += v; }\n  }\n  return t;\n}\nconst A = totals(pa), B = totals(pb);\n\n// ── decomposition: paid delivered revenue = clicks × (orders ÷ clicks) × AOV × delivery rate (LMDI-I) ──\nconst F = (t) => ({ clicks: t.clicks, click_to_order: div(t.orders, t.clicks) || 0, aov: div(t.order_value, t.orders) || 0,\n  delivery_rate: div(t.delivered_value, t.order_value) || 0 });\nconst fa = F(A), fb = F(B);\nconst keys = ['clicks', 'click_to_order', 'aov', 'delivery_rate'];\nconst label = { clicks: 'Clicks (traffic bought)', click_to_order: 'Click → order rate', aov: 'AOV', delivery_rate: 'Delivery rate (delivered value ÷ order value)' };\nconst Da = A.delivered_value, Db = B.delivered_value, delta = Db - Da;\nconst contrib = {};\nlet method;\nif (keys.every((k) => fa[k] > 0 && fb[k] > 0)) {\n  method = 'LMDI-I: contribution = L(Db, Da) × ln(xb ÷ xa), L(x, y) = (x − y) ÷ (ln x − ln y)';\n  const L = Da === Db ? Da : (Db - Da) / (Math.log(Db) - Math.log(Da));\n  for (const k of keys) contrib[k] = L * Math.log(fb[k] / fa[k]);\n} else {\n  method = 'sequential substitution, order: clicks → click→order → AOV → delivery rate';\n  const c = { ...fa }; let prev = Da;\n  for (const k of keys) { c[k] = fb[k]; const v = c.clicks * c.click_to_order * c.aov * c.delivery_rate; contrib[k] = v - prev; prev = v; }\n}\nconst sumCheck = keys.reduce((s, k) => s + contrib[k], 0) - delta;\nconst top = keys.reduce((m, k) => (contrib[k] < contrib[m] ? k : m), keys[0]);\n\n// where the top factor's change sits, by channel (valued at period-B volume)\nconst chEff = paid.map((c) => {\n  const a = A.ch[c] || {}, b = B.ch[c] || {};\n  let e = 0;\n  if (a.order_value && b.order_value) {\n    if (top === 'delivery_rate') e = b.order_value * (b.delivered_value / b.order_value - a.delivered_value / a.order_value);\n    else if (top === 'click_to_order' && a.clicks && b.clicks) e = b.clicks * (b.orders / b.clicks - a.orders / a.clicks) * (b.order_value / b.orders);\n    else if (top === 'aov') e = b.orders * (b.order_value / b.orders - a.order_value / a.orders);\n    else e = (b.clicks - a.clicks) * (a.clicks ? a.orders / a.clicks : 0) * (a.orders ? a.order_value / a.orders : 0);\n  }\n  return { channel: c, effect: e };\n}).sort((x, y) => x.effect - y.effect);\nconst worst = chEff[0];\n\n// ── Markdown ──\nconst L = [];\nconst w = (s = '') => L.push(s);\nconst row = (cells) => '| ' + cells.join(' | ') + ' |';\nw(`# Client report draft — ${S.client || 'client'}`);\nw('');\nw(`Period A: ${pa[0]} → ${pa[1]} · Period B: ${pb[0]} → ${pb[1]} · Currency: ${cur}. Draft generated by the n8n workflow «تقرير الوكالة الجاهز» from performance.csv and orders.csv. **Draft for the account manager — check before sending.**`);\nif (S.demo_note) w(`\\n${S.demo_note}`);\nw('');\nw(`**In one line:** spend ${spct(chg(A.spend, B.spend))}, paid delivered revenue ${spct(chg(Da, Db))}, cost per delivered order ${spct(chg(div(A.spend, A.delivered), div(B.spend, B.delivered)))}. Largest negative factor: ${label[top].toLowerCase()}, mostly in ${worst.channel}.`);\nw('');\nw('## 1. What changed');\nw('');\nw(row(['Metric', 'Period A', 'Period B', 'Change']));\nw(row(['---', '---', '---', '---']));\nconst lines = [\n  ['Spend (' + cur + ')', A.spend, B.spend],\n  ['Clicks', A.clicks, B.clicks],\n  ['Platform-reported purchases', A.platform_purchases, B.platform_purchases],\n  ['Store orders from paid channels', A.orders, B.orders],\n  ['Delivered orders (paid channels)', A.delivered, B.delivered],\n  ['Delivered revenue, paid channels (' + cur + ')', A.delivered_value, B.delivered_value],\n  ['Cost per delivered order (' + cur + ')', div(A.spend, A.delivered), div(B.spend, B.delivered)],\n  ['MER = all delivered revenue ÷ spend', div(A.all_delivered_value, A.spend), div(B.all_delivered_value, B.spend)],\n  ['Platform ROAS = platform revenue ÷ spend', div(A.platform_revenue, A.spend), div(B.platform_revenue, B.spend)],\n];\nfor (const [m, a, b] of lines) {\n  const d = m.startsWith('MER') || m.startsWith('Platform ROAS') ? 2 : 0;\n  w(row([m, fmt(a, d), fmt(b, d), spct(chg(a, b))]));\n}\nw('');\nw(`Delivered revenue counts store orders with status \\`delivered\\` whose channel is one of the paid channels in performance.csv (${paid.join(', ')}). MER uses all delivered orders, organic included.`);\nw('');\nw('## 2. Supported causes');\nw('');\nw(`Paid delivered revenue = clicks × click→order rate × AOV × delivery rate. Method: ${method}. The parts add up to the change (check: ${Math.abs(sumCheck) < 1e-6 ? '0' : sumCheck.toFixed(6)}).`);\nw('');\nw(row(['Factor', 'Period A', 'Period B', 'Change', 'Contribution (' + cur + ')']));\nw(row(['---', '---', '---', '---', '---']));\nconst show = (k, x) => (k === 'clicks' ? fmt(x) : k === 'aov' ? fmt(x, 1) : pct(x, 2));\nfor (const k of keys) w(row([label[k], show(k, fa[k]), show(k, fb[k]), spct(chg(fa[k], fb[k])), fmt(contrib[k])]));\nw(row(['**Delivered revenue (paid)**', fmt(Da), fmt(Db), spct(chg(Da, Db)), '**' + fmt(delta) + '**']));\nw('');\nw(row(['Channel', 'Spend A', 'Spend B', 'Orders A', 'Orders B', 'Delivery rate A', 'Delivery rate B', 'Cost / delivered order A', 'Cost / delivered order B']));\nw(row(['---', '---', '---', '---', '---', '---', '---', '---', '---']));\nfor (const c of paid) {\n  const a = A.ch[c] || {}, b = B.ch[c] || {};\n  w(row([c, fmt(a.spend), fmt(b.spend), fmt(a.orders), fmt(b.orders), pct(div(a.delivered_value, a.order_value)), pct(div(b.delivered_value, b.order_value)),\n    fmt(div(a.spend, a.delivered)), fmt(div(b.spend, b.delivered))]));\n}\nw('');\nconst wa = A.ch[worst.channel] || {}, wb = B.ch[worst.channel] || {};\nw(`- **Confirmed by data:** the largest negative factor is **${label[top]}** (${spct(chg(fa[top], fb[top]))}, ${fmt(contrib[top])} ${cur}).`);\nw(`- **Supported (partial data):** it sits mostly in **${worst.channel}** (effect ${fmt(worst.effect)} ${cur} at period-B volume): spend ${fmt(wa.spend)} → ${fmt(wb.spend)} ${cur}, delivery rate ${pct(div(wa.delivered_value, wa.order_value))} → ${pct(div(wb.delivered_value, wb.order_value))}, cost per delivered order ${fmt(div(wa.spend, wa.delivered))} → ${fmt(div(wb.spend, wb.delivered))} ${cur}.`);\nw('- **Hypothesis — needs a check:** the reason (audience, offer, confirmation, courier). The files show where the change sits, not why.');\nw('');\nw('## 3. Unknowns (not explained by these files)');\nw('');\nconst gapA = A.platform_purchases - A.orders, gapB = B.platform_purchases - B.orders;\nw(`- Platforms reported ${fmt(B.platform_purchases)} purchases in period B; the store recorded ${fmt(B.orders)} orders from those channels (gap ${fmt(gapB)}; period A gap ${fmt(gapA)}). Platform exports have no order ids, so this gap — attribution windows, view-through, overlap between platforms — **cannot be split with this data**.`);\nw(`- ${fmt(B.pending)} paid orders in period B (${fmt(B.pending_value)} ${cur}) are still registered or confirmed; their delivery outcome is unknown and can move period B's delivery rate.`);\nw('- No session data: the click→order rate mixes landing-page and ad-audience quality; they cannot be separated here.');\nw('- Channel is the store\\'s last-touch field, not incrementality.');\nw('');\nw('## 4. Decision needed from the client');\nw('');\nconst wc = worst.channel;\nconst decision = {\n  delivery_rate: `Approve a 2-week test on **${wc}**: half of its new orders get a stricter confirmation (call + WhatsApp location check, or a small prepaid deposit), half keep today\\'s flow. Its budget stays at the period-B level (${fmt(wb.spend)} ${cur} in period B) until the result. Decision rule agreed before it starts.`,\n  click_to_order: `Approve a landing-page or offer test for **${wc}** traffic (its click→order rate fell); budget unchanged until the result.`,\n  aov: `Approve a bundle or free-delivery-threshold test aimed at the AOV that was lost.`,\n  clicks: `Confirm the budget for **${wc}** for next period (keep period-B level or restore period A).`,\n}[top];\nw(`1. ${decision}`);\nw(`2. Share the courier/delivery status for the ${fmt(B.pending)} open orders before the next report, so period B can be closed.`);\nw('');\nw('---');\nw('Numbers come only from the two input files and the formulas above. Labels: confirmed by data · supported (partial data) · hypothesis.');\nconst markdown = L.join('\\n') + '\\n';\nreturn [{ json: { markdown, file_name: S.output_file || 'agency-report-draft.md',\n  summary: { period_a: pa, period_b: pb, delta, top_factor: top, top_channel: wc, contributions: contrib, sum_check: sumCheck,\n    pending_b: B.pending, platform_gap_b: gapB } } }];\n"
+      },
+      "notes": "Period change, supported causes (LMDI), unknowns, decision needed. No external calls.",
+      "notesInFlow": true
+    },
+    {
+      "id": "n8",
+      "name": "Markdown to file",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        1540,
+        0
+      ],
+      "parameters": {
+        "operation": "toText",
+        "sourceProperty": "markdown",
+        "options": {
+          "fileName": "={{ $json.file_name }}"
+        }
+      }
+    },
+    {
+      "id": "n9",
+      "name": "Write draft to disk",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        1760,
+        0
+      ],
+      "parameters": {
+        "operation": "write",
+        "fileName": "={{ $('Settings').first().json.folder }}/output/{{ $('Build report').first().json.file_name }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "n10",
+      "name": "Email draft (disabled)",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        1980,
+        0
+      ],
+      "disabled": true,
+      "notes": "Optional. Disabled on purpose: nothing leaves your machine. Add SMTP credentials and enable it only after you've reviewed the draft.",
+      "notesInFlow": true,
+      "parameters": {
+        "fromEmail": "agency@example.com",
+        "toEmail": "you@example.com",
+        "subject": "=Draft client report — {{ $('Settings').first().json.client }}",
+        "emailFormat": "text",
+        "text": "={{ $('Build report').first().json.markdown }}",
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "Run manually": {
+      "main": [
+        [
+          {
+            "node": "Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Settings": {
+      "main": [
+        [
+          {
+            "node": "Read performance",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read performance": {
+      "main": [
+        [
+          {
+            "node": "Extract performance",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract performance": {
+      "main": [
+        [
+          {
+            "node": "Read orders",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read orders": {
+      "main": [
+        [
+          {
+            "node": "Extract orders",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract orders": {
+      "main": [
+        [
+          {
+            "node": "Build report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build report": {
+      "main": [
+        [
+          {
+            "node": "Markdown to file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Markdown to file": {
+      "main": [
+        [
+          {
+            "node": "Write draft to disk",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write draft to disk": {
+      "main": [
+        [
+          {
+            "node": "Email draft (disabled)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": []
+}

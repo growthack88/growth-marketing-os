@@ -137,6 +137,27 @@ python3 scripts/ads_calc.py split --budget 50000 --goal sales --market KSA
 
 Add `--json` for machine-readable output.
 
+## New in v2
+
+**بالعربي:** أمر جديد `decide` بيدّي قرار لكل حملة (كبّر / ثبّت / افحص / وقّف) بالسبب، والدليل اللي محتاجه عشان تتأكد، والبريف الجاي للكريتيف. ولو مفيش أوردرات متسلّمة، أقصى قرار "افحص" مش "كبّر". وأمر `reconcile` بيقارن أرقام المنصة بأوردرات المتجر (مسجّل / مؤكد / متسلّم / مرتجع) ويطلع الـ CPA والـ ROAS الحقيقيين ونسبة الفرق.
+
+| New | What it does |
+|---|---|
+| `decide` command + `ads_calc.py decide` | scale / hold / investigate / stop per campaign from a CSV, judged on delivered orders when they exist; missing delivered data caps scale at investigate; learning phase respected; reason + evidence needed + next creative brief per row |
+| `reconcile` command + `ads_calc.py reconcile` | platform purchases vs store placed / confirmed / delivered / returned per campaign → tracking gap, real CPA, real ROAS, gap %, flags |
+| `fatigue`, `search-terms`, `page-match` commands | creative fatigue vs auction vs page, selling angles, search-term waste with Arabic spelling variants, ad-to-page match |
+| [references/decision-rules.md](references/decision-rules.md) | the rules table, investigate vs stop, learning phase, the COD delivered-order basis |
+| [references/creative-diagnosis.md](references/creative-diagnosis.md) | frequency, CTR decay, hook rate; angles; COD refusal-driving creative; ad-to-page match; dialects |
+| [references/account-review.md](references/account-review.md) | tracking → delivered orders → budget → search terms → Click-to-WhatsApp |
+| [examples/](examples/) | demo CSVs (fictional), the real `decide` / `reconcile` output, and a written decision memo with the next brief |
+| `ads_calc.py selftest` | hand-checked cases; every v1 command and flag is unchanged |
+| Web tools | «فاضل كام من الأوردر؟» ([tools/order-profit](../../tools/order-profit/index.html)) and the «لو دي فلوسك؟» challenge ([tools/if-it-were-your-money](../../tools/if-it-were-your-money/index.html)), same maths as `cod` / `breakeven` |
+
+```bash
+python3 scripts/ads_calc.py decide --csv examples/demo-campaigns.csv --price 499 --cogs 150 --shipping 45 --fees 3 --confirm 0.85 --deliver 0.78 --return-cost 30
+python3 scripts/ads_calc.py reconcile --csv examples/demo-reconcile.csv
+```
+
 ## Honest limits
 
 - Thresholds are practitioner heuristics, not platform law. Recalibrate them to your account after ~90 days.

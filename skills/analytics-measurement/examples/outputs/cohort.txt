@@ -1,0 +1,11 @@
+cohort = month of first order; Mk = customers of the cohort with an order k months later ÷ cohort size
+
+| Cohort | Customers | M0 | M1 | M2 | M3 | M4 |
+|---|---|---|---|---|---|---|
+| 2026-06 | 40 | 100% | 42% | 15% | 20% | 2% |
+| 2026-07 | 35 | 100% | 37% | 34% | 14% |  |
+| 2026-08 | 45 | 100% | 13% | 22% |  |  |
+| 2026-09 | 50 | 100% | 30% |  |  |  |
+| 2026-10 | 38 | 100% |  |  |  |  |
+
+the latest months have fewer observed periods; an empty cell means not observable yet, not zero

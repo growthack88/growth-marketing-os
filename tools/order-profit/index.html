@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>فاضل كام من الأوردر؟ · Growth Marketing OS</title>
+  <meta name="description" content="احسب ربح الأوردر في الدفع عند الاستلام بعد التأكيد والتوصيل والمرتجع والإعلانات. أداة تعليمية مجانية، بتشتغل من غير إنترنت.">
+  <link rel="stylesheet" href="../shared/base.css">
+  <style>
+    .basis { font-size: .75rem; margin-inline-start: 4px; vertical-align: middle; }
+    .kpis { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+    .kpis .card { margin: 0; }
+    .kpis .label { font-size: .85rem; color: var(--muted); }
+    .kpis .unit { font-size: .8rem; color: var(--muted); }
+    tr.current td { font-weight: 700; background: var(--soft); }
+    td.neg { color: var(--bad); } td.pos { color: var(--good); }
+    pre { direction: ltr; text-align: left; white-space: pre-wrap; word-break: break-word; background: var(--soft);
+      padding: 10px; border-radius: 10px; font-size: .8rem; }
+    details summary { cursor: pointer; font-weight: 600; }
+    #errors li, #warnings li { margin-bottom: 4px; }
+  </style>
+</head>
+<body>
+<main>
+  <header class="top">
+    <span class="badge">Growth Marketing OS · أداة مجانية</span>
+    <a href="../if-it-were-your-money/index.html">تحدّي «لو دي فلوسك؟»</a>
+  </header>
+
+  <h1>فاضل كام من الأوردر؟</h1>
+  <p class="lead">في الدفع عند الاستلام، مش كل أوردر بيتسجل بيتحول فلوس. حط أرقامك وشوف الربح الحقيقي بعد التأكيد والتوصيل والمرتجع والإعلانات، وأقصى CPA تقدر تدفعه في الأوردر.</p>
+  <p class="note" id="demo-note">الأرقام اللي ظاهرة دلوقتي مثال تعليمي (DEMO DATA — fictional) مش بيانات متجر حقيقي. غيّرها بأرقامك. مفيش حاجة بتتبعت لأي سيرفر.</p>
+
+  <form id="form" class="card" novalidate autocomplete="off">
+    <div class="grid" id="fields"></div>
+    <div class="row" style="margin-top:12px">
+      <label for="cur" style="margin:0">العملة</label>
+      <input id="cur" name="cur" maxlength="8" value="EGP" style="max-width:110px" aria-label="العملة">
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button type="button" id="share">انسخ لينك الـ Scenario</button>
+      <button type="button" class="secondary" id="demo">رجّع المثال</button>
+      <button type="button" class="secondary" id="clear">امسح الخانات</button>
+      <span id="share-msg" class="hint" role="status" aria-live="polite"></span>
+    </div>
+  </form>
+
+  <div id="errors" class="card hidden" role="alert">
+    <p class="error">في خانات محتاجة تتصلّح:</p>
+    <ul></ul>
+  </div>
+
+  <section id="results" aria-live="polite">
+    <h2>النتيجة في الشهر</h2>
+    <div class="kpis">
+      <div class="card"><div class="label">الـ Profit after Ads (في الشهر)</div><div class="kpi" id="k-after">—</div><div class="unit" id="u-after"></div></div>
+      <div class="card"><div class="label">الربح لكل أوردر متسلّم</div><div class="kpi" id="k-per">—</div><div class="unit" id="u-per"></div></div>
+      <div class="card"><div class="label">أقصى CPA لكل أوردر مسجّل (Break-even CPA)</div><div class="kpi" id="k-max">—</div><div class="unit" id="u-max"></div></div>
+      <div class="card"><div class="label">Real ROAS (الـ Revenue من المتسلّم ÷ الـ Ad Spend)</div><div class="kpi" id="k-roas">—</div><div class="unit">مرة</div></div>
+      <div class="card"><div class="label">Real CPA (الـ Ad Spend ÷ المتسلّم)</div><div class="kpi" id="k-cpa">—</div><div class="unit" id="u-cpa"></div></div>
+      <div class="card"><div class="label">الـ Break-even Delivery Rate</div><div class="kpi" id="k-be">—</div><div class="unit">% من المؤكد (عندك دلوقتي <span id="k-be-now" class="num"></span>%)</div></div>
+    </div>
+    <div id="warnings" class="card hidden"><ul></ul></div>
+
+    <h2>رحلة الأوردرات</h2>
+    <p id="funnel" class="card num" style="direction:rtl"></p>
+
+    <h2>كل تكلفة اتحسبت على أساس إيه؟</h2>
+    <div class="card table-wrap">
+      <table>
+        <thead><tr><th>التكلفة</th><th>الأساس</th><th>للوحدة</th><th>عدد</th><th>الإجمالي</th></tr></thead>
+        <tbody id="alloc"></tbody>
+      </table>
+      <p class="note">تكلفة المنتج على المتسلّم بس، على افتراض إن المرتجع بيرجع المخزن ويتباع تاني. لو المرتجع بيبوظ، زوّد تكلفته على «تكلفة المرتجع».</p>
+    </div>
+
+    <h2>لو الـ Delivery Rate اتغير؟</h2>
+    <div class="card table-wrap">
+      <table>
+        <thead><tr><th>الـ Delivery Rate (% من المؤكد)</th><th>متسلّم</th><th>الـ Profit after Ads</th><th>لكل متسلّم</th><th>Real ROAS</th></tr></thead>
+        <tbody id="sens"></tbody>
+      </table>
+      <p class="note">نفس كل أرقامك، والمتغير الوحيد هو الـ Delivery Rate. الصف المظلّل هو وضعك دلوقتي.</p>
+    </div>
+
+    <details class="card">
+      <summary>نفس الحساب في سطر أوامر (ads_calc.py)</summary>
+      <p class="hint">الأداة دي بتستخدم نفس معادلات <code>skills/mena-ads/scripts/ads_calc.py</code>. نفس الأرقام تدّي نفس الـ Real ROAS والـ Real CPA والربح:</p>
+      <pre id="cli"></pre>
+      <p class="hint">real_roas = Real ROAS · real_cpa = Real CPA · net_profit = الـ Profit after Ads · breakeven_cpa_per_placed_order = أقصى CPA لكل أوردر مسجّل. النسب بتتكتب كسور (0.85) عشان ads_calc بيقرا رسوم «0.5» على إنها 50%.</p>
+    </details>
+  </section>
+
+  <footer>
+    أداة تعليمية: الأرقام تقديرات من المدخلات بس، مش نصيحة مالية. جزء من
+    <a href="https://github.com/growthack88/growth-marketing-os">Growth Marketing OS</a> (MIT) · Mahmoud Omar.
+    لينك المشاركة بيشيل الأرقام اللي في الخانات بس، جوّه اللينك نفسه.
+  </footer>
+</main>
+<script src="../shared/share.js"></script>
+<script src="../shared/econ.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

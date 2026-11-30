@@ -1,0 +1,13 @@
+{
+  "_note": "DEMO DATA — fictional, for learning. A COD skincare store in Egypt; numbers are made up.",
+  "currency": "EGP",
+  "baseline": {"price": 300, "product_cost": 120, "shipping_cost": 40, "shipping_fee": 30,
+               "payment_fee": "2%", "return_rate": "20%", "return_cost": 25, "cvr": "2%",
+               "units_per_order": 1, "ad_cost_per_visit": 1.5},
+  "offers": [
+    {"name": "10% off", "type": "discount", "percent": "10%"},
+    {"name": "Free shipping 500+", "type": "free_shipping", "threshold": 500, "qualify_share": "40%"},
+    {"name": "2 for 500", "type": "bundle", "bundle_units": 2, "bundle_price": 500, "attach_rate": "30%"},
+    {"name": "Prepaid 5% off", "type": "discount", "percent": "5%", "return_rate": "8%", "payment_fee": "2.5%"}
+  ]
+}

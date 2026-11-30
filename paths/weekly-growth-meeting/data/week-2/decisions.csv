@@ -1,0 +1,4 @@
+# DEMO DATA — fictional, for learning. Optional file: close or update decisions from earlier weeks, or add decisions taken in the meeting. status = open, done or dropped.
+id,decision,owner,due,status,note
+D-1-1,,,,done,v2 live on all orders since 2026-11-24
+D-1-2,,,,done,rerun started as EXP-08b
