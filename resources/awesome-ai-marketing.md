@@ -203,6 +203,7 @@ The enterprise tools below (Similarweb, Brandwatch, Crayon) are powerful but exp
 
 - **[AdCreative.ai](https://adcreative.ai)** - Generates hundreds of ad variations with "Creative Scoring" that predicts performance before publishing; connects directly to Facebook/Google for instant deployment.
 - **[Creatify](https://creatify.ai)** - Generates UGC-style video ads from product URLs using 1000+ lifelike AI avatars; AdMax feature finds competitor trends and runs structured A/B tests automatically.
+- **[SpokesX](https://www.spokesx.com)** - AI spokesperson and marketing video workspace combining reusable brand virtual actors, script-driven talking-head generation, prompt-based B-roll clips, exact pre-generation credit quotes, human pre-publish compliance review, and clean MP4 downloads (plus 8 free no-login browser planning tools at https://www.spokesx.com/tools). Use it when a founder or agency needs consistent actor identity across multi-hook ad tests and multi-brand campaigns without studio reshoots; NOT for one-off throwaway clips or autonomous social auto-posting without human review.
 - **[Pencil](https://trypencil.com)** - Enterprise-grade GenAI ad creation that predicts performance and supplies language/audience variations; integrates with Adobe Firefly and Google Veo 2 for brand-safe creative.
 
 ---
